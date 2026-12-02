@@ -19,6 +19,11 @@
 - The logo colours were corrected from the photo (the light box made them look bluer).
 - A database is needed before the site can run: paste the Neon URL into `.env` (`DATABASE_URL`).
 
+**After the first run (database connected)**
+- Seed checked on a real database. Green Valley (ready) and Shapla (upcoming) now have their own site plan, location, "why buy" and FAQ sections; Green Valley hides the construction timeline. The Flat template's sections describe Riviera.
+- Apartment layouts only show the sizes that are in the property's own flat grid.
+- Demo photos showing empty land plots replaced with apartment / family photos.
+
 ---
 
 # Inherited from the GCL Property site

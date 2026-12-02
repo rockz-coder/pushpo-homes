@@ -313,9 +313,9 @@ export const flatSections = [
         size: 'normal',
       },
       {
-        image: img('aerial'),
-        caption: l('Site from above', 'উপর থেকে সাইট'),
-        tag: tagRef('aerial'),
+        image: img('family'),
+        caption: l('Life at home (sample)', 'বাড়ির জীবন (নমুনা)'),
+        tag: tagRef('handover'),
         size: 'wide',
       },
     ],
@@ -535,7 +535,10 @@ export const greenValleyDetails = {
     ),
     facts: [
       { label: l('Floors', 'তলা'), value: l('12 + 2 basements', '১২ + ২ বেসমেন্ট') },
-      { label: l('Apartments', 'অ্যাপার্টমেন্ট'), value: l('33 (3 per floor)', '৩৩টি (প্রতি তলায় ৩টি)') },
+      {
+        label: l('Apartments', 'অ্যাপার্টমেন্ট'),
+        value: l('33 (3 per floor)', '৩৩টি (প্রতি তলায় ৩টি)'),
+      },
       { label: l('Lifts', 'লিফট'), value: l('2 + 1 service', '২ + ১ সার্ভিস') },
       { label: l('Land', 'জমি'), value: l('15 katha', '১৫ কাঠা') },
       { label: l('Parking', 'পার্কিং'), value: l('1 per apartment', 'প্রতি অ্যাপার্টমেন্টে ১টি') },
@@ -579,9 +582,9 @@ export const greenValleyGallery = {
       size: 'normal',
     },
     {
-      image: img('aerial'),
-      caption: l('The block from above', 'উপর থেকে ব্লক'),
-      tag: tagRef('aerial'),
+      image: img('villa'),
+      caption: l('Garden at dusk', 'সন্ধ্যায় বাগান'),
+      tag: tagRef('exterior'),
       size: 'normal',
     },
     {
@@ -684,3 +687,314 @@ export const baySuitesDetails = {
     ].map((text) => ({ text })),
   },
 }
+
+/* ------------------------------------------------------------------ */
+/* Pushpo: own sections for the ready and the upcoming project        */
+/* (the Flat template's sections describe Riviera, under construction) */
+/* ------------------------------------------------------------------ */
+
+const sitePlan = (caption: L, spots: [string, L, number, number, L][]) => ({
+  blockType: 'masterPlan',
+  enabled: true,
+  heading: l('Site plan', 'সাইট প্ল্যান'),
+  image: img('masterplan'),
+  caption,
+  hotspots: spots.map(([marker, label, x, y, note]) => ({ marker, label, x, y, note })),
+  brochureLabel: l('Download brochure (PDF)', 'ব্রোশিওর ডাউনলোড (পিডিএফ)'),
+  brochureText: l(
+    'Floor plans, specifications, price list and payment plans.',
+    'ফ্লোর প্ল্যান, স্পেসিফিকেশন, মূল্যতালিকা ও পেমেন্ট প্ল্যান।',
+  ),
+})
+
+const faqBlock = (items: [L, L][]) => ({
+  blockType: 'faq',
+  enabled: true,
+  heading: l('FAQ', 'সাধারণ প্রশ্ন'),
+  items: items.map(([question, answer]) => ({ question, answer })),
+})
+
+/** Pushpo Green Valley — finished building, keys on signing. */
+export const greenValleySections = [
+  sitePlan(
+    l(
+      'Site plan: one building, front garden and parking',
+      'সাইট প্ল্যান: একটি ভবন, সামনের বাগান ও পার্কিং',
+    ),
+    [
+      [
+        '1',
+        l('The building · 12 floors', 'ভবন · ১২ তলা'),
+        34,
+        30,
+        l(
+          'Three apartments per floor, two passenger lifts and a service lift.',
+          'প্রতি তলায় তিনটি অ্যাপার্টমেন্ট, দুটি যাত্রী লিফট ও একটি সার্ভিস লিফট।',
+        ),
+      ],
+      [
+        '2',
+        l('Front garden', 'সামনের বাগান'),
+        52,
+        55,
+        l(
+          'Landscaped garden with seating and a kids’ corner.',
+          'বসার জায়গা ও শিশুদের কর্নারসহ সাজানো বাগান।',
+        ),
+      ],
+      [
+        'P',
+        l('2 basements', '২টি বেসমেন্ট'),
+        72,
+        70,
+        l(
+          'One covered parking space for every apartment.',
+          'প্রতিটি অ্যাপার্টমেন্টের জন্য একটি পার্কিং।',
+        ),
+      ],
+    ],
+  ),
+  // Finished building: no construction timeline
+  { blockType: 'constructionProgress', enabled: false, overallPercent: 100 },
+  {
+    blockType: 'location',
+    enabled: true,
+    heading: l('Location & neighbourhood', 'অবস্থান ও আশপাশ'),
+    address: l('Block D, Bashundhara R/A, Dhaka', 'ব্লক ডি, বসুন্ধরা আ/এ, ঢাকা'),
+    latitude: 23.8193,
+    longitude: 90.4526,
+    nearbyPlaces: [
+      {
+        name: l('300-ft road', '৩০০ ফুট সড়ক'),
+        distance: l('1.5 km', '১.৫ কিমি'),
+        note: l('Road · 5 min drive', 'সড়ক · ৫ মিনিট'),
+      },
+      {
+        name: l('International school', 'ইন্টারন্যাশনাল স্কুল'),
+        distance: l('0.8 km', '০.৮ কিমি'),
+        note: l('Education · 3 min drive', 'শিক্ষা · ৩ মিনিট'),
+      },
+      {
+        name: l('Evercare Hospital', 'এভারকেয়ার হাসপাতাল'),
+        distance: l('2.2 km', '২.২ কিমি'),
+        note: l('Health · 7 min drive', 'স্বাস্থ্য · ৭ মিনিট'),
+      },
+      {
+        name: l('Jamuna Future Park', 'যমুনা ফিউচার পার্ক'),
+        distance: l('3 km', '৩ কিমি'),
+        note: l('Shopping · 10 min drive', 'কেনাকাটা · ১০ মিনিট'),
+      },
+    ],
+  },
+  {
+    blockType: 'whyBuy',
+    enabled: true,
+    heading: l('Why a ready flat', 'কেন রেডি ফ্ল্যাট'),
+    points: [
+      {
+        text: l(
+          'See the exact flat you buy — no waiting, no guesswork.',
+          'যে ফ্ল্যাট কিনছেন ঠিক সেটিই দেখুন — অপেক্ষা বা অনুমান নেই।',
+        ),
+      },
+      {
+        text: l(
+          'Gas, water, lifts and generator already connected.',
+          'গ্যাস, পানি, লিফট ও জেনারেটর আগেই সংযুক্ত।',
+        ),
+      },
+      {
+        text: l(
+          'Registration papers ready: move in after the deed.',
+          'রেজিস্ট্রেশনের কাগজ প্রস্তুত: দলিলের পরেই উঠুন।',
+        ),
+      },
+    ],
+    testimonial: {
+      label: l('From our owners', 'আমাদের মালিকদের কথা'),
+      quote: l(
+        'We moved in the week we signed. Everything worked from day one.',
+        'চুক্তির সপ্তাহেই উঠেছি। প্রথম দিন থেকেই সব চালু।',
+      ),
+      name: l('Demo owner', 'ডেমো মালিক'),
+      role: l('1,800 sqft, 9th floor', '১,৮০০ বর্গফুট, ৯ তলা'),
+    },
+    stats: [
+      { value: '17', label: l('years', 'বছর') },
+      { value: '12', label: l('handed over', 'হস্তান্তরিত') },
+      { value: '2,500+', label: l('families', 'পরিবার') },
+    ],
+  },
+  faqBlock([
+    [
+      l('When can I move in?', 'কবে উঠতে পারব?'),
+      l(
+        'The building is finished. You can move in as soon as the sale deed is registered, usually within 4–6 weeks of booking.',
+        'ভবন সম্পূর্ণ। দলিল রেজিস্ট্রি হলেই উঠতে পারবেন — সাধারণত বুকিংয়ের ৪–৬ সপ্তাহের মধ্যে।',
+      ),
+    ],
+    [
+      l('Can I see the flat before booking?', 'বুকিংয়ের আগে কি ফ্ল্যাট দেখা যাবে?'),
+      l(
+        'Yes. Book a site visit and we show you the exact flat, floor and view.',
+        'হ্যাঁ। সাইট ভিজিট বুক করুন, আমরা ঠিক সেই ফ্ল্যাট, তলা ও ভিউ দেখাব।',
+      ),
+    ],
+    [
+      l('Is a parking space included?', 'পার্কিং কি অন্তর্ভুক্ত?'),
+      l(
+        'Every apartment comes with one covered parking space in the basement.',
+        'প্রতিটি অ্যাপার্টমেন্টের সঙ্গে বেসমেন্টে একটি পার্কিং স্পেস থাকছে।',
+      ),
+    ],
+    [
+      l('Are home loans possible for a ready flat?', 'রেডি ফ্ল্যাটে কি গৃহঋণ পাওয়া যায়?'),
+      l(
+        'Yes. Partner banks finance up to 70% of the price; we help with the papers.',
+        'হ্যাঁ। অংশীদার ব্যাংক দামের ৭০% পর্যন্ত ঋণ দেয়; কাগজপত্রে আমরা সাহায্য করি।',
+      ),
+    ],
+  ]),
+]
+
+/** Pushpo Shapla — upcoming, pre-booking at launch price. */
+export const shaplaSections = [
+  sitePlan(
+    l(
+      'Site plan: one building, rooftop pool and parking',
+      'সাইট প্ল্যান: একটি ভবন, ছাদে পুল ও পার্কিং',
+    ),
+    [
+      [
+        '1',
+        l('The building · 10 floors', 'ভবন · ১০ তলা'),
+        34,
+        30,
+        l(
+          'Two large apartments per floor and two duplexes on top.',
+          'প্রতি তলায় দুটি বড় অ্যাপার্টমেন্ট ও উপরে দুটি ডুপ্লেক্স।',
+        ),
+      ],
+      [
+        '2',
+        l('Rooftop pool', 'ছাদে সুইমিং পুল'),
+        52,
+        55,
+        l('Pool, gym and community hall on the roof.', 'ছাদে পুল, জিম ও কমিউনিটি হল।'),
+      ],
+      [
+        'P',
+        l('Basement parking', 'বেসমেন্ট পার্কিং'),
+        72,
+        70,
+        l('One or two spaces per apartment.', 'প্রতি অ্যাপার্টমেন্টে এক বা দুটি পার্কিং।'),
+      ],
+    ],
+  ),
+  {
+    blockType: 'constructionProgress',
+    enabled: true,
+    heading: l('Project timeline', 'প্রকল্পের সময়রেখা'),
+    overallPercent: 5,
+    statusNote: l('pre-booking open', 'প্রি-বুকিং চলছে'),
+    stages: [
+      {
+        title: l('Design & RAJUK approval', 'নকশা ও রাজউক অনুমোদন'),
+        status: 'done',
+        date: '2026-09-01T00:00:00.000Z',
+        text: l(
+          'Architectural and structural drawings approved.',
+          'স্থাপত্য ও কাঠামোগত নকশা অনুমোদিত।',
+        ),
+      },
+      {
+        title: l('Piling & foundation', 'পাইলিং ও ফাউন্ডেশন'),
+        status: 'upcoming',
+        date: '2027-03-01T00:00:00.000Z',
+        text: l('Work starts after the launch period.', 'উদ্বোধনী সময়ের পরে কাজ শুরু।'),
+      },
+      {
+        title: l('Handover', 'হস্তান্তর'),
+        status: 'upcoming',
+        date: '2029-06-01T00:00:00.000Z',
+        text: l(
+          'Keys, registration and the owners’ association meeting.',
+          'চাবি, রেজিস্ট্রেশন ও মালিক সমিতির সভা।',
+        ),
+      },
+    ],
+  },
+  {
+    blockType: 'location',
+    enabled: true,
+    heading: l('Location & neighbourhood', 'অবস্থান ও আশপাশ'),
+    address: l('Sector 15, Uttara, Dhaka', 'সেক্টর ১৫, উত্তরা, ঢাকা'),
+    latitude: 23.8826,
+    longitude: 90.3793,
+    nearbyPlaces: [
+      {
+        name: l('Uttara North metro station', 'উত্তরা উত্তর মেট্রো স্টেশন'),
+        distance: l('0.4 km', '০.৪ কিমি'),
+        note: l('Metro · 5 min walk', 'মেট্রো · হেঁটে ৫ মিনিট'),
+      },
+      {
+        name: l('Hazrat Shahjalal Airport', 'হযরত শাহজালাল বিমানবন্দর'),
+        distance: l('6 km', '৬ কিমি'),
+        note: l('Travel · 15 min drive', 'যাতায়াত · ১৫ মিনিট'),
+      },
+      {
+        name: l('Diabari park & lake', 'দিয়াবাড়ি পার্ক ও লেক'),
+        distance: l('1 km', '১ কিমি'),
+        note: l('Park · 4 min drive', 'পার্ক · ৪ মিনিট'),
+      },
+    ],
+  },
+  {
+    blockType: 'whyBuy',
+    enabled: true,
+    heading: l('Why book at launch', 'কেন উদ্বোধনে বুক করবেন'),
+    points: [
+      {
+        text: l(
+          'Launching price — the lowest this building will ever be.',
+          'উদ্বোধনী মূল্য — এই ভবনের সবচেয়ে কম দাম।',
+        ),
+      },
+      { text: l('First choice of floor, view and parking.', 'তলা, ভিউ ও পার্কিং আগে বেছে নিন।') },
+      {
+        text: l(
+          'Longest instalment plan: pay over the whole build.',
+          'সবচেয়ে লম্বা কিস্তি: পুরো নির্মাণকাল জুড়ে পরিশোধ।',
+        ),
+      },
+    ],
+    stats: [
+      { value: '17', label: l('years', 'বছর') },
+      { value: '12', label: l('handed over', 'হস্তান্তরিত') },
+      { value: '2,500+', label: l('families', 'পরিবার') },
+    ],
+  },
+  faqBlock([
+    [
+      l('When is handover?', 'হস্তান্তর কবে?'),
+      l(
+        'Handover is planned for June 2029, with a 6-month grace period written in your agreement.',
+        'জুন ২০২৯-এ হস্তান্তরের পরিকল্পনা, চুক্তিতে ৬ মাসের অতিরিক্ত সময় উল্লেখ আছে।',
+      ),
+    ],
+    [
+      l('How much is the booking money?', 'বুকিং মানি কত?'),
+      l(
+        '10% of the price at booking; the rest follows the payment plan you choose.',
+        'বুকিংয়ে দামের ১০%; বাকিটা আপনার বেছে নেওয়া পেমেন্ট প্ল্যান অনুযায়ী।',
+      ),
+    ],
+    [
+      l('Can I change the interior layout?', 'ভেতরের নকশা কি বদলানো যাবে?'),
+      l(
+        'Yes — booking early gives the most freedom. Changes are possible until the brick work of your floor starts.',
+        'হ্যাঁ — আগে বুক করলে সবচেয়ে বেশি সুযোগ। আপনার তলার ইটের কাজ শুরুর আগে পরিবর্তন সম্ভব।',
+      ),
+    ],
+  ]),
+]

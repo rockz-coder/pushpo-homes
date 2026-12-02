@@ -136,12 +136,15 @@ export const getProjectPageData = cache(
     const type = project.propertyType
     const baseType = type && typeof type === 'object' ? (type.baseType as BaseType) : null
 
+    // Pushpo: every category in the grid gets an entry (0 = all sold), so the layouts
+    // section can hide sizes this building does not have.
     const availableByCategory: Record<string, number> = {}
     for (const tab of plotTabs)
       for (const row of tab.rows)
         for (const cell of row.cells)
-          if (cell.kind === 'box' && cell.status === 'available')
-            availableByCategory[cell.categoryId] = (availableByCategory[cell.categoryId] || 0) + 1
+          if (cell.kind === 'box')
+            availableByCategory[cell.categoryId] =
+              (availableByCategory[cell.categoryId] || 0) + (cell.status === 'available' ? 1 : 0)
 
     const sections = resolveSections(
       project as never,

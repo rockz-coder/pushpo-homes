@@ -26,6 +26,8 @@ import {
   demoTypes,
   greenValleyDetails,
   greenValleyGallery,
+  greenValleySections,
+  shaplaSections,
   rivieraDetails,
 } from './seed-data'
 import { extraCountFromArgs, extraProperties } from './seed-extra'
@@ -285,7 +287,7 @@ const makeGrid = (
           cells: row.map((code): Cell => {
             if (code === 'road') return { id: cid('c'), kind: 'road' }
             if (code === '-') return { id: cid('c'), kind: 'empty' }
-            // code: "<categoryKey>[*][!]"  * = corner unit, ! = the one customized box
+            // code: "<categoryKey>[!]"  ! = the one customized box (* = corner, Land only — not used here)
             const corner = code.includes('*')
             const custom = code.includes('!')
             const key = code.replace(/[*!]/g, '') as CategoryKey
@@ -461,7 +463,7 @@ const run = async () => {
       slug: 'pushpo-green-valley',
       featuredImage: { __img: 'tower' },
       propertyType: types.flat,
-      sections: [greenValleyGallery],
+      sections: [greenValleyGallery, ...greenValleySections],
     },
     refs,
     {
@@ -471,10 +473,10 @@ const run = async () => {
           name: 'Floors 2–6',
           prefix: 'A',
           rows: [
-            ['flat-1200', 'flat-1500*', 'flat-1800'],
             ['flat-1200', 'flat-1500', 'flat-1800'],
             ['flat-1200', 'flat-1500', 'flat-1800'],
-            ['flat-1200', 'flat-1500', 'flat-1800*'],
+            ['flat-1200', 'flat-1500', 'flat-1800'],
+            ['flat-1200', 'flat-1500', 'flat-1800'],
             ['flat-1200', 'flat-1500', 'flat-1800'],
           ],
         },
@@ -484,7 +486,7 @@ const run = async () => {
           rows: [
             ['flat-1200', 'flat-1500', 'flat-1800'],
             ['flat-1200', 'flat-1500', 'flat-1800'],
-            ['flat-1200', 'flat-1500*', 'flat-1800'],
+            ['flat-1200', 'flat-1500', 'flat-1800'],
             ['flat-1200', 'flat-1500', 'flat-1800'],
             ['flat-1200', 'flat-1500', 'flat-1800'],
             ['flat-1200', 'flat-1500', 'flat-1800!'],
@@ -527,11 +529,11 @@ const run = async () => {
       slug: 'pushpo-shapla',
       featuredImage: { __img: 'villa' },
       propertyType: types.flat,
+      sections: shaplaSections,
     },
     refs,
     {
       _status: 'published',
-      sections: [],
       propertySection: makeGrid(cats, [
         {
           name: 'Floors 2–10',

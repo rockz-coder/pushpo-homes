@@ -148,7 +148,7 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
     {
       blockType: 'geImageText',
       image: img('interior'),
-      image2: img('aerial'),
+      image2: img('family'),
       badgeValue: l('40%', '৪০%'),
       badgeText: l(
         'of every site kept as open, planted ground',
@@ -226,7 +226,7 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
           ),
           size: 'tall',
           color: 'navy',
-          image: img('aerial'),
+          image: img('villa'),
           icon: 'tree',
         },
         {
@@ -318,7 +318,7 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
       blockType: 'geTracker',
       eyebrow: l('Live construction tracker', 'নির্মাণের সরাসরি আপডেট'),
       heading: l('See exactly where your home stands.', 'দেখুন আপনার বাড়ি এখন কোন পর্যায়ে।'),
-      properties: [ids.riviera, ids.greenValley, ids.bay],
+      properties: [ids.riviera], // Pushpo: only the building under construction
       note: l(
         'Site engineer’s report and test certificates are emailed to buyers on the 1st of every month.',
         'প্রতি মাসের ১ তারিখে সাইট ইঞ্জিনিয়ারের রিপোর্ট ও টেস্ট সনদ ক্রেতাদের ইমেইলে পাঠানো হয়।',

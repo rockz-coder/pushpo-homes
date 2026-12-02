@@ -478,7 +478,7 @@ const buyersGuidePage = () => ({
       blockType: 'geFeaturePanel',
       eyebrow: l('Costs besides the price', 'দামের বাইরের খরচ'),
       heading: l('Know every cost before you sign.', 'সই করার আগে সব খরচ জেনে নিন।'),
-      image: img('aerial'),
+      image: img('tower'),
       imagePosition: 'right',
       rows: [
         [

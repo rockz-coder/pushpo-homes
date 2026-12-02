@@ -275,7 +275,12 @@ export const PlotLayoutsSection: React.FC<{
   baseType: BaseType | null
 }> = ({ block, availableByCategory, baseType }) => {
   const t = getPropertyStrings(baseType)
-  const items = block.items || []
+  // Pushpo: hide layouts whose size (category) is not in this property's grid
+  const gridCats = Object.keys(availableByCategory)
+  const items = (block.items || []).filter((it) => {
+    const id = it.category && typeof it.category === 'object' ? it.category.id : it.category
+    return !gridCats.length || id == null || gridCats.includes(String(id))
+  })
   const [index, setIndex] = useState(0)
   if (!items.length) return null
   const item = items[Math.min(index, items.length - 1)]
