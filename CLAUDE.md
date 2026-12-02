@@ -1,0 +1,45 @@
+# Pushpo Homes — website
+
+Website + admin for **Pushpo Homes Ltd.** ("The Art of Living"), Dhaka. The company sells **flats only** (apartments and duplexes) — no land, no hotel shares.
+
+Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Copied from the GCL Property website (`D:\goldeneye-website`, itself built from the Payload **website** template) and turned into a flats-only site. "Goldeneye" stays only as the internal code name (`ge-` classes, `// Goldeneye:` markers); new changes are marked `// Pushpo:`.
+
+## Rules
+- Work in phases (see `docs/PROGRESS.md`). After each phase: stop, commit, tag `phase-N`, wait for "go on".
+- Report in short, easy English: what was built, where to click in the admin, what was assumed. The owner is a WordPress developer.
+- **Keep everything from the default template** (Pages, Posts, Media, Categories, Users, Header/Footer, plugins, folder layout). Only ADD. Mark changes inside template files with a `// Pushpo:` comment.
+- **No extra packages** without asking. Allowed: `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` (builder).
+- Single website. No multi-site, no `SITE_ID`.
+- Localization: `en` (default) and `bn`, fallback to `en`. All human-readable text fields `localized: true`. Numbers, images, status and codes are not localized. Bangla front end not built yet.
+- TypeScript. After changing collections/fields/admin components run `npm run generate:types` and `npm run generate:importmap`; `npm run build` must pass, `npm run lint` must have no errors.
+- Windows, npm. Node `^22.23.5 || ^24.22.3` (Payload requirement).
+- `project-sources/` = design files and prompts. Git-ignored. Read only for ideas, never commit.
+- Git: commit + tag each phase on `main`. **Never push unless the owner asks.** Never commit `.env`.
+- Env var names come from the template: `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `CRON_SECRET`, `PREVIEW_SECRET`. The owner pastes the database URL into `.env` — never ask for it in chat.
+- Never touch the owner's own documents; prefix temporary test data with TEST and delete it.
+
+## Flats only
+- `src/lib/property/constants.ts`: `SITE_BASE_TYPE = 'flat'`, `baseTypeOptions` = Flat only. The `BaseType` union still knows `land` / `hotel` so the shared code compiles — don't offer them in the admin.
+- The **Base type** field on Property Types and Property Categories is hidden and always `flat`.
+- **Project status** (Ready / Under construction / Upcoming) shows on every property. Listing: Bedrooms + Status filters always on (only one type exists); `/projects?status=ready` (comma list) pre-selects a status.
+- Wording: "flat" everywhere in the admin and front end. Internal names (`plotSizes`, `holdPlot`, `plotLayouts`, `#plots` anchor, the `plot` form field) stay for compatibility.
+
+## Data model / front end (inherited from the GCL site)
+- Properties (`projects`), Property Types (templates), Property Categories (flat sizes, "chips"), Gallery tags. Flat grid builder (Property Section tab); hidden `baseType` + `handoverYear` set by `syncDerivedFields`.
+- Single property page `/projects/<slug>` with enquiry / hold / brochure forms (Form Builder → Form Submissions). All properties page `/projects` (texts in global `properties-page`, data in `src/lib/property/listingData.ts`).
+- Page blocks (slugs `ge…`, config `src/blocks/page`, front `src/components/pageBlocks`); home blocks in `src/blocks/page/home.ts` + `src/components/pageBlocks/home`; forms rendered by `src/components/pageBlocks/LeadForm.tsx`.
+- Page sections: `resolveSections()` in `src/lib/resolveSections.ts`; grid logic in `src/lib/property/section.ts`.
+- Interactive property sections are client components: pass `baseType`, never the labels object (it contains functions).
+- Admin: light theme `src/app/(payload)/goldeneye-admin.scss`; custom sidebar `src/components/admin/Nav` (add new collections there); dashboard `src/components/admin/Dashboard`.
+- Schema changes in dev: never drop and add a column/table in the same push (drizzle asks an interactive question and the dev server hangs).
+- Block `dbName` must include the parent table (e.g. ``dbName: ({ tableName }) => `${tableName}_blocks_progress` ``).
+
+## Demo data
+- `npm run seed` (`scripts/seed.ts`, data `scripts/seed-data.ts`, pages `seed-home.ts` / `seed-pages.ts` / `seed-more.ts`, generated flat projects `seed-extra.ts`, `-- --properties=N`, default 9). Remove with `npm run seed:remove` (`-- --all`, `-- --dry-run`).
+- One template (Flat), four flat sizes (1,200 / 1,500 / 1,800 sqft, 2,400 sqft duplex), three detailed projects: Pushpo Green Valley (ready, Bashundhara), Pushpo Riviera (under construction, Purbachal), Pushpo Shapla (upcoming, Uttara). Seed export names `greenValley…` / `baySuites…` are kept from the old site.
+- **Placeholders the owner must replace:** phone numbers (+880 1700-00000x), `info@pushpohomes.com` and other emails, office addresses, prices, project facts, testimonials.
+
+## Design
+- Logo colours: **navy + red**. Tokens in `src/app/(frontend)/globals.css` (class names stay `ge-*`; the "gold" tokens now hold the red): `ink` #17205a, `navy` #121a4d, `navy-2` #1f2a6b (logo navy), `gold` #ec5a62 (red accent), `gold-soft` #fbe1e3, `gold-ink` #b3222c (small red text on light), `cta` #c8252f (red button, white text), `paper` #f6f7fa.
+- Logo: `src/components/PushpoLogo` (`PushpoLogo`, `PushpoMark`), redrawn in SVG from the shop-sign photo; static copy `public/brand/pushpo-logo.svg`. Favicon `public/favicon.svg` + `.ico`, share image `public/pushpo-og.png`.
+- Fonts: Bricolage Grotesque (display), Instrument Sans (body), Hind Siliguri (Bangla) via `next/font/google`.
