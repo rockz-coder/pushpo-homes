@@ -277,8 +277,8 @@ export const GeStatsBlock: Block = {
       defaultValue: 'light',
       options: [
         { label: 'White band, big numbers', value: 'light' },
-        { label: 'Navy band, gold numbers', value: 'dark' },
-        { label: 'Navy band, very big white numbers', value: 'big' },
+        { label: 'Wine band, red numbers', value: 'dark' },
+        { label: 'Wine band, very big numbers', value: 'big' },
       ],
     },
     {
@@ -386,6 +386,31 @@ export const GeStepsBlock: Block = {
   fields: [
     headingField('How we build, from foundation to keys'),
     textField('text', 'Text next to the heading (optional)', undefined, 2),
+    // Pushpo: used by the "Promise" look
+    {
+      type: 'collapsible',
+      label: 'Image + badge (look "Promise" only)',
+      admin: { initCollapsed: true, condition: (_, s) => s?.style === 'promise' },
+      fields: [
+        eyebrowField(),
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'Tall image',
+        },
+        {
+          type: 'row',
+          fields: [
+            plainText('badgeValue', 'Badge number', { width: '30%', placeholder: '11 of 12' }),
+            plainText('badgeText', 'Badge text', {
+              width: '70%',
+              placeholder: 'projects handed over on time',
+            }),
+          ],
+        },
+      ],
+    },
     simpleLink('link', 'Link next to the heading (optional)'),
     {
       type: 'row',
@@ -401,6 +426,7 @@ export const GeStepsBlock: Block = {
             { label: 'White cards (1, 2 …)', value: 'cards' },
             { label: 'Big gold numbers in columns (01 …)', value: 'ledger' },
             { label: 'Journey: round numbers on a line', value: 'journey' },
+            { label: 'Promise: tall image + italic numbers', value: 'promise' },
           ],
         },
         { ...backgroundField('grey'), admin: { width: '50%' } },
@@ -727,14 +753,14 @@ export const GeCtaBandBlock: Block = {
         { label: 'Gold box', value: 'gold' },
         { label: 'Navy box', value: 'navy' },
         { label: 'No box (on the page)', value: 'plain' },
-        { label: 'Full-width navy band with image', value: 'banner' },
+        { label: 'Rounded box with image', value: 'banner' },
       ],
     },
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      label: 'Image (navy band only)',
+      label: 'Image (box with image only)',
       admin: { condition: (_, s) => s?.style === 'banner' },
     },
     eyebrowField(),

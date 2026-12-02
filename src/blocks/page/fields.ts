@@ -3,7 +3,7 @@ import type { Field, SelectField, TextField, TextareaField } from 'payload'
 /* Goldeneye: small field helpers shared by the page blocks. */
 
 export const HEADING_HELP =
-  'New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"'
+  'New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"'
 
 export const eyebrowField = (defaultValue?: string): TextField => ({
   name: 'eyebrow',
@@ -60,7 +60,7 @@ export const backgroundField = (
   defaultValue,
   options: options.map((value) => ({
     value,
-    label: { paper: 'Cream (page)', white: 'White', grey: 'Light grey', navy: 'Navy' }[value],
+    label: { paper: 'Linen (page)', white: 'White', grey: 'Sand', navy: 'Wine' }[value],
   })),
 })
 
@@ -87,9 +87,9 @@ export const simpleLink = (name = 'link', label = 'Button'): Field => ({
 
 /** Button looks used by every "Buttons" list. */
 export const BUTTON_LOOKS = [
-  { label: 'Navy', value: 'solid' },
+  { label: 'Wine', value: 'solid' },
   { label: 'Outline', value: 'outline' },
-  { label: 'Gold', value: 'gold' },
+  { label: 'Red', value: 'gold' },
   { label: 'White', value: 'white' },
   { label: 'Green (WhatsApp)', value: 'green' },
 ]

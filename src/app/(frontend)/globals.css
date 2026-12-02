@@ -44,8 +44,8 @@
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
   --font-mono: var(--font-geist-mono);
-  /* Goldeneye: brand body font first (Instrument Sans), Bangla falls back to Hind Siliguri */
-  --font-sans: var(--font-instrument), var(--font-geist-sans), var(--font-hind), sans-serif;
+  /* Pushpo: body font first (Manrope), Bangla falls back to Hind Siliguri */
+  --font-sans: var(--font-manrope), var(--font-geist-sans), var(--font-hind), sans-serif;
 }
 
 @layer utilities {
@@ -224,41 +224,58 @@ html[data-theme='light'] {
   opacity: initial;
 }
 
+/* Pushpo: page background is warm linen */
+html[data-theme='light'] body {
+  background: var(--color-ge-paper);
+  color: var(--color-ge-ink);
+}
+
 /* ------------------------------------------------------------------
-   Goldeneye design tokens (from project-sources design files)
-   Use as Tailwind classes, e.g. bg-ge-ink, text-ge-gold, border-ge-line
+   Pushpo design tokens — Phase 2: deep wine + logo red on warm linen
+   (Bay Icon layout, owner-approved draft in project-sources/home-wine-red).
+   The class names stay "ge-*" (shared code), e.g. bg-ge-ink, text-ge-gold.
+     ge-ink   = dark wine (text, dark sections)   ge-navy = deepest wine (footer)
+     ge-navy-2 = wine (numbers strip)              ge-gold = logo red (accents)
+     ge-gold-light = coral (red on dark)           ge-brass = red for italic words + prices
 ------------------------------------------------------------------- */
 @theme {
-  --color-ge-ink: #17205a;
-  --color-ge-navy: #121a4d;
-  --color-ge-navy-2: #1f2a6b;
-  --color-ge-gold: #ec5a62;
-  --color-ge-gold-soft: #fbe1e3;
-  --color-ge-gold-ink: #b3222c;
-  /* Pushpo: logo red for buttons with white text */
+  --color-ge-ink: #3a161d;
+  --color-ge-navy: #2b1015;
+  --color-ge-navy-2: #4a1a22;
+  --color-ge-gold: #d7313b;
+  --color-ge-gold-soft: #f8e1dc;
+  --color-ge-gold-ink: #a51d27;
+  --color-ge-gold-light: #f08a7c;
+  --color-ge-brass: #c8252f;
+  /* logo red for buttons with white text */
   --color-ge-cta: #c8252f;
-  --color-ge-paper: #f6f7fa;
-  --color-ge-paper-2: #edeff5;
-  --color-ge-line: #dfe3ec;
-  --color-ge-muted: #555c78;
+  --color-ge-paper: #faf6f0;
+  --color-ge-paper-2: #f2eadf;
+  --color-ge-line: #e7dccd;
+  --color-ge-muted: #6f605c;
   --color-ge-ok: #1f6b4a;
   --color-ge-ok-bg: #e3f1e9;
   --color-ge-warn: #8f4e10;
   --color-ge-warn-bg: #f8ead9;
-  --color-ge-sold: #6b6f7e;
-  --color-ge-sold-bg: #e6e6ea;
-  --font-display: var(--font-bricolage), var(--font-instrument), var(--font-hind), sans-serif;
-  --font-body: var(--font-instrument), system-ui, var(--font-hind), sans-serif;
+  --color-ge-sold: #74625e;
+  --color-ge-sold-bg: #ece4dc;
+  --font-display: var(--font-playfair), Georgia, var(--font-hind), serif;
+  --font-body: var(--font-manrope), system-ui, var(--font-hind), sans-serif;
   --font-bangla: var(--font-hind), sans-serif;
   --ease-ge: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer components {
-  /* Display headings (Bricolage Grotesque) */
+  /* Display headings (Playfair Display, one weight everywhere like the draft) */
   .ge-disp {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
-    font-optical-sizing: auto;
+    letter-spacing: -0.012em;
+    font-weight: 500 !important;
+    /* Pushpo: straight (lining) numbers in Playfair, easier to read in prices */
+    font-feature-settings: 'lnum' 1;
+  }
+  .ge-disp em {
+    font-style: italic;
   }
   /* Nav link with gold underline on hover / active */
   .ge-navlink {
@@ -307,7 +324,7 @@ html[data-theme='light'] {
   }
   .ge-lift:hover {
     transform: translateY(-4px);
-    box-shadow: 0 28px 56px -30px rgba(23,32,90, 0.45);
+    box-shadow: 0 28px 56px -30px rgba(43,16,21, 0.45);
   }
   .ge-zoom {
     overflow: hidden;
@@ -377,10 +394,10 @@ html[data-theme='light'] {
 /* Goldeneye: pulsing ring (master plan hotspot, "only N remain" dot) — design: .pulse */
 @keyframes ge-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(236,90,98, 0.55);
+    box-shadow: 0 0 0 0 rgba(215,49,59, 0.55);
   }
   100% {
-    box-shadow: 0 0 0 14px rgba(236,90,98, 0);
+    box-shadow: 0 0 0 14px rgba(215,49,59, 0);
   }
 }
 @layer components {
@@ -424,4 +441,9 @@ html[data-theme='light'] {
   .ge-marquee {
     animation: none !important;
   }
+}
+
+/* Pushpo: red buttons get a soft gradient (white text stays readable) */
+.bg-ge-cta {
+  background-image: linear-gradient(180deg, #d4313a 0%, #b71f29 100%);
 }

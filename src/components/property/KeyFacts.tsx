@@ -62,7 +62,7 @@ export const KeyFacts: React.FC<{ project: Project; baseType: BaseType | null }>
 
   return (
     <div className="ge-wrap relative z-[5] -mt-16">
-      <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] overflow-hidden rounded-3xl border border-ge-line bg-white text-ge-ink shadow-[0_30px_60px_-36px_rgba(23,32,90,.45)]">
+      <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] overflow-hidden rounded-3xl border border-ge-line bg-white text-ge-ink shadow-[0_30px_60px_-36px_rgba(43,16,21,.45)]">
         {items.map((item) => (
           <div
             className="border-b border-r border-ge-paper-2 px-7 py-6 last:border-r-0"

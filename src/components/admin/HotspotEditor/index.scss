@@ -55,7 +55,7 @@
     margin: -15px 0 0 -15px;
     border-radius: 99px;
     border: 3px solid #fff;
-    background: #17205a;
+    background: #2e1217;
     color: #fff;
     font: inherit;
     font-size: 11px;
@@ -68,8 +68,8 @@
       cursor: grabbing;
     }
     &.is-selected {
-      background: #ec5a62;
-      color: #17205a;
+      background: #d7313b;
+      color: #2e1217;
     }
     &.is-unplaced {
       border-style: dashed;

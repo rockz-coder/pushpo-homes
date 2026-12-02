@@ -29,7 +29,7 @@ export const TimelineBlock: React.FC<Pick<GeTimelineBlock, 'eyebrow' | 'heading'
           <Eyebrow className="text-ge-gold" text={eyebrow} />
           {heading && (
             <h2 className={h2Big}>
-              <HeadingText goldClass="text-ge-gold" text={heading} />
+              <HeadingText goldClass="text-ge-gold-light" text={heading} />
             </h2>
           )}
           <p
@@ -66,7 +66,7 @@ export const TimelineBlock: React.FC<Pick<GeTimelineBlock, 'eyebrow' | 'heading'
                       {m.title}
                     </span>
                     {m.text && (
-                      <span className="mt-2 block text-[15.5px] leading-[1.6] text-[#c5c9da]">
+                      <span className="mt-2 block text-[15.5px] leading-[1.6] text-[#dcc4c0]">
                         {m.text}
                       </span>
                     )}
@@ -258,7 +258,7 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
               ))}
             </div>
           )}
-          <div className="relative h-[280px] overflow-hidden rounded-[24px] border border-ge-line bg-[#e4e7ef]">
+          <div className="relative h-[280px] overflow-hidden rounded-[24px] border border-ge-line bg-[#ece2d6]">
             {embed ? (
               <iframe
                 allowFullScreen

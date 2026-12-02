@@ -43,7 +43,7 @@ export const PropertyHero: React.FC<{
       )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,32,90,.5)_0%,rgba(23,32,90,.2)_40%,rgba(23,32,90,.85)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(43,16,21,.5)_0%,rgba(43,16,21,.2)_40%,rgba(43,16,21,.85)_100%)]"
       />
 
       <div className="ge-wrap relative flex w-full flex-1 flex-col pb-[120px] pt-8">

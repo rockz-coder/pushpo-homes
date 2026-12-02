@@ -27,7 +27,7 @@ const STATUS_STYLE: Record<PlotStatus, string> = {
 const BADGE_STYLE: Record<PlotStatus, string> = {
   available: 'bg-ge-ok-bg text-ge-ok',
   reserved: 'bg-ge-warn-bg text-ge-warn',
-  sold: 'bg-ge-sold-bg text-[#4A4E5C]',
+  sold: 'bg-ge-sold-bg text-[#54403d]',
 }
 
 const pct = (rate: number) => Math.round(rate * 100)
@@ -160,7 +160,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                       'h-10 cursor-pointer rounded-full border px-3.5 text-sm font-semibold transition-colors',
                       on
                         ? 'border-ge-ink bg-ge-ink text-white'
-                        : 'border-[#c9cede] bg-transparent text-ge-ink',
+                        : 'border-[#dccbc6] bg-transparent text-ge-ink',
                     )}
                     key={id ?? 'all'}
                     onClick={() => setSizeFilter(id)}
@@ -181,7 +181,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
               row.isRoad ? (
                 <div
                   aria-hidden="true"
-                  className="grid h-[30px] place-items-center rounded-lg bg-[#e4e7ef] text-[11.5px] font-bold uppercase tracking-[.2em] text-ge-muted"
+                  className="grid h-[30px] place-items-center rounded-lg bg-[#ece2d6] text-[11.5px] font-bold uppercase tracking-[.2em] text-ge-muted"
                   key={row.id}
                 >
                   {t.road}
@@ -197,10 +197,10 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                     if (cell.kind === 'road')
                       return (
                         <span
-                          className="grid aspect-square place-items-center rounded-[10px] bg-[repeating-linear-gradient(-45deg,#e4e7ef,#E8E4DA_6px,#DDD8CC_6px,#DDD8CC_12px)] text-[10.5px] font-bold uppercase tracking-[.14em] text-ge-muted"
+                          className="grid aspect-square place-items-center rounded-[10px] bg-[repeating-linear-gradient(-45deg,#ece2d6,#E8E4DA_6px,#DDD8CC_6px,#DDD8CC_12px)] text-[10.5px] font-bold uppercase tracking-[.14em] text-ge-muted"
                           key={cell.id}
                         >
-                          <span className="rounded bg-[#e4e7ef]/90 px-1">{t.road}</span>
+                          <span className="rounded bg-[#ece2d6]/90 px-1">{t.road}</span>
                         </span>
                       )
                     const isSel = selected?.id === cell.id
@@ -276,11 +276,11 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="m-0 text-[13px] text-[#c5c9da]">{t.selectedPlot}</p>
+                  <p className="m-0 text-[13px] text-[#dcc4c0]">{t.selectedPlot}</p>
                   <p className="ge-disp m-0 mt-0.5 text-[40px] font-semibold leading-none tabular-nums">
                     {selected.label}
                   </p>
-                  <p className="m-0 mt-1 text-sm text-[#c5c9da]">{selected.title}</p>
+                  <p className="m-0 mt-1 text-sm text-[#dcc4c0]">{selected.title}</p>
                 </div>
                 <span
                   className={cn(
@@ -293,13 +293,13 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
               </div>
               <dl className="m-0 grid grid-cols-2 gap-3.5">
                 <div>
-                  <dt className="text-[12.5px] text-[#c5c9da]">{t.size}</dt>
+                  <dt className="text-[12.5px] text-[#dcc4c0]">{t.size}</dt>
                   <dd className="m-0 mt-0.5 font-semibold tabular-nums">
                     {sizeText(selected.size, isLand)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[12.5px] text-[#c5c9da]">{t.facing}</dt>
+                  <dt className="text-[12.5px] text-[#dcc4c0]">{t.facing}</dt>
                   <dd className="m-0 mt-0.5 font-semibold">
                     {selected.facing || '—'}
                     {selected.cornerPremium ? ` · ${t.corner.toLowerCase()}` : ''}
@@ -307,7 +307,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                 </div>
                 {isLand && (
                   <div>
-                    <dt className="text-[12.5px] text-[#c5c9da]">{t.roadWidth}</dt>
+                    <dt className="text-[12.5px] text-[#dcc4c0]">{t.roadWidth}</dt>
                     <dd className="m-0 mt-0.5 font-semibold">
                       {selected.roadFt !== null ? `${selected.roadFt} ft` : '—'}
                     </dd>
@@ -315,12 +315,12 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                 )}
               </dl>
               <div className="border-t border-white/[.14] pt-3.5">
-                <p className="m-0 text-[13px] text-[#c5c9da]">{t.plotPrice}</p>
+                <p className="m-0 text-[13px] text-[#dcc4c0]">{t.plotPrice}</p>
                 <p className="ge-disp m-0 mt-0.5 text-[36px] font-semibold tabular-nums text-ge-gold-soft">
                   {total !== null ? formatTaka(total) : t.priceOnRequest}
                 </p>
                 {booking !== null && (
-                  <p className="m-0 mt-1 text-[13.5px] tabular-nums text-[#c5c9da]">
+                  <p className="m-0 mt-1 text-[13.5px] tabular-nums text-[#dcc4c0]">
                     {t.bookingMoney(formatTaka(booking), pct(BOOKING_RATE))}
                   </p>
                 )}
@@ -419,7 +419,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
 
           <div className="flex flex-[1_1_300px] flex-col gap-2.5">
             <div className="rounded-[20px] bg-ge-ink p-[22px] text-white">
-              <p className="m-0 text-[13.5px] text-[#c5c9da]">{t.monthlyInstalment}</p>
+              <p className="m-0 text-[13.5px] text-[#dcc4c0]">{t.monthlyInstalment}</p>
               <p
                 aria-live="polite"
                 className="ge-disp m-0 mt-1 text-[40px] font-semibold leading-none tabular-nums md:text-[52px]"

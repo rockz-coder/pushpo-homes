@@ -4,36 +4,36 @@
 
 :root,
 html[data-theme='light'] {
-  --font-body: 'Instrument Sans', system-ui, 'Hind Siliguri', sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Instrument Sans', 'Hind Siliguri', sans-serif;
+  --font-body: 'Manrope', system-ui, 'Hind Siliguri', sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Hind Siliguri', serif;
 
   // Payload's grey scale → warm paper to navy
   --theme-elevation-0: #ffffff;
-  --theme-elevation-50: #f9fafc;
-  --theme-elevation-100: #eef0f5;
-  --theme-elevation-150: #dfe3ec;
-  --theme-elevation-200: #d3d8e4;
+  --theme-elevation-50: #fcf8f3;
+  --theme-elevation-100: #f4ece3;
+  --theme-elevation-150: #e7dccd;
+  --theme-elevation-200: #e2d4c6;
   --theme-elevation-250: #c9c2b3;
   --theme-elevation-300: #b4ae9f;
   --theme-elevation-350: #a19c8f;
   --theme-elevation-400: #8d8a80;
   --theme-elevation-450: #7a7871;
   --theme-elevation-500: #676763;
-  --theme-elevation-550: #5a5d68;
-  --theme-elevation-600: #4d5265;
-  --theme-elevation-650: #414864;
-  --theme-elevation-700: #353e60;
+  --theme-elevation-550: #6a5a57;
+  --theme-elevation-600: #5e4a47;
+  --theme-elevation-650: #523a3d;
+  --theme-elevation-700: #47282d;
   --theme-elevation-750: #2a345a;
-  --theme-elevation-800: #1f2a6b;
+  --theme-elevation-800: #4a1a22;
   --theme-elevation-850: #182249;
   --theme-elevation-900: #131b3f;
   --theme-elevation-950: #0f1636;
-  --theme-elevation-1000: #17205a;
+  --theme-elevation-1000: #2e1217;
 
-  --theme-bg: #f6f7fa;
+  --theme-bg: #faf6f0;
   --theme-input-bg: #ffffff;
-  --theme-text: #17205a;
-  --theme-border-color: #dfe3ec;
+  --theme-text: #2e1217;
+  --theme-border-color: #e7dccd;
   --style-radius-s: 8px;
   --style-radius-m: 12px;
   --style-radius-l: 16px;
@@ -57,18 +57,18 @@ h3,
 
 // ---------- Buttons ----------
 .btn--style-primary {
-  background: #17205a !important;
+  background: #2e1217 !important;
   color: #fff !important;
   border-radius: 12px !important;
   &:hover:not(:disabled) {
-    background: #1f2a6b !important;
+    background: #4a1a22 !important;
   }
 }
 .btn--style-secondary {
   border-radius: 12px !important;
   background: #fff !important;
-  box-shadow: inset 0 0 0 1px #d3d8e4 !important;
-  color: #17205a !important;
+  box-shadow: inset 0 0 0 1px #e2d4c6 !important;
+  color: #2e1217 !important;
 }
 .btn--style-pill,
 .pill {
@@ -85,9 +85,9 @@ h3,
 
 // ---------- Top bar (breadcrumb + locale) ----------
 .app-header {
-  background: rgba(246,247,250, 0.92);
+  background: rgba(250,246,240, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid #dfe3ec;
+  border-bottom: 1px solid #e7dccd;
 }
 
 // ---------- List view (design A3) ----------
@@ -98,7 +98,7 @@ h3,
   }
   .table {
     background: #fff;
-    border: 1px solid #dfe3ec;
+    border: 1px solid #e7dccd;
     border-radius: 18px;
     overflow: hidden;
   }
@@ -106,17 +106,17 @@ h3,
     background: #fff;
   }
   .table thead th {
-    background: #f9fafc;
-    color: #555c78;
+    background: #fcf8f3;
+    color: #6f605c;
     font-size: 12.5px;
     font-weight: 600;
   }
   .table tbody tr:hover td {
-    background: #f9fafc;
+    background: #fcf8f3;
   }
   .table td,
   .table th {
-    border-bottom: 1px solid #edeff5;
+    border-bottom: 1px solid #f2eadf;
   }
   .list-controls__wrap,
   .search-filter {
@@ -145,7 +145,7 @@ h3,
 // Main area as a white card
 .document-fields__main .document-fields__edit {
   background: #fff;
-  border: 1px solid #dfe3ec;
+  border: 1px solid #e7dccd;
   border-radius: 20px;
   padding: 24px !important;
   margin: 20px 0;
@@ -154,7 +154,7 @@ h3,
 // Sidebar fields as white panels
 .document-fields__sidebar-fields {
   background: #fff;
-  border: 1px solid #dfe3ec;
+  border: 1px solid #e7dccd;
   border-radius: 20px;
   padding: 18px !important;
   margin: 20px 0;
@@ -167,21 +167,21 @@ h3,
   gap: 4px;
   padding: 4px;
   border-radius: 14px;
-  background: #edeff5;
+  background: #f2eadf;
   border-bottom: 0 !important;
 }
 .tabs-field__tab-button {
   border-radius: 10px;
   padding: 8px 14px !important;
   font-weight: 600;
-  color: #555c78;
+  color: #6f605c;
   &::after {
     display: none !important;
   }
   &--active {
     background: #fff;
-    color: #17205a;
-    box-shadow: 0 2px 6px -3px rgba(23,32,90, 0.35);
+    color: #2e1217;
+    box-shadow: 0 2px 6px -3px rgba(43,16,21, 0.35);
   }
 }
 
@@ -195,13 +195,13 @@ h3,
 
 // Document header buttons area
 .doc-controls {
-  background: rgba(246,247,250, 0.92);
+  background: rgba(250,246,240, 0.92);
   backdrop-filter: blur(10px);
 }
 
 // ---------- Login (design A1): navy story panel + light form ----------
 .template-minimal {
-  background: #f6f7fa;
+  background: #faf6f0;
 }
 @media (min-width: 900px) {
   .template-minimal {
@@ -223,9 +223,9 @@ h3,
       align-items: flex-end;
       padding: 56px 56px 64px;
       background:
-        radial-gradient(circle at 70% 20%, rgba(236,90,98, 0.28), transparent 42%),
+        radial-gradient(circle at 70% 20%, rgba(215,49,59, 0.28), transparent 42%),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 64px),
-        linear-gradient(165deg, #1f2a6b 0%, #17205a 65%);
+        linear-gradient(165deg, #4a1a22 0%, #2e1217 65%);
       color: #fff;
       font-family: var(--font-display);
       font-size: clamp(36px, 3.6vw, 56px);
@@ -239,7 +239,7 @@ h3,
       position: fixed;
       left: 56px;
       bottom: calc(64px + 2.1 * clamp(36px, 3.6vw, 56px) + 18px);
-      color: #ec5a62;
+      color: #d7313b;
       font-size: 12px;
       letter-spacing: 0.16em;
       font-weight: 700;
@@ -264,13 +264,13 @@ h3,
     font-size: 24px;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: #17205a;
+    color: #2e1217;
   }
   &__sub {
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #b3222c;
+    color: #a51d27;
     font-weight: 700;
   }
 }
@@ -283,7 +283,7 @@ h3,
   }
   p {
     margin: 6px 0 0;
-    color: #555c78;
+    color: #6f605c;
   }
 }
 .login__brand {

@@ -117,10 +117,11 @@ export const HomeSearch: React.FC<{
 /* ------------------------------ Properties slider ------------------------------ */
 
 const TYPE_LABEL: Record<BaseType, string> = { land: 'Land', flat: 'Flat', hotel: 'Hotel share' }
-const STATUS_CLS: Record<string, string> = {
-  ready: 'bg-ge-ok-bg text-ge-ok',
-  construction: 'bg-ge-warn-bg text-ge-warn',
-  upcoming: 'bg-white text-ge-ink',
+/** Pushpo: coloured dot in the white status pill (Bay Icon style cards). */
+const STATUS_DOT: Record<string, string> = {
+  ready: 'bg-ge-ok',
+  construction: 'bg-[#d08a1c]',
+  upcoming: 'bg-ge-gold',
 }
 
 /** Drag with the mouse to scroll sideways (touch screens scroll by themselves). */
@@ -189,16 +190,17 @@ export const ProjectsSlider: React.FC<{
     )
 
   return (
-    <section className="pb-20 pt-16 md:pb-24 md:pt-20">
+    <section className="py-20 md:py-[120px]">
       <div className="ge-wrap flex flex-wrap items-end justify-between gap-6">
         <div>
           {eyebrow && (
-            <p className="m-0 mb-3 text-xs font-bold uppercase tracking-[.16em] text-ge-gold-ink">
+            <p className="m-0 mb-4 flex items-center gap-3.5 text-[12.5px] font-extrabold uppercase tracking-[.18em] text-ge-gold-ink">
+              <span className="h-[1.5px] w-[34px] bg-current" />
               {eyebrow}
             </p>
           )}
           {heading && (
-            <h2 className="ge-disp m-0 text-[36px] font-semibold leading-none md:text-[56px]">
+            <h2 className="ge-disp m-0 text-[40px] leading-[1.04] text-ge-ink md:text-[60px]">
               <HeadingText text={heading} />
             </h2>
           )}
@@ -259,7 +261,7 @@ export const ProjectsSlider: React.FC<{
         onPointerUp={drag.onPointerUp}
         ref={drag.ref}
       >
-        <div className="flex w-max gap-6 px-5 pb-5 pt-1 md:px-[max(40px,calc((100vw-1280px)/2))]">
+        <div className="flex w-max gap-7 px-5 pb-5 pt-1 md:px-[max(40px,calc((100vw-1296px)/2))]">
           {shown.map((c) => (
             <SliderCard card={c} key={c.id} />
           ))}
@@ -267,8 +269,11 @@ export const ProjectsSlider: React.FC<{
       </div>
       {link?.label && link.url && (
         <div className="ge-wrap mt-4">
-          <Link className="font-semibold text-ge-navy" href={link.url}>
-            {link.label}
+          <Link
+            className="ge-btn inline-flex h-12 items-center gap-2.5 rounded-full border-[1.5px] border-ge-navy-2 px-6 font-bold text-ge-navy-2 no-underline"
+            href={link.url}
+          >
+            {link.label} <Arrow size={15} />
           </Link>
         </div>
       )}
@@ -281,10 +286,19 @@ const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
   const status = card.status
     ? projectStatusOptions.find((o) => o.value === card.status)?.label
     : null
+  const beds = card.bedrooms.length
+    ? Math.min(...card.bedrooms) === Math.max(...card.bedrooms)
+      ? `${card.bedrooms[0]} beds`
+      : `${Math.min(...card.bedrooms)}–${Math.max(...card.bedrooms)} beds`
+    : null
+  const chips = [
+    beds,
+    card.status !== 'ready' && card.handoverYear ? `Handover ${card.handoverYear}` : null,
+  ].filter(Boolean) as string[]
   return (
-    <article className="ge-lift flex w-[400px] max-w-[82vw] snap-start flex-col overflow-hidden rounded-[22px] border border-ge-line bg-white">
+    <article className="ge-lift flex w-[413px] max-w-[84vw] snap-start flex-col overflow-hidden rounded-[28px] border border-ge-line bg-white">
       <Link
-        className="ge-zoom relative block aspect-[5/4] bg-ge-navy"
+        className="ge-zoom relative block h-[236px] bg-ge-navy"
         draggable={false}
         href={href}
         tabIndex={-1}
@@ -294,73 +308,62 @@ const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
             fill
             imgClassName="object-cover pointer-events-none"
             resource={card.image}
-            size="400px"
+            size="420px"
           />
         )}
-        <span className="absolute left-4 top-4 flex gap-1.5">
-          {status && card.status && (
-            <span
-              className={cn('rounded-full px-3 py-1.5 text-xs font-bold', STATUS_CLS[card.status])}
-            >
-              {status}
-            </span>
-          )}
-          {card.baseType && (
-            <span className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-ge-ink">
-              {TYPE_LABEL[card.baseType]}
-            </span>
-          )}
+        {status && card.status && (
+          <span className="absolute left-[18px] top-[18px] flex items-center gap-2 rounded-full bg-white px-[13px] py-[7px] text-[12.5px] font-extrabold text-ge-ink">
+            <span className={cn('size-2 rounded-full', STATUS_DOT[card.status])} />
+            {status}
+          </span>
+        )}
+        <span className="absolute bottom-[18px] right-[18px] rounded-full bg-[rgba(43,16,21,.85)] px-[13px] py-[7px] text-[13px] font-extrabold text-white">
+          {card.availableCount > 0
+            ? `${card.availableCount} ${card.availableCount === 1 ? 'flat' : 'flats'} left`
+            : 'Sold out'}
         </span>
       </Link>
-      <div className="flex flex-1 flex-col gap-3.5 px-6 pb-6 pt-[22px]">
-        <div>
-          {card.cardLabel && (
-            <p className="m-0 mb-1.5 text-[12.5px] font-bold uppercase tracking-[.06em] text-ge-gold-ink">
-              {card.cardLabel}
-            </p>
-          )}
-          <h3 className="ge-disp m-0 text-[26px] font-semibold leading-[1.1]">
-            <Link
-              className="text-ge-ink no-underline hover:underline"
-              draggable={false}
-              href={href}
-            >
-              {card.title}
-            </Link>
-          </h3>
-          {card.location && (
-            <p className="m-0 mt-1.5 flex items-center gap-1.5 text-[14.5px] text-ge-muted">
-              <svg
-                aria-hidden="true"
-                className="shrink-0"
-                fill="none"
-                height="14"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                width="14"
+      <div className="flex flex-1 flex-col p-[26px]">
+        <h3 className="ge-disp m-0 text-[30px] leading-[1.1]">
+          <Link
+            className="text-ge-navy-2 no-underline hover:underline"
+            draggable={false}
+            href={href}
+          >
+            {card.title}
+          </Link>
+        </h3>
+        {card.location && (
+          <p className="m-0 mb-4 mt-1.5 line-clamp-1 text-[15px] text-ge-muted">{card.location}</p>
+        )}
+        {chips.length > 0 && (
+          <div className="mb-[22px] flex flex-wrap gap-2">
+            {chips.map((c) => (
+              <span
+                className="rounded-full bg-ge-paper-2 px-3 py-1.5 text-[13px] font-bold text-ge-ink"
+                key={c}
               >
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span className="line-clamp-1">{card.location}</span>
-            </p>
-          )}
-        </div>
-        <div className="mt-auto flex items-end justify-between border-t border-ge-paper-2 pt-3.5">
+                {c}
+              </span>
+            ))}
+          </div>
+        )}
+        <div className="mt-auto flex items-end justify-between border-t border-ge-line pt-[18px]">
           <div>
-            <span className="block text-xs text-ge-muted">Starting from</span>
-            <span className="ge-disp text-2xl font-semibold tabular-nums">
+            <span className="block text-[11.5px] font-extrabold uppercase tracking-[.14em] text-ge-muted">
+              Price from
+            </span>
+            <span className="ge-disp text-[28px] tabular-nums text-ge-brass">
               {card.minPrice !== null ? formatTaka(card.minPrice) : card.startingPrice || '—'}
             </span>
           </div>
           <Link
-            className="ge-btn inline-flex h-11 items-center gap-2 rounded-full bg-ge-ink px-[18px] text-sm font-semibold text-white no-underline"
+            aria-label={`View ${card.title}`}
+            className="ge-btn grid size-12 place-items-center rounded-full bg-ge-navy-2 text-white no-underline"
             draggable={false}
             href={href}
           >
-            View
-            <Arrow size={14} />
+            <Arrow size={16} />
           </Link>
         </div>
       </div>
@@ -416,7 +419,7 @@ export const MasterPlanViewer: React.FC<{
             <p className="m-0 text-xs font-bold uppercase tracking-[.12em] text-ge-gold">{tag}</p>
           )}
           <p className="ge-disp m-0 mb-1.5 mt-1 text-[22px] font-semibold">{spot.label}</p>
-          {spot.note && <p className="m-0 text-sm leading-normal text-[#c5c9da]">{spot.note}</p>}
+          {spot.note && <p className="m-0 text-sm leading-normal text-[#dcc4c0]">{spot.note}</p>}
         </div>
       )}
     </div>
@@ -443,7 +446,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
 
   const button = (
     <span className="ge-btn ge-pulse absolute left-1/2 top-[42%] -ml-14 -mt-14 grid size-28 place-items-center rounded-full bg-white">
-      <svg aria-hidden="true" fill="#17205a" height="34" viewBox="0 0 24 24" width="34">
+      <svg aria-hidden="true" fill="#2e1217" height="34" viewBox="0 0 24 24" width="34">
         <path d="M8 5v14l11-7z" />
       </svg>
     </span>
@@ -470,7 +473,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
         <div
           aria-label={title}
           aria-modal="true"
-          className="fixed inset-0 z-[95] grid place-items-center bg-[rgba(23,32,90,.85)] p-4"
+          className="fixed inset-0 z-[95] grid place-items-center bg-[rgba(43,16,21,.85)] p-4"
           onClick={() => setOpen(false)}
           role="dialog"
         >
@@ -558,13 +561,13 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
                 viewBox="0 0 120 120"
                 width="160"
               >
-                <circle cx="60" cy="60" fill="none" r={R} stroke="#edeff5" strokeWidth="8" />
+                <circle cx="60" cy="60" fill="none" r={R} stroke="#f2eadf" strokeWidth="8" />
                 <circle
                   cx="60"
                   cy="60"
                   fill="none"
                   r={R}
-                  stroke="#ec5a62"
+                  stroke="#d7313b"
                   strokeDasharray={dash}
                   strokeLinecap="round"
                   strokeWidth="8"
@@ -704,6 +707,36 @@ const Slider: React.FC<{
   </div>
 )
 
+const Picks: React.FC<{
+  label: string
+  options: number[]
+  value: number
+  suffix: string
+  onChange: (v: number) => void
+}> = ({ label, options, value, suffix, onChange }) => (
+  <div className="flex flex-wrap items-center gap-2" role="group" aria-label={label}>
+    <span className="mr-1 min-w-[92px] text-[13.5px] font-bold text-ge-muted">{label}</span>
+    {options.map((o) => (
+      <button
+        aria-pressed={value === o}
+        className={cn(
+          'h-9 cursor-pointer rounded-full border-[1.5px] px-3.5 text-[13.5px] font-bold',
+          value === o
+            ? 'border-ge-navy-2 bg-ge-navy-2 text-white'
+            : 'border-ge-line bg-white text-ge-ink',
+        )}
+        key={o}
+        onClick={() => onChange(o)}
+        type="button"
+      >
+        {o}
+        {suffix}
+      </button>
+    ))}
+  </div>
+)
+
+/** Pushpo: EMI calculator card (Bay Icon style: big price, slider, quick picks, dark result). */
 export const EmiCalculator: React.FC<{
   start: { price: number; down: number; years: number; rate: number }
   note?: string | null
@@ -721,105 +754,76 @@ export const EmiCalculator: React.FC<{
   const total = emi * n
   const interest = Math.max(0, total - loan)
   const pPct = total > 0 ? Math.round((loan / total) * 100) : 100
+  const uniq = (list: number[]) => [...new Set(list)].sort((a, b) => a - b)
 
   return (
-    <div className="flex flex-wrap gap-14">
-      <div className="flex flex-[1_1_520px] flex-col gap-8">
-        <Slider
-          hint={['৳30 Lakh', '৳5 Crore']}
-          id="ge-emi-price"
-          label="Property price"
-          max={50_000_000}
-          min={3_000_000}
-          onChange={setPrice}
-          shown={formatTaka(price)}
-          step={500_000}
-          value={price}
-        />
-        <Slider
-          id="ge-emi-down"
-          label="Down payment"
-          max={60}
-          min={10}
-          onChange={setDown}
-          shown={`${down}% · ${formatTaka((price * down) / 100)}`}
-          step={5}
-          value={down}
-        />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-7">
-          <Slider
-            id="ge-emi-years"
-            label="Tenure"
-            max={25}
-            min={5}
-            onChange={setYears}
-            shown={`${years} yrs`}
-            step={1}
-            value={years}
-          />
-          <Slider
-            id="ge-emi-rate"
-            label="Interest rate"
-            max={14}
-            min={7}
-            onChange={setRate}
-            shown={`${rate}%`}
-            step={0.25}
-            value={rate}
-          />
-        </div>
-        {note && <p className="m-0 text-[13.5px] text-ge-muted">{note}</p>}
+    <div className="rounded-[32px] border border-ge-line bg-ge-paper p-6 md:p-[38px]">
+      <label
+        className="block text-[12.5px] font-extrabold uppercase tracking-[.18em] text-ge-gold-ink"
+        htmlFor="ge-emi-price"
+      >
+        Flat price
+      </label>
+      <p className="ge-disp m-0 mt-1 text-[52px] leading-none tabular-nums text-ge-navy-2 md:text-[76px]">
+        {formatTaka(price)}
+      </p>
+      <input
+        className="mt-6 w-full accent-ge-gold"
+        id="ge-emi-price"
+        max={30_000_000}
+        min={5_000_000}
+        onChange={(e) => setPrice(Number(e.target.value))}
+        step={500_000}
+        type="range"
+        value={price}
+      />
+      <div className="mt-1 flex justify-between text-[13px] font-semibold text-ge-muted">
+        <span>৳50 Lakh</span>
+        <span>৳3 Crore</span>
       </div>
-      <div className="flex flex-[1_1_420px] flex-col gap-7 rounded-[28px] bg-ge-ink p-8 text-white md:p-10">
-        <div>
-          <p className="m-0 text-sm text-[#c5c9da]">Estimated monthly instalment</p>
-          <p
-            aria-live="polite"
-            className="ge-disp m-0 mt-1.5 text-[52px] font-semibold leading-none tabular-nums md:text-[76px]"
-          >
-            {taka(emi)}
-          </p>
-        </div>
-        <div>
-          <div className="flex h-2.5 overflow-hidden rounded-full bg-ge-navy-2">
-            <span className="bg-ge-gold" style={{ width: `${pPct}%` }} />
-            <span className="flex-1 bg-[#6F7BB8]" />
+      <div className="mb-6 mt-5 flex flex-col gap-2.5">
+        <Picks label="Down payment" onChange={setDown} options={uniq([10, 20, 30, start.down])} suffix="%" value={down} />
+        <Picks label="Years" onChange={setYears} options={uniq([10, 15, 20, 25, start.years])} suffix="" value={years} />
+        <Picks label="Interest" onChange={setRate} options={uniq([9, 10, 11, 12, start.rate])} suffix="%" value={rate} />
+      </div>
+      <div className="rounded-[24px] bg-ge-navy p-6 text-white md:px-[30px] md:py-7">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#d6aea8]">
+              Every month
+            </p>
+            <p aria-live="polite" className="ge-disp m-0 mt-1 text-[40px] leading-[1.05] tabular-nums md:text-[46px]">
+              {taka(emi)}
+            </p>
           </div>
-          <div className="mt-2.5 flex gap-5 text-[13px] text-[#c5c9da]">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-2.5 rounded-[3px] bg-ge-gold" />
-              Principal
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-2.5 rounded-[3px] bg-[#6F7BB8]" />
-              Interest
-            </span>
+          <div className="text-right">
+            <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#d6aea8]">
+              Down payment
+            </p>
+            <p className="ge-disp m-0 mt-1 text-[26px] tabular-nums text-ge-gold-light">
+              {formatTaka((price * down) / 100)}
+            </p>
           </div>
         </div>
-        <dl className="m-0 flex flex-col">
-          {[
-            ['Loan amount', formatTaka(loan)],
-            ['Total interest', formatTaka(interest)],
-            ['Total payable', formatTaka(total)],
-          ].map(([k, v], i) => (
-            <div className="flex justify-between border-t border-white/10 py-3.5" key={k}>
-              <dt className="text-[#c5c9da]">{k}</dt>
-              <dd className={cn('m-0 font-semibold tabular-nums', i === 2 && 'text-ge-gold-soft')}>
-                {v}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {link?.label && link.url && (
-          <Link
-            className="ge-btn mt-auto inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-ge-cta font-bold text-white no-underline"
-            href={link.url}
-          >
-            {link.label}
-            <Arrow />
-          </Link>
-        )}
+        <div aria-hidden="true" className="mt-[18px] flex h-2 overflow-hidden rounded-full">
+          <span className="bg-ge-gold-light" style={{ width: `${pPct}%` }} />
+          <span className="flex-1 bg-white/25" />
+        </div>
+        <p className="m-0 mt-3 text-sm text-[#e0c9c5]">
+          Loan {formatTaka(loan)} at {rate}% for {years} years · total interest{' '}
+          {formatTaka(interest)}
+        </p>
       </div>
+      {note && <p className="m-0 mt-4 text-[13.5px] text-ge-muted">{note}</p>}
+      {link?.label && link.url && (
+        <Link
+          className="ge-btn mt-[18px] inline-flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-ge-cta font-bold text-white no-underline"
+          href={link.url}
+        >
+          {link.label}
+          <Arrow />
+        </Link>
+      )}
     </div>
   )
 }
@@ -882,7 +886,7 @@ export const TestimonialsSwitcher: React.FC<{ heading?: string | null; items: Te
           <svg aria-hidden="true" height="44" viewBox="0 0 56 44" width="56">
             <path
               d="M0 44V26C0 11 8 2 22 0l2 6c-8 2-12 8-12 16h10v22zm32 0V26c0-15 8-24 22-26l2 6c-8 2-12 8-12 16h10v22z"
-              fill="#ec5a62"
+              fill="#d7313b"
             />
           </svg>
           <blockquote

@@ -35,6 +35,9 @@ export const demoImages = {
   },
   tower: { file: 'tower.jpg', fallback: 'image-post1.webp', alt: 'Demo · tower at sunset' },
   family: { file: 'family.jpg', fallback: 'image-post3.webp', alt: 'Demo · a family at home' },
+  living: { file: 'living.jpg', fallback: 'image-post2.webp', alt: 'Demo · living room' },
+  showflat: { file: 'showflat.jpg', fallback: 'image-post2.webp', alt: 'Demo · show flat' },
+  duplex: { file: 'duplex.jpg', fallback: 'image-post1.webp', alt: 'Demo · duplex flat' },
 } as const
 export type ImageKey = keyof typeof demoImages
 

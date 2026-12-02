@@ -50,7 +50,7 @@ export default async function PropertiesPage() {
                 <p className="ge-disp m-0 text-[44px] font-semibold tabular-nums text-ge-gold">
                   {item.value}
                 </p>
-                <p className="m-0 mt-1 text-[#c5c9da]">{item.text}</p>
+                <p className="m-0 mt-1 text-[#dcc4c0]">{item.text}</p>
               </div>
             ))}
           </div>
@@ -87,7 +87,7 @@ export default async function PropertiesPage() {
                   {cta.heading}
                 </h2>
               )}
-              {cta?.text && <p className="m-0 text-[#2d3352]">{cta.text}</p>}
+              {cta?.text && <p className="m-0 text-[#3d2a2c]">{cta.text}</p>}
               {cta?.link?.label && (
                 <CMSLink
                   className="ge-btn inline-flex h-[50px] items-center self-start rounded-full bg-ge-ink px-[22px] font-semibold text-white no-underline"

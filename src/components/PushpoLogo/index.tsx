@@ -12,9 +12,9 @@ import { cn } from '@/utilities/ui'
 export const PUSHPO_NAVY = '#1f2a6b'
 export const PUSHPO_RED = '#d7313b'
 /** Lighter red that reads well on dark navy. */
-const RED_ON_DARK = '#ec5a62'
+const RED_ON_DARK = '#f08a7c'
 
-const DISPLAY = "var(--font-bricolage), 'Bricolage Grotesque', 'Arial Black', Arial, sans-serif"
+const DISPLAY = "var(--font-manrope), 'Manrope', 'Arial Black', Arial, sans-serif"
 const SERIF = "Georgia, 'Times New Roman', serif"
 
 type LogoProps = {
@@ -55,7 +55,7 @@ export const PushpoLogo: React.FC<LogoProps> = ({
       />
       <path d="M189 34 V14 H202 V40" fill="none" stroke={red} strokeWidth="6" />
       <rect fill={red} height="14" width="14" x="135" y="27" />
-      <path d="M142 27 V41 M135 34 H149" stroke={light ? '#121a4d' : '#ffffff'} strokeWidth="2" />
+      <path d="M142 27 V41 M135 34 H149" stroke={light ? '#2b1015' : '#ffffff'} strokeWidth="2" />
       <rect fill="none" height="54" stroke={red} strokeWidth="6" width="40" x="12" y="58" />
       <path d="M32 58 V112 M12 80 H52" stroke={red} strokeWidth="5" />
       <text

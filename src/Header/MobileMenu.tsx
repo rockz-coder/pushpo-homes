@@ -41,14 +41,14 @@ export const MobileMenu: React.FC<Props> = ({
     <div
       aria-label="Menu"
       aria-modal="true"
-      className="fixed inset-0 z-100 flex flex-col overflow-auto bg-ge-ink px-6 pb-8 pt-5 text-ge-paper"
+      className="fixed inset-0 z-100 flex flex-col overflow-auto bg-ge-navy px-6 pb-8 pt-5 text-ge-paper"
       role="dialog"
     >
       <div className="flex items-center justify-between">
         <span className="ge-disp text-[22px] font-bold">Pushpo Homes</span>
         <button
           aria-label="Close menu"
-          className="h-11 w-11 cursor-pointer rounded-full border border-[rgba(246,247,250,.25)] bg-transparent text-[22px] text-ge-paper"
+          className="h-11 w-11 cursor-pointer rounded-full border border-[rgba(250,246,240,.25)] bg-transparent text-[22px] text-ge-paper"
           onClick={onClose}
           type="button"
         >
@@ -76,7 +76,7 @@ export const MobileMenu: React.FC<Props> = ({
       <div className="mt-auto grid grid-cols-2 gap-2.5 pt-8">
         {phoneHref && (
           <a
-            className="grid h-[52px] place-items-center rounded-full border border-[rgba(246,247,250,.3)] font-semibold no-underline"
+            className="grid h-[52px] place-items-center rounded-full border border-[rgba(250,246,240,.3)] font-semibold no-underline"
             href={phoneHref}
           >
             Call

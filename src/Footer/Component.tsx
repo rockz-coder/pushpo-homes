@@ -35,11 +35,11 @@ export async function Footer() {
   const navItems = footerData?.navItems || []
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-ge-ink font-body text-[#d6dae6]">
+    <footer className="relative mt-auto overflow-hidden bg-ge-navy font-body text-[#e0c9c5]">
       <div className="ge-wrap pt-[88px]">
         {/* ---------- Newsletter band ---------- */}
         {newsletter?.enabled !== false && (
-          <div className="flex flex-wrap items-end justify-between gap-8 border-b border-[rgba(214,218,230,.16)] pb-14">
+          <div className="flex flex-wrap items-end justify-between gap-8 border-b border-[rgba(224,201,197,.16)] pb-14">
             <div className="max-w-[560px]">
               {newsletter?.eyebrow && (
                 <p className="mb-3.5 mt-0 text-xs font-bold uppercase tracking-[.16em] text-ge-gold">
@@ -58,7 +58,7 @@ export async function Footer() {
                 Email address
               </label>
               <input
-                className="h-[54px] flex-[1_1_240px] rounded-full border border-[rgba(214,218,230,.28)] bg-white/[.04] px-[22px] text-[15px] text-white placeholder:text-[#a6abc0]"
+                className="h-[54px] flex-[1_1_240px] rounded-full border border-[rgba(224,201,197,.28)] bg-white/[.04] px-[22px] text-[15px] text-white placeholder:text-[#b89f9b]"
                 id="ge-nl-email"
                 placeholder={newsletter?.placeholder || ''}
                 type="email"
@@ -87,7 +87,7 @@ export async function Footer() {
                   return (
                     <a
                       aria-label={socialNames[item.platform]}
-                      className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(214,218,230,.25)] transition-colors hover:border-ge-gold hover:text-ge-gold"
+                      className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(224,201,197,.25)] transition-colors hover:border-ge-gold hover:text-ge-gold"
                       href={item.url}
                       key={item.id || i}
                       rel="noopener noreferrer"
@@ -147,7 +147,7 @@ export async function Footer() {
                 </a>
               )}
               {headOffice.hours && (
-                <p className="m-0 text-[13.5px] text-[#a6abc0]">{headOffice.hours}</p>
+                <p className="m-0 text-[13.5px] text-[#b89f9b]">{headOffice.hours}</p>
               )}
             </div>
           )}
@@ -158,15 +158,15 @@ export async function Footer() {
       {wordmark && (
         <p
           aria-hidden="true"
-          className="ge-disp m-0 mb-[-0.2em] select-none whitespace-nowrap text-center text-[19.5vw] font-bold leading-[.8] tracking-[-0.06em] text-ge-navy"
+          className="ge-disp m-0 mb-[-0.12em] select-none whitespace-nowrap text-center text-[11.5vw] italic leading-[.95] text-[rgba(240,138,124,.1)]"
         >
           {wordmark}
         </p>
       )}
 
       {/* ---------- Bottom bar ---------- */}
-      <div className="relative border-t border-[rgba(214,218,230,.16)] bg-ge-ink">
-        <div className="ge-wrap flex flex-wrap items-center justify-between gap-3 py-[22px] text-[13px] text-[#a6abc0]">
+      <div className="relative border-t border-[rgba(224,201,197,.16)] bg-ge-navy">
+        <div className="ge-wrap flex flex-wrap items-center justify-between gap-3 py-[22px] text-[13px] text-[#b89f9b]">
           {copyright && <p className="m-0">{copyright}</p>}
           <div className="flex flex-wrap items-center gap-[22px]">
             {navItems.map(({ link }, i) => (

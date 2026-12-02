@@ -5,14 +5,14 @@ import { cn } from '@/utilities/ui'
 
 /*
  * Goldeneye: tiny text helpers for the page blocks (no rich text editor needed).
- *   *word*   → gold word     **word** → bold word     new line → new line
+ *   *word*   → italic red word (Pushpo)     **word** → bold word     new line → new line
  */
 
 export const asMedia = (value: unknown): MediaType | null =>
   value && typeof value === 'object' && 'url' in (value as object) ? (value as MediaType) : null
 
 /** Inline marks: **bold** and *gold*. */
-export const inline = (text: string, goldClass = 'text-ge-gold-ink'): React.ReactNode[] =>
+export const inline = (text: string, goldClass = 'text-ge-brass'): React.ReactNode[] =>
   text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
     if (/^\*\*[^*]+\*\*$/.test(part))
       return (
@@ -22,7 +22,7 @@ export const inline = (text: string, goldClass = 'text-ge-gold-ink'): React.Reac
       )
     if (/^\*[^*]+\*$/.test(part))
       return (
-        <em className={cn('not-italic', goldClass)} key={i}>
+        <em className={cn('italic', goldClass)} key={i}>
           {part.slice(1, -1)}
         </em>
       )
@@ -76,10 +76,12 @@ export const Eyebrow: React.FC<{ text?: string | null; className?: string }> = (
   text ? (
     <p
       className={cn(
-        'm-0 mb-3.5 text-xs font-bold uppercase tracking-[.16em] text-ge-gold-ink',
+        // Pushpo: short line before the text (Bay Icon style)
+        'm-0 mb-3.5 flex items-center gap-3.5 text-[12.5px] font-extrabold uppercase tracking-[.18em] text-ge-gold-ink',
         className,
       )}
     >
+      <span aria-hidden="true" className="h-[1.5px] w-[34px] shrink-0 bg-current" />
       {text}
     </p>
   ) : null
@@ -88,7 +90,7 @@ export const BG: Record<string, string> = {
   paper: 'bg-ge-paper',
   white: 'border-t border-ge-line bg-white',
   grey: 'bg-ge-paper-2',
-  navy: 'bg-ge-ink text-white',
+  navy: 'bg-ge-navy text-white',
 }
 
 /** Big section heading sizes from the design (56 px desktop). */

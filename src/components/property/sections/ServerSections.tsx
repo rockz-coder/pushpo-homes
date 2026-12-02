@@ -33,7 +33,7 @@ import {
 const STAGE_DOT: Record<string, string> = {
   inProgress: 'bg-ge-gold',
   done: 'bg-ge-ink',
-  upcoming: 'bg-white border-[#c9cede]',
+  upcoming: 'bg-white border-[#dccbc6]',
 }
 
 export const ProgressSection: React.FC<{
@@ -167,7 +167,7 @@ export const LocationSection: React.FC<{
       </h2>
       {block.address && <p className="m-0 whitespace-pre-line text-ge-muted">{block.address}</p>}
       <div className="flex flex-wrap gap-5">
-        <div className="relative min-h-[320px] flex-[3_1_380px] overflow-hidden rounded-3xl border border-ge-line bg-[#e4e7ef] md:min-h-[380px]">
+        <div className="relative min-h-[320px] flex-[3_1_380px] overflow-hidden rounded-3xl border border-ge-line bg-[#ece2d6] md:min-h-[380px]">
           {map ? (
             <Media
               fill
@@ -328,7 +328,7 @@ export const PaymentPlansSection: React.FC<{ block: PaymentPlansBlock }> = ({ bl
           <article
             className={cn(
               'rounded-[22px] border p-[26px]',
-              plan.highlighted ? 'border-[#f59aa0] bg-ge-gold-soft' : 'border-ge-line bg-white',
+              plan.highlighted ? 'border-[#f4a497] bg-ge-gold-soft' : 'border-ge-line bg-white',
             )}
             key={plan.id || i}
           >
@@ -336,7 +336,7 @@ export const PaymentPlansSection: React.FC<{ block: PaymentPlansBlock }> = ({ bl
               <p
                 className={cn(
                   'm-0 text-[13px]',
-                  plan.highlighted ? 'text-[#2d3352]' : 'text-ge-muted',
+                  plan.highlighted ? 'text-[#3d2a2c]' : 'text-ge-muted',
                 )}
               >
                 {plan.label}
@@ -347,7 +347,7 @@ export const PaymentPlansSection: React.FC<{ block: PaymentPlansBlock }> = ({ bl
               <p
                 className={cn(
                   'm-0 mt-2.5 text-[14.5px]',
-                  plan.highlighted ? 'text-[#2d3352]' : 'text-ge-muted',
+                  plan.highlighted ? 'text-[#3d2a2c]' : 'text-ge-muted',
                 )}
               >
                 {plan.description}
@@ -398,7 +398,7 @@ export const WhyBuySection: React.FC<{ block: WhyBuyBlock }> = ({ block }) => {
             “{quote}”
           </blockquote>
           {(block.testimonial?.name || block.testimonial?.role) && (
-            <p className="m-0 text-sm text-[#c5c9da]">
+            <p className="m-0 text-sm text-[#dcc4c0]">
               {[block.testimonial?.name, block.testimonial?.role].filter(Boolean).join(' · ')}
             </p>
           )}
@@ -409,7 +409,7 @@ export const WhyBuySection: React.FC<{ block: WhyBuyBlock }> = ({ block }) => {
                   <p className="ge-disp m-0 text-[28px] font-semibold tabular-nums text-ge-gold">
                     {s.value}
                   </p>
-                  <p className="m-0 text-[12.5px] text-[#c5c9da]">{s.label}</p>
+                  <p className="m-0 text-[12.5px] text-[#dcc4c0]">{s.label}</p>
                 </div>
               ))}
             </div>

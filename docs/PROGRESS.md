@@ -3,6 +3,7 @@
 | Phase | What | Status | Tag |
 |---|---|---|---|
 | 1 | New site from the GCL Property code: flats only, Pushpo logo + navy/red colours, texts, flats-only demo seed | Done | `phase-1` |
+| 2 | Redesign in the Bay Icon style with wine + red colours, Playfair + Manrope fonts, new home page | Done | `phase-2` |
 
 ## Phase 1 — Pushpo Homes setup (flats only)
 
@@ -37,6 +38,20 @@
 | 4 | Section overrides, resolver, demo seed, admin guide | Done | `phase-4` |
 | 5 | Full property page, forms, complete templates, admin list | Done | `phase-5` |
 | 6 | Admin redesign, hotspot dragging, gallery tags, paperwork PDFs | Done | `phase-6` |
+
+
+## Phase 2 — Redesign (Bay Icon style, wine + red)
+
+**Built**
+- New look for the whole site, based on The Bay Icon layout but in **deep wine + logo red on warm linen** (no blue, so the two sites look different). Fonts: **Playfair Display** for headings, **Manrope** for text. Admin recoloured too.
+- **Header**: wine top bar, white main bar, bigger logo, "Book a Site Visit" goes to /book-a-visit. **Footer**: wine, big italic "The Art of Living".
+- **Home page** rebuilt like the approved picture: hero with a "Now building" card, wine numbers strip, project cards, EMI calculator (price slider, quick picks, dark result box), **Flat sizes** (dark, 4 floor-plan cards), **The Pushpo promise** (tall photo + 01–04 list), photo strip + small construction-tracker card with a quote, and a rounded "Walk through a show flat" box.
+- New admin options (Pages → Content): block **Flat sizes**; Steps look **Promise: tall image + italic numbers**; Construction tracker look **Photo strip + small tracker card**; Call-to-action band look **Rounded box with image**; EMI calculator **Text** + **Tick list**; Home hero **Buttons**.
+- All other pages (projects list, property page, About, Contact, …) use the new colours and fonts automatically.
+
+**Notes**
+- The old home blocks (amenities tiles, video, compare, testimonials, FAQ, visit form, news) still exist — add them back in Pages → Home if you want them.
+- The purple dots on the demo site plan are part of the demo photo, not the website.
 
 ## Phase 1 — Setup
 

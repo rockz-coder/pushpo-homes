@@ -5,12 +5,14 @@ import React, { cache } from 'react'
 
 import { Media } from '@/components/Media'
 import { getListingCards } from '@/lib/property/listingData'
+import { formatTaka } from '@/lib/property/section'
 import { getProjectPageData } from '@/lib/property/pageData'
 import type {
   Form,
   GeBentoBlock,
   GeCompareBlock,
   GeEmiBlock,
+  GeFlatSizesBlock,
   GeHomeHeroBlock,
   GeMarqueeBlock,
   GeMasterPlanBlock,
@@ -25,7 +27,7 @@ import type {
 } from '@/payload-types'
 import { cn } from '@/utilities/ui'
 
-import { ButtonRow, linkProps } from '../buttons'
+import { Arrow, ButtonRow, linkProps } from '../buttons'
 import { LeadForm, type SimpleFormField } from '../LeadForm'
 import { Eyebrow, HeadingText, Paragraphs, asMedia } from '../text'
 import {
@@ -70,91 +72,106 @@ const sectionOf = async (slug: string | null, type: string) => {
   }
 }
 
-/* ------------------------------ Big hero with search ------------------------------ */
+/* ------------------------------ Big hero (Pushpo: Bay Icon style) ------------------------------ */
 
 export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
   const img = asMedia(block.image)
-  const cards = block.showSearch !== false ? await getListingCards() : []
+  const cards = await getListingCards()
   const featuredSlug = slugOf(block.featured)
   const featured = featuredSlug ? await sectionOf(featuredSlug, 'constructionProgress') : null
-  const fImg = asMedia(featured?.project.featuredImage)
+  const fCard = featuredSlug ? cards.find((c) => c.slug === featuredSlug) : undefined
+  const project = featured?.project
   const percent = Number(featured?.section?.overallPercent) || 0
-  const updates = (featured?.section?.updates as { date?: string }[] | undefined) || []
-  const lastUpdate = dayMonth(updates[0]?.date)?.replace(/ \d{4}$/, '')
+  const total = Number(project?.totalCount) || 0
+  const available = fCard?.availableCount ?? Number(project?.availableCount) ?? 0
+  const beds = fCard?.bedrooms?.length
+    ? Math.min(...fCard.bedrooms) === Math.max(...fCard.bedrooms)
+      ? `${fCard.bedrooms[0]} beds`
+      : `${Math.min(...fCard.bedrooms)}–${Math.max(...fCard.bedrooms)} beds`
+    : null
+  const facts: [string, string | null | undefined][] = [
+    ['Flats available', total ? `${available} of ${total}` : String(available)],
+    ['Price from', fCard?.minPrice ? formatTaka(fCard.minPrice) : project?.startingPrice],
+    ['Sizes', project?.plotSizes],
+    ['Bedrooms', beds],
+  ]
 
   return (
-    <section className="relative flex min-h-[640px] flex-col overflow-hidden bg-ge-ink text-white md:min-h-[820px]">
+    <section className="relative overflow-hidden bg-ge-navy text-white">
       {img && (
         <div className="absolute inset-0">
           <Media
             fill
-            imgClassName="ge-kb object-cover object-[center_35%]"
+            imgClassName="ge-kb object-cover object-[center_40%]"
             priority
             resource={img}
             size="100vw"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,32,90,.55)_0%,rgba(23,32,90,.15)_35%,rgba(23,32,90,.78)_100%)]" />
-          {/* phones: a bit darker so the text stays readable */}
-          <div className="absolute inset-0 bg-[rgba(23,32,90,.3)] md:hidden" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(38,12,17,.93)_0%,rgba(43,16,21,.74)_42%,rgba(43,16,21,.12)_75%),linear-gradient(0deg,rgba(38,12,17,.65),transparent_40%)]" />
+          {/* phones: darker so the text stays readable */}
+          <div className="absolute inset-0 bg-[rgba(43,16,21,.35)] md:hidden" />
         </div>
       )}
-      <div className="ge-wrap relative z-[2] flex w-full flex-1 flex-wrap items-end justify-between gap-10 pt-16 md:pt-[72px]">
-        <div className="max-w-[860px] flex-[1_1_640px] pb-10 md:pb-[120px]">
+      <div className="ge-wrap relative z-[2] flex min-h-[620px] flex-wrap items-end justify-between gap-10 pb-12 pt-24 md:min-h-[760px] md:pb-[88px]">
+        <div className="max-w-[720px] flex-[1_1_560px]">
           {block.eyebrow && (
-            <p className="ge-rise m-0 mb-[22px] inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[.16em] text-ge-gold-soft">
-              <span className="h-px w-7 bg-ge-gold" />
+            <p className="ge-rise m-0 inline-flex items-center gap-3.5 text-[12.5px] font-extrabold uppercase tracking-[.18em] text-ge-gold-light">
+              <span className="h-[1.5px] w-[34px] bg-current" />
               {block.eyebrow}
             </p>
           )}
-          <h1 className="ge-disp ge-rise m-0 text-[52px] font-semibold sm:text-[72px] lg:text-[104px] leading-[.94]">
-            <HeadingText
-              goldClass="text-ge-gold-soft underline decoration-ge-gold decoration-[3px] underline-offset-8"
-              text={block.heading}
-            />
+          <h1 className="ge-disp ge-rise m-0 mt-[22px] text-[50px] leading-[1.02] sm:text-[70px] lg:text-[92px] lg:leading-none">
+            <HeadingText goldClass="text-ge-gold-light" text={block.heading} />
           </h1>
           {block.text && (
-            <div className="ge-rise mt-7 max-w-[520px] text-lg leading-[1.6] text-white/85">
+            <div className="ge-rise mt-[26px] max-w-[520px] text-lg leading-[1.6] text-[#f0e2df]">
               <Paragraphs text={block.text} />
             </div>
           )}
+          <ButtonRow arrow className="ge-rise mt-[38px]" dark items={block.buttons} />
         </div>
-        {featured && featuredSlug && (
-          <Link
-            className="ge-lift mb-10 hidden w-[300px] flex-[0_0_300px] flex-col gap-3.5 rounded-[18px] border border-white/20 bg-[rgba(23,32,90,.55)] p-[18px] text-white no-underline backdrop-blur-[14px] md:mb-[140px] md:flex"
-            href={`/projects/${featuredSlug}`}
-          >
-            <span className="flex justify-between text-xs font-semibold uppercase tracking-[.12em] text-ge-gold-soft">
-              <span>{block.featuredLabel || 'Now building'}</span>
-              <span>Live</span>
-            </span>
-            <span className="flex items-center gap-3.5">
-              <span className="relative block h-16 w-[76px] shrink-0 overflow-hidden rounded-[10px] bg-ge-navy">
-                {fImg && <Media fill imgClassName="object-cover" resource={fImg} size="76px" />}
-              </span>
-              <span>
-                <span className="ge-disp block text-xl font-semibold">
-                  {featured.project.title}
-                </span>
-                <span className="text-[13.5px] opacity-80">
-                  {block.featuredNote || featured.project.location}
-                </span>
-              </span>
-            </span>
+
+        {project && featuredSlug && (
+          <div className="ge-rise w-full rounded-[26px] border-t-4 border-ge-gold bg-white p-[30px] text-ge-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)] sm:w-[400px] sm:shrink-0">
+            <p className="m-0 flex items-center gap-[9px] text-xs font-extrabold uppercase tracking-[.16em] text-ge-gold-ink">
+              <span className="h-[9px] w-[9px] rounded-full bg-ge-ok shadow-[0_0_0_5px_rgba(31,107,74,.18)]" />
+              {block.featuredLabel || 'Now building'}
+            </p>
+            <h2 className="ge-disp m-0 mt-2.5 text-[34px] leading-tight">{project.title}</h2>
+            <p className="m-0 mb-[18px] mt-1 text-[14.5px] text-ge-muted">
+              {block.featuredNote || project.location}
+            </p>
             {percent > 0 && (
               <>
-                <span className="block h-1 rounded-full bg-white/20">
+                <span className="block h-1.5 overflow-hidden rounded-full bg-ge-paper-2">
                   <span
-                    className="block h-full rounded-full bg-ge-gold"
+                    className="block h-full rounded-full bg-[linear-gradient(90deg,var(--color-ge-gold),var(--color-ge-gold-light))]"
                     style={{ width: `${percent}%` }}
                   />
                 </span>
-                <span className="flex justify-between text-[13px]">
-                  <span>{percent}% complete</span>
-                  {lastUpdate && <span className="text-ge-gold-soft">Updated {lastUpdate} →</span>}
+                <span className="mb-[18px] mt-2 flex justify-between text-[12.5px] font-bold text-ge-muted">
+                  <span>{percent}% built</span>
+                  {project.plotHandover && <span>Handover {project.plotHandover}</span>}
                 </span>
               </>
             )}
-          </Link>
+            <dl className="m-0 grid grid-cols-2 gap-x-5 gap-y-[18px] border-t border-ge-line pt-5">
+              {facts
+                .filter(([, v]) => v)
+                .map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-[12.5px] font-semibold text-ge-muted">{label}</dt>
+                    <dd className="ge-disp m-0 mt-0.5 text-[21px] leading-snug">{value}</dd>
+                  </div>
+                ))}
+            </dl>
+            <Link
+              className="ge-btn mt-6 inline-flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-ge-navy-2 font-bold text-white no-underline"
+              href={`/projects/${featuredSlug}#plots`}
+            >
+              Pick your flat <Arrow />
+            </Link>
+          </div>
         )}
       </div>
       {block.showSearch !== false && (
@@ -248,9 +265,9 @@ const TILE_SIZE: Record<string, string> = {
   big: 'sm:col-span-2 row-span-2',
 }
 const TILE_COLOR: Record<string, { box: string; text: string; icon: string }> = {
-  white: { box: 'border border-ge-line bg-white', text: 'text-ge-muted', icon: '#b3222c' },
-  sand: { box: 'bg-ge-gold-soft', text: 'text-[#2d3352]', icon: '#17205a' },
-  navy: { box: 'bg-ge-ink text-white', text: 'text-[#c5c9da]', icon: '#ec5a62' },
+  white: { box: 'border border-ge-line bg-white', text: 'text-ge-muted', icon: '#a51d27' },
+  sand: { box: 'bg-ge-gold-soft', text: 'text-[#3d2a2c]', icon: '#2e1217' },
+  navy: { box: 'bg-ge-ink text-white', text: 'text-[#dcc4c0]', icon: '#f08a7c' },
 }
 
 export const BentoBlock: React.FC<GeBentoBlock> = ({ heading, text, tiles }) => {
@@ -289,7 +306,7 @@ export const BentoBlock: React.FC<GeBentoBlock> = ({ heading, text, tiles }) => 
                   resource={img}
                   size="(max-width: 860px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,32,90,0)_40%,rgba(23,32,90,.85))]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(43,16,21,0)_40%,rgba(43,16,21,.85))]" />
                 <div className="absolute inset-x-6 bottom-6">
                   <h3
                     className={cn(
@@ -379,7 +396,7 @@ export const MasterPlanTeaserBlock: React.FC<GeMasterPlanBlock> = async (block) 
             </div>
           )}
           <dl
-            className="m-0 grid border-t border-[#c9cede]"
+            className="m-0 grid border-t border-[#dccbc6]"
             style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
           >
             {stats.map((s) => (
@@ -417,14 +434,14 @@ export const VideoBannerBlock: React.FC<GeVideoBlock> = (block) => {
   return (
     <section className="relative flex min-h-[560px] items-end overflow-hidden bg-ge-ink text-white md:min-h-[680px]">
       {img && <Media fill imgClassName="object-cover" resource={img} size="100vw" />}
-      <div className="absolute inset-0 bg-[rgba(23,32,90,.55)]" />
+      <div className="absolute inset-0 bg-[rgba(43,16,21,.55)]" />
       {block.videoUrl && <VideoPlay title={block.heading || 'Video'} url={block.videoUrl} />}
       <div className="ge-wrap relative flex w-full flex-wrap items-end justify-between gap-7 pb-12 md:pb-16">
         <div className="max-w-[640px]">
           <Eyebrow className="text-ge-gold-soft" text={block.eyebrow} />
           {block.heading && (
             <h2 className="ge-disp m-0 text-[38px] font-semibold leading-[.98] md:text-[60px]">
-              <HeadingText goldClass="text-ge-gold" text={block.heading} />
+              <HeadingText goldClass="text-ge-gold-light" text={block.heading} />
             </h2>
           )}
         </div>
@@ -496,6 +513,7 @@ export const TrackerBlock: React.FC<GeTrackerBlock> = async (block) => {
       photos,
     })
   }
+  if (block.style === 'strip') return <TrackerStrip block={block} project={projects[0] ?? null} />
   if (!projects.length) return null
   return (
     <section className="ge-wrap flex flex-col py-16 md:py-[120px]">
@@ -512,17 +530,293 @@ export const TrackerBlock: React.FC<GeTrackerBlock> = async (block) => {
   )
 }
 
+/** Pushpo: heading on the left, short text on the right (draft ".head"). */
+const HeadRow: React.FC<{
+  eyebrow?: string | null
+  heading?: string | null
+  text?: string | null
+  dark?: boolean
+}> = ({ eyebrow, heading, text, dark }) => (
+  <div className="relative mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14 lg:flex-nowrap lg:gap-[60px]">
+    <div>
+      <Eyebrow className={cn('mb-4', dark && 'text-ge-gold-light')} text={eyebrow} />
+      {heading && (
+        <h2
+          className={cn(
+            'ge-disp m-0 text-[40px] leading-[1.04] md:text-[60px]',
+            dark ? 'text-white' : 'text-ge-navy-2',
+          )}
+        >
+          <HeadingText goldClass={dark ? 'text-ge-gold-light' : undefined} text={heading} />
+        </h2>
+      )}
+    </div>
+    {text && (
+      <div
+        className={cn(
+          'max-w-[430px] text-[17px] leading-[1.65]',
+          dark ? 'text-[#e3cdc9]' : 'text-ge-muted',
+        )}
+      >
+        <Paragraphs text={text} />
+      </div>
+    )}
+  </div>
+)
+
+/** Small tracker card: ring, three stages, quote. */
+const TrackerStrip: React.FC<{ block: GeTrackerBlock; project: TrackerProject | null }> = ({
+  block,
+  project: p,
+}) => {
+  const photos = (block.photos || [])
+    .map((ph) => ({ id: ph.id, image: asMedia(ph.image), caption: ph.caption }))
+    .filter((ph) => ph.image)
+  if (!photos.length && !p) return null
+  // last finished stage, the stage in progress, and the last stage (handover)
+  const stages = p?.stages || []
+  const done = [...stages].reverse().find((s) => s.status === 'done')
+  const now = stages.find((s) => s.status === 'inProgress')
+  const last = stages[stages.length - 1]
+  const three = [done, now, last].filter(
+    (s, i, all): s is NonNullable<typeof s> => !!s && all.indexOf(s) === i,
+  )
+  const word = (s: { status: string }) =>
+    s.status === 'done' ? 'Done' : s.status === 'inProgress' ? 'Now' : 'Target'
+  const pct = Math.max(0, Math.min(100, p?.percent ?? 0))
+  return (
+    <section className="bg-ge-paper-2 py-20 md:py-[120px]">
+      <div className="ge-wrap">
+        <HeadRow heading={block.heading} text={block.text} />
+        {photos.length > 0 && (
+          <div className="grid grid-cols-2 gap-3.5 md:gap-[18px] lg:grid-cols-4">
+            {photos.map((ph, i) => (
+              <figure
+                className="ge-zoom relative m-0 h-[180px] overflow-hidden rounded-[24px] bg-ge-navy md:h-[250px]"
+                key={ph.id || i}
+              >
+                <Media fill imgClassName="object-cover" resource={ph.image!} size="(max-width: 1024px) 50vw, 25vw" />
+                {ph.caption && (
+                  <figcaption className="absolute bottom-4 left-4 rounded-full bg-[rgba(43,16,21,.82)] px-3.5 py-2 text-[13px] font-bold text-white">
+                    {ph.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        )}
+        {p && (
+          <div className="mt-7 grid items-center gap-8 rounded-[28px] border border-ge-line bg-white p-6 md:px-[34px] md:py-[30px] lg:grid-cols-[170px_1fr_300px] lg:gap-10">
+            <div
+              aria-label={`${p.name}: ${pct} percent built`}
+              className="grid size-[150px] place-items-center rounded-full"
+              role="img"
+              style={{
+                background: `conic-gradient(var(--color-ge-gold) 0 ${pct}%, var(--color-ge-paper-2) ${pct}% 100%)`,
+              }}
+            >
+              <span className="grid size-[118px] place-items-center rounded-full bg-white text-center">
+                <span>
+                  <b className="ge-disp block text-[38px] leading-none tabular-nums text-ge-navy-2">
+                    {pct}%
+                  </b>
+                  <small className="block text-xs font-bold text-ge-muted">
+                    {p.name.replace(/^(Pushpo|GCL)\s+/i, '')} built
+                  </small>
+                </span>
+              </span>
+            </div>
+            <div>
+              <Eyebrow className="mb-4" text={block.eyebrow} />
+              {three.length > 0 && (
+                <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
+                  {three.map((s) => (
+                    <li
+                      className={cn(
+                        'border-t-[3px] pt-3.5',
+                        s.status === 'done'
+                          ? 'border-ge-navy-2'
+                          : s.status === 'inProgress'
+                            ? 'border-ge-gold'
+                            : 'border-ge-paper-2',
+                      )}
+                      key={s.id}
+                    >
+                      <b className="block text-[15px]">{s.title}</b>
+                      <span className="text-[13px] text-ge-muted">
+                        {word(s)}
+                        {s.date ? ` · ${s.date}` : ''}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <Link
+                className="mt-4 inline-block text-sm font-bold text-ge-gold-ink"
+                href={`/projects/${p.slug}`}
+              >
+                See {p.name} →
+              </Link>
+            </div>
+            {block.quote && (
+              <blockquote className="m-0 lg:border-l lg:border-ge-line lg:pl-[34px]">
+                <p className="ge-disp m-0 text-xl italic leading-[1.4] text-ge-navy-2">
+                  “{block.quote}”
+                </p>
+                {block.quoteBy && (
+                  <span className="mt-3 block text-[13.5px] font-bold text-ge-muted">
+                    {block.quoteBy}
+                  </span>
+                )}
+              </blockquote>
+            )}
+          </div>
+        )}
+        {block.note && <p className="m-0 mt-4 text-[13.5px] text-ge-muted">{block.note}</p>}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Flat sizes ------------------------------ */
+
+const PLAN_PATHS: Record<string, { w: number; d: string }> = {
+  '1': { w: 120, d: 'M60 4v50M4 54h70M74 54v38M90 4v30h26' },
+  '2': { w: 128, d: 'M52 4v46M4 50h80M84 50v42M84 30h40M104 4v26' },
+  '3': { w: 136, d: 'M46 4v44M4 48h86M90 48v44M90 28h42M112 4v24M46 70h44' },
+  '4': { w: 136, d: 'M4 48h128M50 4v44M86 48v44M100 4v44M24 66h20M24 76h20M24 86h20' },
+}
+
+export const FlatSizesBlock: React.FC<GeFlatSizesBlock> = (block) => {
+  const sizes = block.sizes || []
+  if (!sizes.length) return null
+  return (
+    <section className="relative overflow-hidden bg-ge-navy py-20 text-white md:py-[120px]">
+      <span
+        aria-hidden="true"
+        className="absolute -right-[180px] -top-[180px] size-[620px] rounded-full border border-[rgba(240,138,124,.18)]"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -right-[90px] -top-[90px] size-[440px] rounded-full border border-[rgba(240,138,124,.12)]"
+      />
+      <div className="ge-wrap relative">
+        <HeadRow dark eyebrow={block.eyebrow} heading={block.heading} text={block.text} />
+        <div className="grid gap-[22px] sm:grid-cols-2 lg:grid-cols-4">
+          {sizes.map((s, i) => {
+            const plan = PLAN_PATHS[s.plan || '1'] || PLAN_PATHS['1']
+            const card = (
+              <>
+                <span className="mb-[22px] grid h-[150px] place-items-center rounded-[14px] border border-dashed border-white/20 bg-white/[.04]">
+                  <svg
+                    aria-hidden="true"
+                    fill="none"
+                    height="96"
+                    stroke={s.highlight ? 'rgba(255,255,255,.65)' : 'rgba(255,255,255,.55)'}
+                    strokeWidth="2"
+                    viewBox={`0 0 ${plan.w} 96`}
+                    width={plan.w}
+                  >
+                    <rect height="88" width={plan.w - 8} x="4" y="4" />
+                    <path d={plan.d} />
+                  </svg>
+                </span>
+                <span className="ge-disp block text-[38px] leading-none">
+                  {s.size}
+                  <small className="ml-1.5 font-sans text-[15px] font-bold text-[#d8bdb8]">
+                    {s.unit || 'sqft'}
+                  </small>
+                </span>
+                {s.tag && (
+                  <span className="mt-2.5 block text-[12.5px] font-extrabold uppercase tracking-[.1em] text-ge-gold-light">
+                    {s.tag}
+                  </span>
+                )}
+                <span className="mt-[18px] flex justify-between border-t border-white/10 pt-3.5 text-[12.5px] text-[#d8c0bc]">
+                  {s.beds != null && (
+                    <span>
+                      <b className="ge-disp block text-[23px] font-medium text-white">{s.beds}</b>
+                      beds
+                    </span>
+                  )}
+                  {s.baths != null && (
+                    <span>
+                      <b className="ge-disp block text-[23px] font-medium text-white">{s.baths}</b>
+                      baths
+                    </span>
+                  )}
+                  {s.price && (
+                    <span>
+                      <b className="ge-disp block text-[23px] font-medium text-white">{s.price}</b>
+                      from
+                    </span>
+                  )}
+                </span>
+              </>
+            )
+            const cls = cn(
+              'block rounded-[24px] border px-[26px] pb-[26px] pt-7 text-white no-underline',
+              s.highlight
+                ? 'border-[rgba(240,138,124,.55)] bg-[linear-gradient(180deg,rgba(240,138,124,.2),rgba(240,138,124,.04))]'
+                : 'border-white/10 bg-white/5',
+              s.url && 'ge-lift',
+            )
+            return s.url ? (
+              <Link className={cls} href={s.url} key={s.id || i}>
+                {card}
+              </Link>
+            ) : (
+              <div className={cls} key={s.id || i}>
+                {card}
+              </div>
+            )
+          })}
+        </div>
+        {!!block.perks?.length && (
+          <ul className="m-0 mt-14 flex list-none flex-wrap gap-x-10 gap-y-3 border-t border-white/[.12] p-0 pt-[34px] text-[15px] font-semibold text-[#ead6d2]">
+            {block.perks.map((p, i) => (
+              <li key={p.id || i}>
+                <span aria-hidden="true" className="mr-2.5 text-[11px] text-ge-gold-light">
+                  ◆
+                </span>
+                {p.text}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )
+}
+
 /* ------------------------------ EMI calculator ------------------------------ */
 
 export const EmiBlock: React.FC<GeEmiBlock> = (block) => (
-  <section className="border-y border-ge-line bg-white" id="emi">
-    <div className="ge-wrap py-16 md:py-[112px]">
-      <div className="mb-9">
-        <Eyebrow className="mb-3" text={block.eyebrow} />
+  <section className="bg-white" id="emi">
+    <div className="ge-wrap grid items-center gap-12 py-20 md:py-[120px] lg:grid-cols-[1fr_640px] lg:gap-20">
+      <div>
+        <Eyebrow className="mb-4" text={block.eyebrow} />
         {block.heading && (
-          <h2 className="ge-disp m-0 max-w-[620px] text-[36px] font-semibold leading-none md:text-[52px]">
+          <h2 className="ge-disp m-0 text-[40px] leading-[1.04] md:text-[60px]">
             <HeadingText text={block.heading} />
           </h2>
+        )}
+        {block.text && (
+          <div className="mb-[30px] mt-6 text-lg leading-[1.65] text-ge-muted">
+            <Paragraphs text={block.text} />
+          </div>
+        )}
+        {!!block.points?.length && (
+          <ul className="m-0 grid list-none gap-3.5 p-0">
+            {block.points.map((p, i) => (
+              <li className="flex items-center gap-3 font-semibold" key={p.id || i}>
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ge-gold-soft text-[13px] font-extrabold text-ge-gold-ink">
+                  ✓
+                </span>
+                {p.text}
+              </li>
+            ))}
+          </ul>
         )}
       </div>
       <EmiCalculator
@@ -580,7 +874,7 @@ export const CompareBlock: React.FC<GeCompareBlock> = (block) => {
                     {r.label}
                   </th>
                   <td className="px-6 py-[18px] text-ge-muted">{r.a}</td>
-                  <td className="bg-[#fdecee] px-6 py-[18px] font-semibold">{r.b}</td>
+                  <td className="bg-[#fbe9e5] px-6 py-[18px] font-semibold">{r.b}</td>
                 </tr>
               ))}
             </tbody>
@@ -679,7 +973,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
           <Eyebrow className="mb-0 text-ge-gold" text={block.eyebrow} />
           {block.heading && (
             <h2 className="ge-disp m-0 text-[36px] font-semibold leading-none md:text-[46px]">
-              <HeadingText goldClass="text-ge-gold" text={block.heading} />
+              <HeadingText goldClass="text-ge-gold-light" text={block.heading} />
             </h2>
           )}
           {block.points && block.points.length > 0 && (
@@ -691,7 +985,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                     className="shrink-0"
                     fill="none"
                     height="22"
-                    stroke="#ec5a62"
+                    stroke="#d7313b"
                     strokeWidth="2"
                     viewBox="0 0 24 24"
                     width="22"
@@ -700,7 +994,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                   </svg>
                   <span>
                     <strong className="block font-semibold">{p.title}</strong>
-                    {p.text && <span className="text-sm text-[#c5c9da]">{p.text}</span>}
+                    {p.text && <span className="text-sm text-[#dcc4c0]">{p.text}</span>}
                   </span>
                 </li>
               ))}
@@ -709,7 +1003,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
           {block.phone && phoneHref && (
             <div className="mt-auto rounded-[18px] bg-ge-navy p-5">
               {block.phoneLabel && (
-                <p className="m-0 text-[13px] text-[#c5c9da]">{block.phoneLabel}</p>
+                <p className="m-0 text-[13px] text-[#dcc4c0]">{block.phoneLabel}</p>
               )}
               <a
                 className="ge-disp mt-1 block text-[26px] font-semibold text-white no-underline"
@@ -718,7 +1012,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                 {block.phone}
               </a>
               {block.phoneNote && (
-                <p className="m-0 mt-1 text-[13px] text-[#c5c9da]">{block.phoneNote}</p>
+                <p className="m-0 mt-1 text-[13px] text-[#dcc4c0]">{block.phoneNote}</p>
               )}
             </div>
           )}

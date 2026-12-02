@@ -15,8 +15,8 @@ export type ButtonItem = {
 }
 
 const LOOK: Record<string, string> = {
-  solid: 'bg-ge-ink text-white',
-  outline: 'border-[1.5px] border-ge-ink text-ge-ink',
+  solid: 'bg-ge-navy-2 text-white',
+  outline: 'border-[1.5px] border-ge-navy-2 text-ge-navy-2',
   gold: 'bg-ge-cta font-bold text-white',
   white: 'bg-white text-ge-ink',
   green: 'bg-ge-ok text-white',
@@ -25,8 +25,8 @@ const LOOK: Record<string, string> = {
 /** On a navy background "Navy" becomes white and "Outline" a white line. */
 const LOOK_DARK: Record<string, string> = {
   ...LOOK,
-  solid: 'bg-white text-ge-ink',
-  outline: 'border-[1.5px] border-white/50 text-white',
+  solid: 'bg-white text-ge-navy-2',
+  outline: 'border-[1.5px] border-white/60 text-white',
 }
 
 export const Arrow: React.FC<{ size?: number }> = ({ size = 16 }) => (
@@ -73,7 +73,7 @@ export const ButtonLink: React.FC<{
   return (
     <Link
       className={cn(
-        'ge-btn inline-flex h-[52px] items-center gap-2.5 rounded-full px-6 font-semibold no-underline',
+        'ge-btn inline-flex h-[54px] items-center gap-2.5 rounded-full px-[26px] font-bold no-underline',
         look,
         className,
       )}

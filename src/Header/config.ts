@@ -272,7 +272,7 @@ export const Header: GlobalConfig = {
                       name: 'url',
                       type: 'text',
                       label: 'Button URL',
-                      defaultValue: '/#visit',
+                      defaultValue: '/book-a-visit',
                       admin: { width: '50%' },
                     },
                   ],

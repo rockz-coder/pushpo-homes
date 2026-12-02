@@ -30,6 +30,7 @@ import {
   BentoBlock,
   CompareBlock,
   EmiBlock,
+  FlatSizesBlock,
   HomeHeroBlock,
   MarqueeBlock,
   MasterPlanTeaserBlock,
@@ -167,6 +168,8 @@ export const RenderGoldeneyeBlock: React.FC<{ block: GeBlock }> = async ({ block
       return <TrackerBlock {...block} />
     case 'geEmi':
       return <EmiBlock {...block} />
+    case 'geFlatSizes':
+      return <FlatSizesBlock {...block} />
     case 'geCompare':
       return <CompareBlock {...block} />
     case 'geTestimonials':

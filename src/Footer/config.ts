@@ -286,7 +286,7 @@ export const Footer: GlobalConfig = {
               name: 'wordmark',
               type: 'text',
               label: 'Big background word',
-              defaultValue: 'Pushpo Homes',
+              defaultValue: 'The Art of Living',
               admin: {
                 description: 'The very large faded word above the bottom bar. Leave empty to hide.',
               },

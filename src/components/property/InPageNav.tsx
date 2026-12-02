@@ -31,7 +31,7 @@ export const InPageNav: React.FC<{ items: Item[] }> = ({ items }) => {
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-0 z-40 mt-10 border-b border-ge-line bg-[rgba(246,247,250,.94)] backdrop-blur-md"
+      className="sticky top-0 z-40 mt-10 border-b border-ge-line bg-[rgba(250,246,240,.94)] backdrop-blur-md"
     >
       <div className="ge-wrap flex gap-1.5 overflow-x-auto [scrollbar-width:none]">
         {items.map((item) => (

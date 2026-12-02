@@ -4,11 +4,11 @@
   --ge-ok-bg: #e3f1e9;
   --ge-warn: #8f4e10;
   --ge-warn-bg: #f8ead9;
-  --ge-sold: #4a4e5c;
-  --ge-sold-bg: #e6e6ea;
-  --ge-gold: #ec5a62;
-  --ge-road: #e4e7ef;
-  --ge-road-fg: #555c78;
+  --ge-sold: #54403d;
+  --ge-sold-bg: #ece4dc;
+  --ge-gold: #d7313b;
+  --ge-road: #ece2d6;
+  --ge-road-fg: #6f605c;
   margin-bottom: calc(var(--base) * 2);
 
   &__layout {
@@ -140,7 +140,7 @@
     cursor: pointer;
   }
   &__tab.is-active {
-    background: #17205a;
+    background: #2e1217;
     color: #fff;
   }
   &__add {
@@ -243,8 +243,8 @@
     -45deg,
     var(--ge-road),
     var(--ge-road) 10px,
-    #dadfea 10px,
-    #dadfea 20px
+    #eadfd2 10px,
+    #eadfd2 20px
   );
   display: grid;
   place-items: center;
@@ -290,8 +290,8 @@
       -45deg,
       var(--ge-road),
       var(--ge-road) 8px,
-      #dadfea 8px,
-      #dadfea 16px
+      #eadfd2 8px,
+      #eadfd2 16px
     );
     color: var(--ge-road-fg);
   }
@@ -357,7 +357,7 @@
     width: 8px;
     height: 8px;
     border-radius: 99px;
-    background: #2f5fd0;
+    background: #c8252f;
   }
   &__corner {
     position: absolute;
@@ -377,7 +377,7 @@
     height: 24px;
     border: 0;
     background: rgba(255, 255, 255, 0.55);
-    color: #17205a;
+    color: #2e1217;
     font: inherit;
     font-size: 11px;
     font-weight: 600;
@@ -424,7 +424,7 @@
     width: 8px;
     height: 8px;
     border-radius: 99px;
-    background: #2f5fd0;
+    background: #c8252f;
   }
   &--corner {
     width: 8px;
@@ -490,8 +490,8 @@
       -45deg,
       var(--ge-road),
       var(--ge-road) 8px,
-      #dadfea 8px,
-      #dadfea 16px
+      #eadfd2 8px,
+      #eadfd2 16px
     );
     color: var(--ge-road-fg);
   }
@@ -529,7 +529,7 @@
     height: 24px;
     border-radius: 99px;
     border: 0;
-    background: #17205a;
+    background: #2e1217;
     color: #fff;
     font-size: 16px;
     line-height: 1;
@@ -541,10 +541,10 @@
 .ge-psb-overlay {
   padding: 10px 16px;
   border-radius: 10px;
-  background: #17205a;
+  background: #2e1217;
   color: #fff;
   font-weight: 700;
-  box-shadow: 0 12px 30px -10px rgba(23,32,90, 0.5);
+  box-shadow: 0 12px 30px -10px rgba(43,16,21, 0.5);
   cursor: grabbing;
   width: max-content;
 }
@@ -554,7 +554,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(23,32,90, 0.45);
+  background: rgba(43,16,21, 0.45);
   display: grid;
   place-items: center;
   padding: 20px;

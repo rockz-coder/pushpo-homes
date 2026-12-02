@@ -40,6 +40,7 @@ Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Copied from the GCL Property web
 - **Placeholders the owner must replace:** phone numbers (+880 1700-00000x), `info@pushpohomes.com` and other emails, office addresses, prices, project facts, testimonials.
 
 ## Design
-- Logo colours: **navy + red**. Tokens in `src/app/(frontend)/globals.css` (class names stay `ge-*`; the "gold" tokens now hold the red): `ink` #17205a, `navy` #121a4d, `navy-2` #1f2a6b (logo navy), `gold` #ec5a62 (red accent), `gold-soft` #fbe1e3, `gold-ink` #b3222c (small red text on light), `cta` #c8252f (red button, white text), `paper` #f6f7fa.
+- Phase 2 redesign (Bay Icon layout, **wine + red** so it differs from The Bay Icon's navy): reference `project-sources/home-wine-red/`. Tokens in `src/app/(frontend)/globals.css` (class names stay `ge-*`; "navy" tokens hold the wine, "gold" tokens the red): `ink` #3a161d, `navy` #2b1015, `navy-2` #4a1a22, `gold` #d7313b (red accent), `gold-light` #f08a7c (coral on dark), `gold-soft` #f8e1dc, `gold-ink` #a51d27, `cta` #c8252f, `paper` #faf6f0 (linen), `paper-2` #f2eadf (sand), `line` #e7dccd. `*word*` in headings = italic red.
 - Logo: `src/components/PushpoLogo` (`PushpoLogo`, `PushpoMark`), redrawn in SVG from the shop-sign photo; static copy `public/brand/pushpo-logo.svg`. Favicon `public/favicon.svg` + `.ico`, share image `public/pushpo-og.png`.
-- Fonts: Bricolage Grotesque (display), Instrument Sans (body), Hind Siliguri (Bangla) via `next/font/google`.
+- Fonts: Playfair Display (display, lining numbers), Manrope (body), Hind Siliguri (Bangla) via `next/font/google`.
+- Home-page looks added in Phase 2: block **Flat sizes** (`geFlatSizes`), Steps look **Promise**, Tracker look **Photo strip**, CTA band look **Rounded box with image**, EMI text + tick list, hero buttons.

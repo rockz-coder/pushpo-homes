@@ -240,6 +240,7 @@ export interface Page {
     | GeVideoBlock
     | GeTrackerBlock
     | GeEmiBlock
+    | GeFlatSizesBlock
     | GeCompareBlock
     | GeTestimonialsBlock
     | GeMarqueeBlock
@@ -828,7 +829,7 @@ export interface Form {
 export interface GeHeroBlock {
   breadcrumb?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading: string;
   /**
@@ -904,7 +905,7 @@ export interface GeContactFormBlock {
  */
 export interface GeDesksBlock {
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   desks?:
@@ -928,7 +929,7 @@ export interface GeDesksBlock {
 export interface GeTimelineBlock {
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
@@ -972,7 +973,7 @@ export interface GeCardsBlock {
  */
 export interface GeAccordionBlock {
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
@@ -1053,18 +1054,22 @@ export interface GeTeamBlock {
  */
 export interface GeStepsBlock {
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
    * Put words between **two stars** to make them bold.
    */
   text?: string | null;
+  eyebrow?: string | null;
+  image?: (number | null) | Media;
+  badgeValue?: string | null;
+  badgeText?: string | null;
   link?: {
     label?: string | null;
     url?: string | null;
   };
-  style?: ('line' | 'cards' | 'ledger' | 'journey') | null;
+  style?: ('line' | 'cards' | 'ledger' | 'journey' | 'promise') | null;
   background?: ('paper' | 'white' | 'grey') | null;
   steps?:
     | {
@@ -1087,7 +1092,7 @@ export interface GeStepsBlock {
 export interface GeFeaturePanelBlock {
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   features?:
@@ -1128,7 +1133,7 @@ export interface GeImageTextBlock {
   imagePosition?: ('left' | 'right') | null;
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
@@ -1165,7 +1170,7 @@ export interface GeImageTextBlock {
  */
 export interface GePortfolioBlock {
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   showFilter?: boolean | null;
@@ -1673,7 +1678,7 @@ export interface RelatedProjectsBlock {
  */
 export interface GeRecognitionBlock {
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   awards?:
@@ -1711,7 +1716,7 @@ export interface GeCtaBandBlock {
   image?: (number | null) | Media;
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
@@ -1766,13 +1771,21 @@ export interface GeHomeHeroBlock {
   image: number | Media;
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading: string;
   /**
    * Put words between **two stars** to make them bold.
    */
   text?: string | null;
+  buttons?:
+    | {
+        label: string;
+        url: string;
+        style?: ('solid' | 'outline' | 'gold' | 'white' | 'green') | null;
+        id?: string | null;
+      }[]
+    | null;
   showSearch?: boolean | null;
   /**
    * The visitor’s choice is searched in the property title, location and card label.
@@ -1805,7 +1818,7 @@ export interface GeHomeHeroBlock {
 export interface GeProjectsBlock {
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   link?: {
@@ -1828,7 +1841,7 @@ export interface GeProjectsBlock {
  */
 export interface GeBentoBlock {
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
@@ -1864,7 +1877,7 @@ export interface GeMasterPlanBlock {
   property: number | Project;
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
@@ -1897,7 +1910,7 @@ export interface GeVideoBlock {
   videoUrl?: string | null;
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   chips?:
@@ -1921,7 +1934,7 @@ export interface GeVideoBlock {
 export interface GeTrackerBlock {
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
@@ -1929,6 +1942,23 @@ export interface GeTrackerBlock {
    */
   properties: (number | Project)[];
   note?: string | null;
+  style?: ('full' | 'strip') | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  photos?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  quote?: string | null;
+  quoteBy?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'geTracker';
@@ -1940,9 +1970,19 @@ export interface GeTrackerBlock {
 export interface GeEmiBlock {
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  points?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   price?: number | null;
   down?: number | null;
   years?: number | null;
@@ -1958,12 +1998,50 @@ export interface GeEmiBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeFlatSizesBlock".
+ */
+export interface GeFlatSizesBlock {
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  sizes?:
+    | {
+        size: string;
+        unit?: string | null;
+        tag?: string | null;
+        plan?: ('1' | '2' | '3' | '4') | null;
+        beds?: number | null;
+        baths?: number | null;
+        price?: string | null;
+        highlight?: boolean | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  perks?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geFlatSizes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "GeCompareBlock".
  */
 export interface GeCompareBlock {
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   /**
@@ -2031,7 +2109,7 @@ export interface GeVisitFormBlock {
   anchor?: string | null;
   eyebrow?: string | null;
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   points?:
@@ -2057,7 +2135,7 @@ export interface GeVisitFormBlock {
  */
 export interface GeNewsBlock {
   /**
-   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
   link?: {
@@ -2419,6 +2497,7 @@ export interface PagesSelect<T extends boolean = true> {
         geVideo?: T | GeVideoBlockSelect<T>;
         geTracker?: T | GeTrackerBlockSelect<T>;
         geEmi?: T | GeEmiBlockSelect<T>;
+        geFlatSizes?: T | GeFlatSizesBlockSelect<T>;
         geCompare?: T | GeCompareBlockSelect<T>;
         geTestimonials?: T | GeTestimonialsBlockSelect<T>;
         geMarquee?: T | GeMarqueeBlockSelect<T>;
@@ -2708,6 +2787,10 @@ export interface GeTeamBlockSelect<T extends boolean = true> {
 export interface GeStepsBlockSelect<T extends boolean = true> {
   heading?: T;
   text?: T;
+  eyebrow?: T;
+  image?: T;
+  badgeValue?: T;
+  badgeText?: T;
   link?:
     | T
     | {
@@ -2889,6 +2972,14 @@ export interface GeHomeHeroBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   text?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        style?: T;
+        id?: T;
+      };
   showSearch?: T;
   locations?:
     | T
@@ -3005,6 +3096,17 @@ export interface GeTrackerBlockSelect<T extends boolean = true> {
   heading?: T;
   properties?: T;
   note?: T;
+  style?: T;
+  text?: T;
+  photos?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  quote?: T;
+  quoteBy?: T;
   id?: T;
   blockName?: T;
 }
@@ -3015,6 +3117,13 @@ export interface GeTrackerBlockSelect<T extends boolean = true> {
 export interface GeEmiBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
+  text?: T;
+  points?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   price?: T;
   down?: T;
   years?: T;
@@ -3025,6 +3134,37 @@ export interface GeEmiBlockSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeFlatSizesBlock_select".
+ */
+export interface GeFlatSizesBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  text?: T;
+  sizes?:
+    | T
+    | {
+        size?: T;
+        unit?: T;
+        tag?: T;
+        plan?: T;
+        beds?: T;
+        baths?: T;
+        price?: T;
+        highlight?: T;
+        url?: T;
+        id?: T;
+      };
+  perks?:
+    | T
+    | {
+        text?: T;
+        id?: T;
       };
   id?: T;
   blockName?: T;

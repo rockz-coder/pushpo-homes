@@ -1,12 +1,12 @@
 // Goldeneye: admin dashboard — design A2 AdminDashboard
 .ge-dash {
-  --ge-ink: #17205a;
-  --ge-navy: #121a4d;
-  --ge-gold: #ec5a62;
-  --ge-gold-soft: #fbe1e3;
-  --ge-line: #dfe3ec;
-  --ge-paper-2: #edeff5;
-  --ge-muted: #555c78;
+  --ge-ink: #2e1217;
+  --ge-navy: #2b1015;
+  --ge-gold: #d7313b;
+  --ge-gold-soft: #f8e1dc;
+  --ge-line: #e7dccd;
+  --ge-paper-2: #f2eadf;
+  --ge-muted: #6f605c;
 
   padding: 28px var(--gutter-h) 64px;
   font-family: var(--font-body);
@@ -82,7 +82,7 @@
       box-shadow 0.25s;
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 36px -24px rgba(23,32,90, 0.45);
+      box-shadow: 0 18px 36px -24px rgba(43,16,21, 0.45);
     }
     span {
       font-size: 13.5px;
@@ -105,15 +105,15 @@
       color: #fff;
       span,
       small {
-        color: #c5c9da;
+        color: #dcc4c0;
       }
     }
     &.is-gold {
       background: var(--ge-gold-soft);
-      border-color: #f59aa0;
+      border-color: #f4a497;
       span,
       small {
-        color: #2d3352;
+        color: #3d2a2c;
       }
     }
   }
@@ -149,7 +149,7 @@
         color: #fff;
       }
       .ge-dash__empty {
-        color: #c5c9da;
+        color: #dcc4c0;
       }
     }
   }
@@ -241,7 +241,7 @@
       font-weight: 600;
       color: var(--ge-muted);
       padding: 10px 22px;
-      background: #f9fafc;
+      background: #fcf8f3;
       border-top: 1px solid var(--ge-line);
       border-bottom: 1px solid var(--ge-line);
     }
@@ -294,7 +294,7 @@
     gap: 10px;
     font-size: 14px;
     small {
-      color: #c5c9da;
+      color: #dcc4c0;
       white-space: nowrap;
     }
   }
@@ -312,7 +312,7 @@
     background: var(--ge-gold);
   }
   .is-sold {
-    background: #6b6f7e;
+    background: #74625e;
   }
   &__legend {
     margin: 4px 0 0;
@@ -320,7 +320,7 @@
     align-items: center;
     gap: 6px;
     font-size: 12.5px;
-    color: #c5c9da;
+    color: #dcc4c0;
     span {
       width: 10px;
       height: 10px;
@@ -341,7 +341,7 @@
     a {
       padding: 14px;
       border-radius: 14px;
-      background: #f9fafc;
+      background: #fcf8f3;
       border: 1px solid var(--ge-paper-2);
       text-decoration: none;
       display: flex;
@@ -401,7 +401,7 @@
         border-bottom: 0;
       }
       &:hover {
-        color: #b3222c;
+        color: #a51d27;
       }
     }
   }

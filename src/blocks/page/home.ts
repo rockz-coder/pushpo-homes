@@ -38,8 +38,10 @@ export const GeHomeHeroBlock: Block = {
       required: true,
     },
     eyebrowField('Since 2009 · 12 projects handed over'),
-    headingField('Homes built\non *proof*,\nnot promises.', true),
+    headingField('Home, and the *art* of living in it.', true),
     textField('text', 'Text', undefined, 3),
+    // Pushpo: buttons under the text (Bay Icon style hero)
+    buttonsField('buttons', 'Buttons under the text'),
     {
       type: 'collapsible',
       label: 'Search bar',
@@ -333,6 +335,50 @@ export const GeTrackerBlock: Block = {
       },
     },
     plainText('note', 'Small note at the bottom (optional)'),
+    // Pushpo: photo strip + small tracker card (home page look)
+    {
+      name: 'style',
+      type: 'select',
+      label: 'Look',
+      defaultValue: 'full',
+      options: [
+        { label: 'Full tracker (tabs, stages, photo updates)', value: 'full' },
+        { label: 'Photo strip + small tracker card', value: 'strip' },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Photo strip + quote (look "Photo strip" only)',
+      admin: { initCollapsed: true, condition: (_, s) => s?.style === 'strip' },
+      fields: [
+        textField('text', 'Text next to the heading (optional)', undefined, 2),
+        {
+          name: 'photos',
+          type: 'array',
+          label: 'Photos (4 look best)',
+          maxRows: 8,
+          admin: { initCollapsed: true },
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Photo',
+                  required: true,
+                  admin: { width: '50%' },
+                },
+                plainText('caption', 'Caption (optional)', { width: '50%' }),
+              ],
+            },
+          ],
+        },
+        textField('quote', 'Quote in the tracker card (optional)', undefined, 2),
+        plainText('quoteBy', 'Quote by (optional)', { placeholder: 'Name · Riviera owner' }),
+      ],
+    },
   ],
 }
 
@@ -343,7 +389,17 @@ export const GeEmiBlock: Block = {
   labels: { singular: 'EMI calculator', plural: 'EMI calculators' },
   fields: [
     eyebrowField('EMI & payment plan'),
-    headingField('Know your monthly number before you visit.'),
+    headingField('Know your *monthly* number first.'),
+    // Pushpo: text + tick list on the left of the calculator
+    textField('text', 'Text (optional)', undefined, 3),
+    {
+      name: 'points',
+      type: 'array',
+      label: 'Tick list (optional)',
+      maxRows: 6,
+      admin: { initCollapsed: true },
+      fields: [plainText('text', 'Text', { required: true })],
+    },
     {
       type: 'row',
       fields: [
@@ -579,6 +635,89 @@ export const GeNewsBlock: Block = {
   ],
 }
 
+/* ---------------- Flat sizes (Pushpo) ---------------- */
+export const GeFlatSizesBlock: Block = {
+  slug: 'geFlatSizes',
+  interfaceName: 'GeFlatSizesBlock',
+  labels: { singular: 'Flat sizes', plural: 'Flat sizes' },
+  fields: [
+    eyebrowField('Flat sizes'),
+    headingField('Choose the size of your *life*.'),
+    textField('text', 'Text next to the heading (optional)', undefined, 2),
+    {
+      name: 'sizes',
+      type: 'array',
+      label: 'Size cards',
+      minRows: 1,
+      maxRows: 6,
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            plainText('size', 'Size', { required: true, width: '25%', placeholder: '1,500' }),
+            plainText('unit', 'Unit', { width: '15%', placeholder: 'sqft' }),
+            plainText('tag', 'Short line', { width: '35%', placeholder: 'Most chosen' }),
+            {
+              name: 'plan',
+              type: 'select',
+              label: 'Floor-plan drawing',
+              defaultValue: '1',
+              admin: { width: '25%' },
+              options: [
+                { label: 'Plan 1', value: '1' },
+                { label: 'Plan 2', value: '2' },
+                { label: 'Plan 3', value: '3' },
+                { label: 'Plan 4 (duplex)', value: '4' },
+              ],
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'beds',
+              type: 'number',
+              label: 'Bedrooms',
+              min: 0,
+              admin: { width: '25%' },
+            },
+            {
+              name: 'baths',
+              type: 'number',
+              label: 'Bathrooms',
+              min: 0,
+              admin: { width: '25%' },
+            },
+            plainText('price', 'Price from', { width: '25%', placeholder: '৳1.2Cr' }),
+            {
+              name: 'highlight',
+              type: 'checkbox',
+              label: 'Highlight this card',
+              admin: { width: '25%', style: { alignSelf: 'flex-end' } },
+            },
+          ],
+        },
+        {
+          name: 'url',
+          type: 'text',
+          label: 'Link (optional)',
+          admin: { placeholder: '/projects?beds=3' },
+        },
+      ],
+    },
+    {
+      name: 'perks',
+      type: 'array',
+      label: 'Small list under the cards (optional)',
+      maxRows: 6,
+      admin: { initCollapsed: true },
+      fields: [plainText('text', 'Text', { required: true })],
+    },
+  ],
+}
+
 export const goldeneyeHomeBlocks: Block[] = [
   GeHomeHeroBlock,
   GeProjectsBlock,
@@ -587,6 +726,7 @@ export const goldeneyeHomeBlocks: Block[] = [
   GeVideoBlock,
   GeTrackerBlock,
   GeEmiBlock,
+  GeFlatSizesBlock,
   GeCompareBlock,
   GeTestimonialsBlock,
   GeMarqueeBlock,

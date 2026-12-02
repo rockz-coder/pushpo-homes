@@ -72,7 +72,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
     >
       {/* ---------- Top bar ---------- */}
       {topBar?.enabled !== false && (
-        <div className="bg-ge-ink text-[13px] text-[#e6e9f1]">
+        <div className="bg-ge-navy text-[13px] text-[#f0e2df]">
           <div className="ge-wrap flex items-center justify-between gap-4 py-[9px]">
             <p className="m-0 flex min-w-0 items-center gap-2.5">
               {topBar?.offerBadge && (
@@ -123,12 +123,12 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
               {/* Language switch: the Bangla front end is built later, so বাংলা is disabled for now. */}
               <div
                 aria-label="Language"
-                className="inline-flex rounded-full border border-[rgba(230,233,241,.3)] p-0.5"
+                className="inline-flex rounded-full border border-[rgba(240,226,223,.3)] p-0.5"
                 role="group"
               >
                 <button
                   aria-pressed="true"
-                  className="rounded-full bg-[#e6e9f1] px-2.5 py-0.5 text-xs font-bold text-ge-ink"
+                  className="rounded-full bg-[#f0e2df] px-2.5 py-0.5 text-xs font-bold text-ge-ink"
                   type="button"
                 >
                   EN
@@ -154,12 +154,12 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
           'border-b',
           overlay
             ? 'border-white/20 bg-transparent'
-            : 'border-ge-line bg-[rgba(246,247,250,.92)] backdrop-blur-[14px] backdrop-saturate-[1.4]',
+            : 'border-ge-line bg-white', // Pushpo: solid white bar (Bay Icon style)
         )}
       >
         <div className="ge-wrap flex h-20 items-center justify-between gap-6">
           <Link aria-label="Pushpo Homes — home" className="no-underline" href="/">
-            <PushpoLogo height={54} variant={overlay ? 'light' : 'color'} />
+            <PushpoLogo height={62} variant={overlay ? 'light' : 'color'} />
           </Link>
 
           <HeaderNav
@@ -174,7 +174,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
               <Link
                 className={cn(
                   'ge-btn hidden h-[46px] items-center gap-2.5 whitespace-nowrap rounded-full px-5 text-[14.5px] font-semibold no-underline min-[861px]:inline-flex',
-                  overlay ? 'bg-white text-ge-ink' : 'bg-ge-ink text-white',
+                  overlay ? 'bg-white text-ge-ink' : 'bg-ge-navy-2 text-white',
                 )}
                 href={cta.url}
               >
