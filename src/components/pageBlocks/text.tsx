@@ -5,7 +5,7 @@ import { cn } from '@/utilities/ui'
 
 /*
  * Goldeneye: tiny text helpers for the page blocks (no rich text editor needed).
- *   *word*   → italic red word (Pushpo)     **word** → bold word     new line → new line
+ *   *word*   → italic lime word (Pushpo)     **word** → bold word     new line → new line
  */
 
 export const asMedia = (value: unknown): MediaType | null =>

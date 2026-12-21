@@ -277,7 +277,7 @@ export const GeStatsBlock: Block = {
       defaultValue: 'light',
       options: [
         { label: 'White band, big numbers', value: 'light' },
-        { label: 'Wine band, red numbers', value: 'dark' },
+        { label: 'Green band, lime numbers', value: 'dark' },
         { label: 'Wine band, very big numbers', value: 'big' },
       ],
     },

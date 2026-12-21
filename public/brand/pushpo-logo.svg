@@ -1,17 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 138" width="528" height="276">
-  <title>Pushpo Homes Ltd. — The Art of Living</title>
-  <!-- roof -->
-  <path d="M60 52 L142 12 L240 56" fill="none" stroke="#d7313b" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square"/>
-  <!-- chimney on the right slope -->
-  <path d="M189 34 V14 H202 V40" fill="none" stroke="#d7313b" stroke-width="6" stroke-linejoin="miter"/>
-  <!-- small gable window -->
-  <rect x="135" y="27" width="14" height="14" fill="#d7313b"/>
-  <path d="M142 27 V41 M135 34 H149" stroke="#ffffff" stroke-width="2"/>
-  <!-- window frame -->
-  <rect x="12" y="58" width="40" height="54" fill="none" stroke="#d7313b" stroke-width="6"/>
-  <path d="M32 58 V112 M12 80 H52" stroke="#d7313b" stroke-width="5"/>
-  <!-- wordmark -->
-  <text x="62" y="86" fill="#1f2a6b" font-family="'Bricolage Grotesque','Montserrat','Arial Black',Arial,sans-serif" font-size="33" font-weight="800" textLength="186" lengthAdjust="spacingAndGlyphs">PUSHPO</text>
-  <text x="62" y="112" fill="#1f2a6b" font-family="'Bricolage Grotesque','Montserrat','Arial Black',Arial,sans-serif" font-size="24" font-weight="800" textLength="186" lengthAdjust="spacingAndGlyphs">HOMES LTD.</text>
-  <text x="63" y="130" fill="#d7313b" font-family="Georgia,'Times New Roman',serif" font-size="17" textLength="160" lengthAdjust="spacingAndGlyphs">The Art of Living</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 6 1540 492" width="1540" height="492">
+  <title>Pushpo Homes</title>
+  <path fill="#8cc540" d="M765 158 L912 12 L972 72 V46 H1000 V100 L1057 157 L912 63 Z"/>
+  <rect fill="#8cc540" x="892" y="121" width="18" height="18"/><rect fill="#8cc540" x="919" y="121" width="18" height="18"/><rect fill="#8cc540" x="892" y="148" width="18" height="18"/><rect fill="#8cc540" x="919" y="148" width="18" height="18"/>
+  <g fill="#0d5f51">
+    <path d="M38 138 H187 C230 138 264 165 264 213 C264 262 230 290 187 290 H90 V343 H38 V240 H187 C203 240 213 230 213 214 C213 199 203 190 187 190 H90 Z"/>
+    <path d="M295 135 H347 V250 C347 280 360 292 410 292 C460 292 472 280 472 250 V186 L523 135 V250 C523 315 490 343 410 343 C330 343 295 315 295 250 Z"/>
+    <path d="M770 138 L718 190 H620 C612 190 606 196 606 204 C606 213 612 219 620 219 H715 C760 219 780 240 780 276 C780 315 755 343 715 343 H523 L575 292 H713 C725 292 732 286 732 276 C732 266 725 260 713 260 H620 C580 260 553 237 553 199 C553 163 580 138 620 138 Z"/>
+    <path d="M810 138 H862 V214 H966 V138 H1018 V343 H966 V266 H862 V343 H810 Z"/>
+    <path d="M1048 138 H1197 C1240 138 1274 165 1274 213 C1274 262 1240 290 1197 290 H1100 V343 H1048 V240 H1197 C1213 240 1223 230 1223 214 C1223 199 1213 190 1197 190 H1100 Z"/>
+    <path fill-rule="evenodd" d="M1405 138 H1460 C1520 138 1562 185 1562 240 C1562 297 1520 343 1460 343 H1405 C1345 343 1303 297 1303 240 C1303 185 1345 138 1405 138 Z M1405 190 C1375 190 1355 212 1355 240 C1355 270 1375 292 1405 292 H1460 C1490 292 1510 270 1510 240 C1510 212 1490 190 1460 190 Z"/>
+  </g>
+  <text x="810" y="489" fill="#8cc540" font-family="Manrope, Arial, sans-serif" font-size="152" font-weight="500" textLength="752" lengthAdjust="spacing">HOMES</text>
 </svg>

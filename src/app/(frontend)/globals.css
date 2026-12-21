@@ -224,41 +224,42 @@ html[data-theme='light'] {
   opacity: initial;
 }
 
-/* Pushpo: page background is warm linen */
+/* Pushpo: page background is a soft green-white */
 html[data-theme='light'] body {
   background: var(--color-ge-paper);
   color: var(--color-ge-ink);
 }
 
 /* ------------------------------------------------------------------
-   Pushpo design tokens — Phase 2: deep wine + logo red on warm linen
-   (Bay Icon layout, owner-approved draft in project-sources/home-wine-red).
+   Pushpo design tokens — new logo (2026-12): logo green #0d5f51 + logo lime #8cc540
+   on a soft green-white (Bay Icon layout from Phase 2, colours from the new logo).
    The class names stay "ge-*" (shared code), e.g. bg-ge-ink, text-ge-gold.
-     ge-ink   = dark wine (text, dark sections)   ge-navy = deepest wine (footer)
-     ge-navy-2 = wine (numbers strip)              ge-gold = logo red (accents)
-     ge-gold-light = coral (red on dark)           ge-brass = red for italic words + prices
+     ge-ink   = dark green (text, dark sections)  ge-navy = deepest green (footer)
+     ge-navy-2 = logo green (numbers strip)        ge-gold = logo lime (accents)
+     ge-gold-light = light lime (lime on dark)     ge-brass = darker lime for italic words + prices
+     ge-gold-ink = readable lime-green for small labels on light backgrounds
 ------------------------------------------------------------------- */
 @theme {
-  --color-ge-ink: #3a161d;
-  --color-ge-navy: #2b1015;
-  --color-ge-navy-2: #4a1a22;
-  --color-ge-gold: #d7313b;
-  --color-ge-gold-soft: #f8e1dc;
-  --color-ge-gold-ink: #a51d27;
-  --color-ge-gold-light: #f08a7c;
-  --color-ge-brass: #c8252f;
-  /* logo red for buttons with white text */
-  --color-ge-cta: #c8252f;
-  --color-ge-paper: #faf6f0;
-  --color-ge-paper-2: #f2eadf;
-  --color-ge-line: #e7dccd;
-  --color-ge-muted: #6f605c;
+  --color-ge-ink: #103b34;
+  --color-ge-navy: #08352e;
+  --color-ge-navy-2: #0d5f51;
+  --color-ge-gold: #8cc540;
+  --color-ge-gold-soft: #eaf5dc;
+  --color-ge-gold-ink: #4d7c1a;
+  --color-ge-gold-light: #b5e07a;
+  --color-ge-brass: #5a9223;
+  /* lime green dark enough for white button text */
+  --color-ge-cta: #4c8a1f;
+  --color-ge-paper: #f6f8f4;
+  --color-ge-paper-2: #eaf0e6;
+  --color-ge-line: #dde5d8;
+  --color-ge-muted: #5e6b65;
   --color-ge-ok: #1f6b4a;
   --color-ge-ok-bg: #e3f1e9;
   --color-ge-warn: #8f4e10;
   --color-ge-warn-bg: #f8ead9;
-  --color-ge-sold: #74625e;
-  --color-ge-sold-bg: #ece4dc;
+  --color-ge-sold: #66726d;
+  --color-ge-sold-bg: #e6ebe6;
   --font-display: var(--font-playfair), Georgia, var(--font-hind), serif;
   --font-body: var(--font-manrope), system-ui, var(--font-hind), sans-serif;
   --font-bangla: var(--font-hind), sans-serif;
@@ -324,7 +325,7 @@ html[data-theme='light'] body {
   }
   .ge-lift:hover {
     transform: translateY(-4px);
-    box-shadow: 0 28px 56px -30px rgba(43,16,21, 0.45);
+    box-shadow: 0 28px 56px -30px rgba(8,53,46, 0.45);
   }
   .ge-zoom {
     overflow: hidden;
@@ -394,10 +395,10 @@ html[data-theme='light'] body {
 /* Goldeneye: pulsing ring (master plan hotspot, "only N remain" dot) — design: .pulse */
 @keyframes ge-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(215,49,59, 0.55);
+    box-shadow: 0 0 0 0 rgba(140,197,64, 0.55);
   }
   100% {
-    box-shadow: 0 0 0 14px rgba(215,49,59, 0);
+    box-shadow: 0 0 0 14px rgba(140,197,64, 0);
   }
 }
 @layer components {
@@ -443,7 +444,7 @@ html[data-theme='light'] body {
   }
 }
 
-/* Pushpo: red buttons get a soft gradient (white text stays readable) */
+/* Pushpo: lime-green buttons get a soft gradient (white text stays readable) */
 .bg-ge-cta {
-  background-image: linear-gradient(180deg, #d4313a 0%, #b71f29 100%);
+  background-image: linear-gradient(180deg, #5f9a26 0%, #437d19 100%);
 }

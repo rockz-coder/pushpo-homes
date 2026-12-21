@@ -72,7 +72,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
     >
       {/* ---------- Top bar ---------- */}
       {topBar?.enabled !== false && (
-        <div className="bg-ge-navy text-[13px] text-[#f0e2df]">
+        <div className="bg-ge-navy text-[13px] text-[#e2eee9]">
           <div className="ge-wrap flex items-center justify-between gap-4 py-[9px]">
             <p className="m-0 flex min-w-0 items-center gap-2.5">
               {topBar?.offerBadge && (
@@ -123,12 +123,12 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
               {/* Language switch: the Bangla front end is built later, so বাংলা is disabled for now. */}
               <div
                 aria-label="Language"
-                className="inline-flex rounded-full border border-[rgba(240,226,223,.3)] p-0.5"
+                className="inline-flex rounded-full border border-[rgba(226,238,233,.3)] p-0.5"
                 role="group"
               >
                 <button
                   aria-pressed="true"
-                  className="rounded-full bg-[#f0e2df] px-2.5 py-0.5 text-xs font-bold text-ge-ink"
+                  className="rounded-full bg-[#e2eee9] px-2.5 py-0.5 text-xs font-bold text-ge-ink"
                   type="button"
                 >
                   EN

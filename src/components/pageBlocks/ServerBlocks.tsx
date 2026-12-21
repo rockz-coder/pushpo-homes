@@ -114,14 +114,14 @@ export const HeroBlock: React.FC<GeHeroBlock> = ({
 /* ------------------------------ Contact cards ------------------------------ */
 
 const CARD_STYLE: Record<string, { box: string; label: string; icon: string }> = {
-  navy: { box: 'bg-ge-ink text-white', label: 'text-[#dcc4c0]', icon: '#f08a7c' },
+  navy: { box: 'bg-ge-ink text-white', label: 'text-[#c5d8d1]', icon: '#b5e07a' },
   green: { box: 'bg-ge-ok text-white', label: 'text-[#CDEBD9]', icon: 'currentColor' },
   white: {
     box: 'border border-ge-line bg-white text-ge-ink',
     label: 'text-ge-muted',
-    icon: '#a51d27',
+    icon: '#4d7c1a',
   },
-  sand: { box: 'bg-ge-gold-soft text-ge-ink', label: 'text-[#3d2a2c]', icon: '#2e1217' },
+  sand: { box: 'bg-ge-gold-soft text-ge-ink', label: 'text-[#24413b]', icon: '#0a2f29' },
 }
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -249,7 +249,7 @@ export const DesksBlock: React.FC<GeDesksBlock> = ({ heading, desks }) => {
               key={d.id || i}
             >
               <p className="ge-disp m-0 text-[22px] font-semibold">{d.name}</p>
-              {d.text && <p className="m-0 mb-3.5 mt-1.5 text-sm text-[#dcc4c0]">{d.text}</p>}
+              {d.text && <p className="m-0 mb-3.5 mt-1.5 text-sm text-[#c5d8d1]">{d.text}</p>}
               {d.phone && (
                 <a
                   className="block tabular-nums text-ge-gold-soft no-underline hover:underline"
@@ -426,7 +426,7 @@ export const StatsBlock: React.FC<GeStatsBlock> = ({ items, style }) => {
                   </span>
                 )}
               </p>
-              <p className="m-0 mt-[18px] text-[15px] text-[#dcc4c0]">{s.label}</p>
+              <p className="m-0 mt-[18px] text-[15px] text-[#c5d8d1]">{s.label}</p>
             </div>
           ))}
         </div>
@@ -437,7 +437,7 @@ export const StatsBlock: React.FC<GeStatsBlock> = ({ items, style }) => {
   return (
     <section
       aria-label="Numbers"
-      // Pushpo: dark style = wine strip with coral numbers and a red line on top (Bay Icon style)
+      // Pushpo: dark style = green strip with lime numbers and a lime line on top (Bay Icon style)
       className={
         dark
           ? 'border-t-4 border-ge-gold bg-ge-navy-2 text-white'
@@ -552,7 +552,7 @@ export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) =
                     <path
                       d="M6 40c10-22 22-30 26-24s-8 26-2 24 14-28 22-26-6 22 2 22 10-14 16-14 2 12 8 12 12-18 20-18 4 16 12 14 16-10 22-12 10 4 16 2"
                       fill="none"
-                      stroke="#2e1217"
+                      stroke="#0a2f29"
                       strokeLinecap="round"
                       strokeWidth="2.2"
                     />
@@ -606,7 +606,7 @@ export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) =
                     </span>
                   )}
                   {p.bio && (
-                    <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-[14px] bg-[rgba(43,16,21,.92)] p-3.5 text-[13.5px] leading-normal text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100">
+                    <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-[14px] bg-[rgba(8,53,46,.92)] p-3.5 text-[13.5px] leading-normal text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100">
                       {p.bio}
                     </div>
                   )}
@@ -887,7 +887,7 @@ export const FeaturePanelBlock: React.FC<GeFeaturePanelBlock> = ({
                 <li key={f.id || i}>
                   <p className="m-0 font-semibold text-ge-gold-soft">{f.title}</p>
                   {f.text && (
-                    <p className="m-0 mt-1 text-[14.5px] leading-[1.55] text-[#dcc4c0]">{f.text}</p>
+                    <p className="m-0 mt-1 text-[14.5px] leading-[1.55] text-[#c5d8d1]">{f.text}</p>
                   )}
                 </li>
               ))}
@@ -919,7 +919,7 @@ export const FeaturePanelBlock: React.FC<GeFeaturePanelBlock> = ({
               size="(max-width: 860px) 100vw, 50vw"
             />
             {imageBadge && (
-              <span className="absolute left-6 top-6 rounded-full bg-[rgba(43,16,21,.7)] px-3.5 py-2 text-[13px] font-semibold backdrop-blur-md">
+              <span className="absolute left-6 top-6 rounded-full bg-[rgba(8,53,46,.7)] px-3.5 py-2 text-[13px] font-semibold backdrop-blur-md">
                 {imageBadge}
               </span>
             )}
@@ -1018,7 +1018,7 @@ export const ImageTextBlock: React.FC<GeImageTextBlock> = ({
                   className="mt-px shrink-0"
                   fill="none"
                   height="20"
-                  stroke="#a51d27"
+                  stroke="#4d7c1a"
                   strokeWidth="2.2"
                   viewBox="0 0 24 24"
                   width="20"
@@ -1137,7 +1137,7 @@ export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
   text,
   links,
 }) => {
-  // Pushpo: rounded image box with a wine gradient (draft "Walk through a show flat")
+  // Pushpo: rounded image box with a dark green gradient (draft "Walk through a show flat")
   if (style === 'banner') {
     const img = asMedia(image)
     return (
@@ -1150,7 +1150,7 @@ export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
           )}
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(43,16,21,.96),rgba(74,26,34,.78)_55%,rgba(74,26,34,.3))]"
+            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,53,46,.96),rgba(13,95,81,.78)_55%,rgba(13,95,81,.3))]"
           />
           <div className="relative max-w-[780px] px-6 py-14 md:px-[72px]">
             <Eyebrow className="mb-[18px] text-ge-gold-light" text={eyebrow} />
@@ -1160,7 +1160,7 @@ export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
               </h2>
             )}
             {text && (
-              <div className="mt-[18px] text-lg leading-[1.6] text-[#efdcd8]">
+              <div className="mt-[18px] text-lg leading-[1.6] text-[#dce9e3]">
                 <Paragraphs text={text} />
               </div>
             )}
@@ -1194,7 +1194,7 @@ export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
             <div
               className={cn(
                 'mt-3.5 text-[17px]',
-                navy ? 'text-[#dcc4c0]' : plain ? 'text-ge-muted' : 'text-[#2A2620]',
+                navy ? 'text-[#c5d8d1]' : plain ? 'text-ge-muted' : 'text-[#2A2620]',
               )}
             >
               <Paragraphs text={text} />
@@ -1221,7 +1221,7 @@ export const TextBlock: React.FC<GeTextBlock> = ({ note, content }) => {
             'text-[16.5px] leading-[1.75] text-ge-ink',
             '[&_h2]:[font-family:var(--font-display)] [&_h2]:tracking-[-0.03em] [&_h2]:mb-3 [&_h2]:mt-12 [&_h2]:text-[28px] [&_h2]:font-semibold [&_h2]:leading-tight',
             '[&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold',
-            '[&_p]:my-3 [&_p]:text-[#4a3a38] [&_li]:my-1.5 [&_li]:text-[#4a3a38]',
+            '[&_p]:my-3 [&_p]:text-[#3a4c47] [&_li]:my-1.5 [&_li]:text-[#3a4c47]',
             '[&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6',
             '[&_a]:font-semibold [&_a]:text-ge-navy [&_a]:underline [&_strong]:text-ge-ink',
           )}

@@ -4,6 +4,14 @@
 |---|---|---|---|
 | 1 | New site from the GCL Property code: flats only, Pushpo logo + navy/red colours, texts, flats-only demo seed | Done | `phase-1` |
 | 2 | Redesign in the Bay Icon style with wine + red colours, Playfair + Manrope fonts, new home page | Done | `phase-2` |
+| – | New logo (green + lime) and the whole site recoloured to match it (2026-12-22) | Done | — |
+
+## New logo and colours (2026-12-22)
+- The owner sent the new Pushpo Homes logo: blocky dark-green "PUSHPO" with a lime roof, chimney and window over the H, and "HOMES" in lime.
+- Logo redrawn as SVG (`src/components/PushpoLogo`, `public/brand/pushpo-logo.svg`); new favicon (green square, lime roof + window) and new share image `public/pushpo-og.png`.
+- All colours changed from wine + red to the logo's green **#0d5f51** and lime **#8cc540**: page background, header, footer, buttons, cards, plot map, calculators, admin theme. Layout, fonts and texts are unchanged.
+- Lime is light, so buttons with white text use a darker lime-green (#4c8a1f) and small lime text on white uses #4d7c1a — easy to read.
+- Admin option "Wine band, red numbers" (Numbers block style) is now labelled "Green band, lime numbers" (same value, nothing to re-save).
 
 ## Phase 1 — Pushpo Homes setup (flats only)
 

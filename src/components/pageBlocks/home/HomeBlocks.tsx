@@ -107,9 +107,9 @@ export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
             resource={img}
             size="100vw"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(38,12,17,.93)_0%,rgba(43,16,21,.74)_42%,rgba(43,16,21,.12)_75%),linear-gradient(0deg,rgba(38,12,17,.65),transparent_40%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,40,35,.93)_0%,rgba(8,53,46,.74)_42%,rgba(8,53,46,.12)_75%),linear-gradient(0deg,rgba(6,40,35,.65),transparent_40%)]" />
           {/* phones: darker so the text stays readable */}
-          <div className="absolute inset-0 bg-[rgba(43,16,21,.35)] md:hidden" />
+          <div className="absolute inset-0 bg-[rgba(8,53,46,.35)] md:hidden" />
         </div>
       )}
       <div className="ge-wrap relative z-[2] flex min-h-[620px] flex-wrap items-end justify-between gap-10 pb-12 pt-24 md:min-h-[760px] md:pb-[88px]">
@@ -124,7 +124,7 @@ export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
             <HeadingText goldClass="text-ge-gold-light" text={block.heading} />
           </h1>
           {block.text && (
-            <div className="ge-rise mt-[26px] max-w-[520px] text-lg leading-[1.6] text-[#f0e2df]">
+            <div className="ge-rise mt-[26px] max-w-[520px] text-lg leading-[1.6] text-[#e2eee9]">
               <Paragraphs text={block.text} />
             </div>
           )}
@@ -265,9 +265,9 @@ const TILE_SIZE: Record<string, string> = {
   big: 'sm:col-span-2 row-span-2',
 }
 const TILE_COLOR: Record<string, { box: string; text: string; icon: string }> = {
-  white: { box: 'border border-ge-line bg-white', text: 'text-ge-muted', icon: '#a51d27' },
-  sand: { box: 'bg-ge-gold-soft', text: 'text-[#3d2a2c]', icon: '#2e1217' },
-  navy: { box: 'bg-ge-ink text-white', text: 'text-[#dcc4c0]', icon: '#f08a7c' },
+  white: { box: 'border border-ge-line bg-white', text: 'text-ge-muted', icon: '#4d7c1a' },
+  sand: { box: 'bg-ge-gold-soft', text: 'text-[#24413b]', icon: '#0a2f29' },
+  navy: { box: 'bg-ge-ink text-white', text: 'text-[#c5d8d1]', icon: '#b5e07a' },
 }
 
 export const BentoBlock: React.FC<GeBentoBlock> = ({ heading, text, tiles }) => {
@@ -306,7 +306,7 @@ export const BentoBlock: React.FC<GeBentoBlock> = ({ heading, text, tiles }) => 
                   resource={img}
                   size="(max-width: 860px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(43,16,21,0)_40%,rgba(43,16,21,.85))]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,53,46,0)_40%,rgba(8,53,46,.85))]" />
                 <div className="absolute inset-x-6 bottom-6">
                   <h3
                     className={cn(
@@ -396,7 +396,7 @@ export const MasterPlanTeaserBlock: React.FC<GeMasterPlanBlock> = async (block) 
             </div>
           )}
           <dl
-            className="m-0 grid border-t border-[#dccbc6]"
+            className="m-0 grid border-t border-[#d2ddd5]"
             style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
           >
             {stats.map((s) => (
@@ -434,7 +434,7 @@ export const VideoBannerBlock: React.FC<GeVideoBlock> = (block) => {
   return (
     <section className="relative flex min-h-[560px] items-end overflow-hidden bg-ge-ink text-white md:min-h-[680px]">
       {img && <Media fill imgClassName="object-cover" resource={img} size="100vw" />}
-      <div className="absolute inset-0 bg-[rgba(43,16,21,.55)]" />
+      <div className="absolute inset-0 bg-[rgba(8,53,46,.55)]" />
       {block.videoUrl && <VideoPlay title={block.heading || 'Video'} url={block.videoUrl} />}
       <div className="ge-wrap relative flex w-full flex-wrap items-end justify-between gap-7 pb-12 md:pb-16">
         <div className="max-w-[640px]">
@@ -555,7 +555,7 @@ const HeadRow: React.FC<{
       <div
         className={cn(
           'max-w-[430px] text-[17px] leading-[1.65]',
-          dark ? 'text-[#e3cdc9]' : 'text-ge-muted',
+          dark ? 'text-[#cfe0d8]' : 'text-ge-muted',
         )}
       >
         <Paragraphs text={text} />
@@ -597,7 +597,7 @@ const TrackerStrip: React.FC<{ block: GeTrackerBlock; project: TrackerProject | 
               >
                 <Media fill imgClassName="object-cover" resource={ph.image!} size="(max-width: 1024px) 50vw, 25vw" />
                 {ph.caption && (
-                  <figcaption className="absolute bottom-4 left-4 rounded-full bg-[rgba(43,16,21,.82)] px-3.5 py-2 text-[13px] font-bold text-white">
+                  <figcaption className="absolute bottom-4 left-4 rounded-full bg-[rgba(8,53,46,.82)] px-3.5 py-2 text-[13px] font-bold text-white">
                     {ph.caption}
                   </figcaption>
                 )}
@@ -694,11 +694,11 @@ export const FlatSizesBlock: React.FC<GeFlatSizesBlock> = (block) => {
     <section className="relative overflow-hidden bg-ge-navy py-20 text-white md:py-[120px]">
       <span
         aria-hidden="true"
-        className="absolute -right-[180px] -top-[180px] size-[620px] rounded-full border border-[rgba(240,138,124,.18)]"
+        className="absolute -right-[180px] -top-[180px] size-[620px] rounded-full border border-[rgba(181,224,122,.18)]"
       />
       <span
         aria-hidden="true"
-        className="absolute -right-[90px] -top-[90px] size-[440px] rounded-full border border-[rgba(240,138,124,.12)]"
+        className="absolute -right-[90px] -top-[90px] size-[440px] rounded-full border border-[rgba(181,224,122,.12)]"
       />
       <div className="ge-wrap relative">
         <HeadRow dark eyebrow={block.eyebrow} heading={block.heading} text={block.text} />
@@ -723,7 +723,7 @@ export const FlatSizesBlock: React.FC<GeFlatSizesBlock> = (block) => {
                 </span>
                 <span className="ge-disp block text-[38px] leading-none">
                   {s.size}
-                  <small className="ml-1.5 font-sans text-[15px] font-bold text-[#d8bdb8]">
+                  <small className="ml-1.5 font-sans text-[15px] font-bold text-[#bfd3ca]">
                     {s.unit || 'sqft'}
                   </small>
                 </span>
@@ -732,7 +732,7 @@ export const FlatSizesBlock: React.FC<GeFlatSizesBlock> = (block) => {
                     {s.tag}
                   </span>
                 )}
-                <span className="mt-[18px] flex justify-between border-t border-white/10 pt-3.5 text-[12.5px] text-[#d8c0bc]">
+                <span className="mt-[18px] flex justify-between border-t border-white/10 pt-3.5 text-[12.5px] text-[#c3d6cd]">
                   {s.beds != null && (
                     <span>
                       <b className="ge-disp block text-[23px] font-medium text-white">{s.beds}</b>
@@ -757,7 +757,7 @@ export const FlatSizesBlock: React.FC<GeFlatSizesBlock> = (block) => {
             const cls = cn(
               'block rounded-[24px] border px-[26px] pb-[26px] pt-7 text-white no-underline',
               s.highlight
-                ? 'border-[rgba(240,138,124,.55)] bg-[linear-gradient(180deg,rgba(240,138,124,.2),rgba(240,138,124,.04))]'
+                ? 'border-[rgba(181,224,122,.55)] bg-[linear-gradient(180deg,rgba(181,224,122,.2),rgba(181,224,122,.04))]'
                 : 'border-white/10 bg-white/5',
               s.url && 'ge-lift',
             )
@@ -773,7 +773,7 @@ export const FlatSizesBlock: React.FC<GeFlatSizesBlock> = (block) => {
           })}
         </div>
         {!!block.perks?.length && (
-          <ul className="m-0 mt-14 flex list-none flex-wrap gap-x-10 gap-y-3 border-t border-white/[.12] p-0 pt-[34px] text-[15px] font-semibold text-[#ead6d2]">
+          <ul className="m-0 mt-14 flex list-none flex-wrap gap-x-10 gap-y-3 border-t border-white/[.12] p-0 pt-[34px] text-[15px] font-semibold text-[#d6e5de]">
             {block.perks.map((p, i) => (
               <li key={p.id || i}>
                 <span aria-hidden="true" className="mr-2.5 text-[11px] text-ge-gold-light">
@@ -874,7 +874,7 @@ export const CompareBlock: React.FC<GeCompareBlock> = (block) => {
                     {r.label}
                   </th>
                   <td className="px-6 py-[18px] text-ge-muted">{r.a}</td>
-                  <td className="bg-[#fbe9e5] px-6 py-[18px] font-semibold">{r.b}</td>
+                  <td className="bg-[#eef7e4] px-6 py-[18px] font-semibold">{r.b}</td>
                 </tr>
               ))}
             </tbody>
@@ -985,7 +985,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                     className="shrink-0"
                     fill="none"
                     height="22"
-                    stroke="#d7313b"
+                    stroke="#8cc540"
                     strokeWidth="2"
                     viewBox="0 0 24 24"
                     width="22"
@@ -994,7 +994,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                   </svg>
                   <span>
                     <strong className="block font-semibold">{p.title}</strong>
-                    {p.text && <span className="text-sm text-[#dcc4c0]">{p.text}</span>}
+                    {p.text && <span className="text-sm text-[#c5d8d1]">{p.text}</span>}
                   </span>
                 </li>
               ))}
@@ -1003,7 +1003,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
           {block.phone && phoneHref && (
             <div className="mt-auto rounded-[18px] bg-ge-navy p-5">
               {block.phoneLabel && (
-                <p className="m-0 text-[13px] text-[#dcc4c0]">{block.phoneLabel}</p>
+                <p className="m-0 text-[13px] text-[#c5d8d1]">{block.phoneLabel}</p>
               )}
               <a
                 className="ge-disp mt-1 block text-[26px] font-semibold text-white no-underline"
@@ -1012,7 +1012,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                 {block.phone}
               </a>
               {block.phoneNote && (
-                <p className="m-0 mt-1 text-[13px] text-[#dcc4c0]">{block.phoneNote}</p>
+                <p className="m-0 mt-1 text-[13px] text-[#c5d8d1]">{block.phoneNote}</p>
               )}
             </div>
           )}

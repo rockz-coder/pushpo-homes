@@ -317,7 +317,7 @@ const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
             {status}
           </span>
         )}
-        <span className="absolute bottom-[18px] right-[18px] rounded-full bg-[rgba(43,16,21,.85)] px-[13px] py-[7px] text-[13px] font-extrabold text-white">
+        <span className="absolute bottom-[18px] right-[18px] rounded-full bg-[rgba(8,53,46,.85)] px-[13px] py-[7px] text-[13px] font-extrabold text-white">
           {card.availableCount > 0
             ? `${card.availableCount} ${card.availableCount === 1 ? 'flat' : 'flats'} left`
             : 'Sold out'}
@@ -419,7 +419,7 @@ export const MasterPlanViewer: React.FC<{
             <p className="m-0 text-xs font-bold uppercase tracking-[.12em] text-ge-gold">{tag}</p>
           )}
           <p className="ge-disp m-0 mb-1.5 mt-1 text-[22px] font-semibold">{spot.label}</p>
-          {spot.note && <p className="m-0 text-sm leading-normal text-[#dcc4c0]">{spot.note}</p>}
+          {spot.note && <p className="m-0 text-sm leading-normal text-[#c5d8d1]">{spot.note}</p>}
         </div>
       )}
     </div>
@@ -446,7 +446,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
 
   const button = (
     <span className="ge-btn ge-pulse absolute left-1/2 top-[42%] -ml-14 -mt-14 grid size-28 place-items-center rounded-full bg-white">
-      <svg aria-hidden="true" fill="#2e1217" height="34" viewBox="0 0 24 24" width="34">
+      <svg aria-hidden="true" fill="#0a2f29" height="34" viewBox="0 0 24 24" width="34">
         <path d="M8 5v14l11-7z" />
       </svg>
     </span>
@@ -473,7 +473,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
         <div
           aria-label={title}
           aria-modal="true"
-          className="fixed inset-0 z-[95] grid place-items-center bg-[rgba(43,16,21,.85)] p-4"
+          className="fixed inset-0 z-[95] grid place-items-center bg-[rgba(8,53,46,.85)] p-4"
           onClick={() => setOpen(false)}
           role="dialog"
         >
@@ -561,13 +561,13 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
                 viewBox="0 0 120 120"
                 width="160"
               >
-                <circle cx="60" cy="60" fill="none" r={R} stroke="#f2eadf" strokeWidth="8" />
+                <circle cx="60" cy="60" fill="none" r={R} stroke="#eaf0e6" strokeWidth="8" />
                 <circle
                   cx="60"
                   cy="60"
                   fill="none"
                   r={R}
-                  stroke="#d7313b"
+                  stroke="#8cc540"
                   strokeDasharray={dash}
                   strokeLinecap="round"
                   strokeWidth="8"
@@ -789,7 +789,7 @@ export const EmiCalculator: React.FC<{
       <div className="rounded-[24px] bg-ge-navy p-6 text-white md:px-[30px] md:py-7">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#d6aea8]">
+            <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#a9c9bd]">
               Every month
             </p>
             <p aria-live="polite" className="ge-disp m-0 mt-1 text-[40px] leading-[1.05] tabular-nums md:text-[46px]">
@@ -797,7 +797,7 @@ export const EmiCalculator: React.FC<{
             </p>
           </div>
           <div className="text-right">
-            <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#d6aea8]">
+            <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#a9c9bd]">
               Down payment
             </p>
             <p className="ge-disp m-0 mt-1 text-[26px] tabular-nums text-ge-gold-light">
@@ -809,7 +809,7 @@ export const EmiCalculator: React.FC<{
           <span className="bg-ge-gold-light" style={{ width: `${pPct}%` }} />
           <span className="flex-1 bg-white/25" />
         </div>
-        <p className="m-0 mt-3 text-sm text-[#e0c9c5]">
+        <p className="m-0 mt-3 text-sm text-[#cadcd5]">
           Loan {formatTaka(loan)} at {rate}% for {years} years · total interest{' '}
           {formatTaka(interest)}
         </p>
@@ -886,7 +886,7 @@ export const TestimonialsSwitcher: React.FC<{ heading?: string | null; items: Te
           <svg aria-hidden="true" height="44" viewBox="0 0 56 44" width="56">
             <path
               d="M0 44V26C0 11 8 2 22 0l2 6c-8 2-12 8-12 16h10v22zm32 0V26c0-15 8-24 22-26l2 6c-8 2-12 8-12 16h10v22z"
-              fill="#d7313b"
+              fill="#8cc540"
             />
           </svg>
           <blockquote
