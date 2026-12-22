@@ -30,12 +30,28 @@ export const GeHomeHeroBlock: Block = {
   interfaceName: 'GeHomeHeroBlock',
   labels: { singular: 'Big hero with search', plural: 'Big heroes with search' },
   fields: [
+    // Pushpo: new hero design (HomeHeroNew.tsx); unticked = the classic hero
+    {
+      name: 'newDesign',
+      type: 'checkbox',
+      label: 'Use the new hero design',
+      admin: {
+        description:
+          'Ticked = light background with two round photos. Unticked = the classic hero (large photo with the text on top).',
+      },
+    },
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      label: 'Background image',
+      label: 'Photo (large round photo in the new design)',
       required: true,
+    },
+    {
+      name: 'image2',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Small round photo (new design only)',
     },
     eyebrowField('Since 2009 · 12 projects handed over'),
     headingField('Home, and the *art* of living in it.', true),

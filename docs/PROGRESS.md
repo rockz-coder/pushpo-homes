@@ -281,6 +281,14 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - `npm run seed:remove` removes demo properties, templates, categories and gallery tags; `-- --all` also demo pages and images; `-- --dry-run` only lists. Demo templates / categories used by your own properties are kept. Forms, leads, users and your own documents are never touched.
 - **README**: step-by-step install on a new computer (Node 24, empty PostgreSQL, `.env`, first admin user, seed).
 
+## Projects menu
+- The "Projects" dropdown in the header lists the published projects automatically (`src/Header/menuProjects.ts`, newest 12). Cards typed in Admin → Header → Projects dropdown replace the automatic list. The cache tag `header-projects` is cleared when a project is saved.
+
+## Home hero redesign
+- New home hero: light background with two round photos and live numbers (`HomeHeroNew.tsx`). The classic hero is still in `HomeBlocks.tsx` (`HomeHeroClassic`). Switch: Admin → Pages → Home → first block → "Use the new hero design".
+- To get the old hero back with its own text and photo: Admin → Pages → Home → Versions → open the older version → Restore. Git tag of the code before the change: `hero-before-redesign`.
+- `npm run hero:new` saves the new hero as a draft, `npm run hero:new -- --publish` publishes it.
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

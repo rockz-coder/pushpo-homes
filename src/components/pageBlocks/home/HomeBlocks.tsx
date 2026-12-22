@@ -41,6 +41,7 @@ import {
   TrackerTabs,
   VideoPlay,
 } from './HomeClient'
+import { HomeHeroNew } from './HomeHeroNew'
 
 /* Goldeneye: Home design blocks (server side: data + static parts). */
 
@@ -74,7 +75,11 @@ const sectionOf = async (slug: string | null, type: string) => {
 
 /* ------------------------------ Big hero (Pushpo: Bay Icon style) ------------------------------ */
 
-export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
+/** Pushpo: "Use the new hero design" in the admin decides which hero is shown. */
+export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = (block) =>
+  block.newDesign ? <HomeHeroNew {...block} /> : <HomeHeroClassic {...block} />
+
+const HomeHeroClassic: React.FC<GeHomeHeroBlock> = async (block) => {
   const img = asMedia(block.image)
   const cards = await getListingCards()
   const featuredSlug = slugOf(block.featured)

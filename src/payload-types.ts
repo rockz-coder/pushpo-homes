@@ -1770,7 +1770,12 @@ export interface GeTextBlock {
  * via the `definition` "GeHomeHeroBlock".
  */
 export interface GeHomeHeroBlock {
+  /**
+   * Ticked = light background with two round photos. Unticked = the classic hero (large photo with the text on top).
+   */
+  newDesign?: boolean | null;
   image: number | Media;
+  image2?: (number | null) | Media;
   eyebrow?: string | null;
   /**
    * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
@@ -2970,7 +2975,9 @@ export interface GeTextBlockSelect<T extends boolean = true> {
  * via the `definition` "GeHomeHeroBlock_select".
  */
 export interface GeHomeHeroBlockSelect<T extends boolean = true> {
+  newDesign?: T;
   image?: T;
+  image2?: T;
   eyebrow?: T;
   heading?: T;
   text?: T;
@@ -4135,13 +4142,16 @@ export interface Header {
       }[]
     | null;
   /**
-   * The panel that opens from the "Projects" menu item. Later this can list properties automatically.
+   * The panel that opens from the "Projects" menu item. It lists your published projects automatically.
    */
   projectsMenu?: {
     eyebrow?: string | null;
     heading?: string | null;
     linkLabel?: string | null;
     linkUrl?: string | null;
+    /**
+     * Leave empty = your published projects are listed automatically. Add cards only to show your own list instead.
+     */
     items?:
       | {
           image?: (number | null) | Media;
