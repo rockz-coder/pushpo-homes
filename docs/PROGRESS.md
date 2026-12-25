@@ -289,6 +289,12 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - To get the old hero back with its own text and photo: Admin → Pages → Home → Versions → open the older version → Restore. Git tag of the code before the change: `hero-before-redesign`.
 - `npm run hero:new` saves the new hero as a draft, `npm run hero:new -- --publish` publishes it.
 
+## Second home page: "Ride the lift"
+- New page **Home 2** (`/home-2`) with its own design. The page is a building cut open at the front. Every section is one furnished floor (3D, `rooms.js`, three.js r128 from CDN with checksum); a lift on the right shows the floor. `ROOMS` in `index.tsx` says which room belongs to which section. Heading font Gabarito. 
+- Admin: **Pages → Home 2** (texts, photos), sidebar **Home page design** (Standard page / Ride the lift).
+- Put it in a database: `npm run dev` once (adds the new field), then `npm run home:lift` (draft) or `npm run home:lift -- --publish`. It copies the sections of the Home page; run again = nothing changes.
+- The first home page and all other pages are unchanged. Not on the live site yet: waits for the owner's review.
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

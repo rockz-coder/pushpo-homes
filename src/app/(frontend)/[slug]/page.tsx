@@ -8,6 +8,7 @@ import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { HomeLift } from '@/components/homeLift' // Pushpo: home design
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -80,7 +81,8 @@ export default async function Page({ params: paramsPromise }: Args) {
       {draft && <LivePreviewListener />}
 
       <RenderHero {...hero} />
-      <RenderBlocks blocks={layout} />
+      {/* Pushpo: a home page can use the complete design "Ride the lift" */}
+      {page.homeDesign === 'lift' ? <HomeLift blocks={layout} /> : <RenderBlocks blocks={layout} />}
     </article>
   )
 }

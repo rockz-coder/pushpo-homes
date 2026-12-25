@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { Hind_Siliguri, Manrope, Playfair_Display } from 'next/font/google'
+import { Gabarito, Hind_Siliguri, Manrope, Playfair_Display } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -15,6 +15,7 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { draftMode } from 'next/headers'
 
 import './globals.css'
+import './home-lift.css' // Pushpo: home design "Ride the lift"
 import { getServerSideURL } from '@/utilities/getURL'
 
 // Pushpo fonts (Phase 2): Playfair Display headings (matches "The Art of Living"), Manrope text.
@@ -30,6 +31,14 @@ const manrope = Manrope({
   weight: 'variable',
   variable: '--font-manrope',
   display: 'swap',
+})
+// Headings of the home design "Ride the lift"
+const gabarito = Gabarito({
+  subsets: ['latin'],
+  weight: 'variable',
+  variable: '--font-gabarito',
+  display: 'swap',
+  preload: false,
 })
 const hind = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
@@ -49,6 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         playfair.variable,
         manrope.variable,
         hind.variable,
+        gabarito.variable,
       )}
       lang="en"
       suppressHydrationWarning

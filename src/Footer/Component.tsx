@@ -35,7 +35,7 @@ export async function Footer() {
   const navItems = footerData?.navItems || []
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-ge-navy font-body text-[#cadcd5]">
+    <footer className="ge-footer relative mt-auto overflow-hidden bg-ge-navy font-body text-[#cadcd5]">
       <div className="ge-wrap pt-[88px]">
         {/* ---------- Newsletter band ---------- */}
         {newsletter?.enabled !== false && (
