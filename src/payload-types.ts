@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    buildings: Building;
     projects: Project;
     'property-types': PropertyType;
     'property-categories': PropertyCategory;
@@ -98,6 +99,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    buildings: BuildingsSelect<false> | BuildingsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'property-types': PropertyTypesSelect<false> | PropertyTypesSelect<true>;
     'property-categories': PropertyCategoriesSelect<false> | PropertyCategoriesSelect<true>;
@@ -247,7 +249,11 @@ export interface Page {
     | GeVisitFormBlock
     | GeNewsBlock
     | GeTowersBlock
+    | GeLineupBlock
+    | GePlansBlock
+    | GePlacesBlock
     | GeLifeBlock
+    | GeWordsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -844,6 +850,8 @@ export interface GeHeroBlock {
    * Put words between **two stars** to make them bold.
    */
   text?: string | null;
+  sky?: ('morning' | 'day' | 'sunset' | 'night') | null;
+  street?: ('all' | 'esk' | 'cgp' | 'psc' | 'dgc' | 'none') | null;
   image?: (number | null) | Media;
   sideImage?: (number | null) | Media;
   id?: string | null;
@@ -2156,7 +2164,7 @@ export interface GeNewsBlock {
     url?: string | null;
   };
   /**
-   * The newest published Posts. Hidden when there are no posts.
+   * The newest published Articles. Hidden when there are no posts.
    */
   count?: number | null;
   id?: string | null;
@@ -2176,95 +2184,66 @@ export interface GeTowersBlock {
    * Put words between **two stars** to make them bold.
    */
   text?: string | null;
-  projects?:
-    | {
-        name: string;
-        area?: string | null;
-        building: 'esk' | 'cgp' | 'psc' | 'dgc';
-        address?: string | null;
-        line?: string | null;
-        /**
-         * Put words between **two stars** to make them bold.
-         */
-        text?: string | null;
-        floors?: string | null;
-        levels?: number | null;
-        homes?: number | null;
-        parking?: number | null;
-        land?: string | null;
-        facing?: string | null;
-        extra?: string | null;
-        /**
-         * The first two are the day picture and the night picture.
-         */
-        pictures?:
-          | {
-              image: number | Media;
-              label: string;
-              id?: string | null;
-            }[]
-          | null;
-        flats?:
-          | {
-              type: string;
-              size: number;
-              beds?: number | null;
-              baths?: number | null;
-              verandas?: number | null;
-              /**
-               * One room on each line: name | size. Example: Kitchen | 8'-9" x 11'-6"
-               */
-              rooms?: string | null;
-              plan?: string | null;
-              id?: string | null;
-            }[]
-          | null;
-        /**
-         * One on each line.
-         */
-        amenities?: string | null;
-        /**
-         * One on each line.
-         */
-        schools?: string | null;
-        /**
-         * One on each line.
-         */
-        hospitals?: string | null;
-        /**
-         * One on each line.
-         */
-        groceries?: string | null;
-        /**
-         * One on each line.
-         */
-        shops?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Put words between **two stars** to make them bold.
-   */
-  plansHeading?: string | null;
-  /**
-   * Put words between **two stars** to make them bold.
-   */
-  plansText?: string | null;
-  /**
-   * Put words between **two stars** to make them bold.
-   */
-  plansNote?: string | null;
-  /**
-   * Put words between **two stars** to make them bold.
-   */
-  placesHeading?: string | null;
-  /**
-   * Put words between **two stars** to make them bold.
-   */
-  placesText?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'geTowers';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeLineupBlock".
+ */
+export interface GeLineupBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  tableHeading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geLineup';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GePlansBlock".
+ */
+export interface GePlansBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  note?: string | null;
+  list?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gePlans';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GePlacesBlock".
+ */
+export interface GePlacesBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gePlaces';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2295,6 +2274,179 @@ export interface GeLifeBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'geLife';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeWordsBlock".
+ */
+export interface GeWordsBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  dark?: boolean | null;
+  items?:
+    | {
+        title: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geWords';
+}
+/**
+ * Each project has its own page on the website. The same facts are used in the header, on the home page, in the floor plans and in the comparison.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "buildings".
+ */
+export interface Building {
+  id: number;
+  title: string;
+  area?: string | null;
+  address?: string | null;
+  line?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  about?: string | null;
+  floors?: string | null;
+  levels?: number | null;
+  homes?: number | null;
+  parking?: number | null;
+  land?: string | null;
+  facing?: string | null;
+  road?: string | null;
+  extra?: string | null;
+  /**
+   * One on each line.
+   */
+  amenities?: string | null;
+  /**
+   * The first two are the day picture and the night picture. A picture with a text is also shown large in "Life in the building".
+   */
+  pictures?:
+    | {
+        image: number | Media;
+        label: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  filmUrl?: string | null;
+  /**
+   * The drawing on the project page is made from this list: every row lights up its own floors.
+   */
+  storeys?:
+    | {
+        name: string;
+        kind: 'roof' | 'homes' | 'hall' | 'shops' | 'food' | 'ground' | 'parking';
+        count: number;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  flats?:
+    | {
+        type: string;
+        size: number;
+        beds?: number | null;
+        baths?: number | null;
+        verandas?: number | null;
+        /**
+         * One room on each line: name | size. Example: Kitchen | 8'-9" x 11'-6"
+         */
+        rooms?: string | null;
+        plan?: string | null;
+        planImage?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  placeText?: string | null;
+  /**
+   * One on each line.
+   */
+  schools?: string | null;
+  /**
+   * One on each line.
+   */
+  hospitals?: string | null;
+  /**
+   * One on each line.
+   */
+  groceries?: string | null;
+  /**
+   * One on each line.
+   */
+  shops?: string | null;
+  specs?:
+    | {
+        title: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  questions?:
+    | {
+        title: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Visitors get it after they leave their name and number.
+   */
+  brochure?: (number | null) | Media;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  stage: 'upcoming' | 'ongoing' | 'handover';
+  /**
+   * The building without its background, by day and at night. A project without one is shown everywhere except on the street.
+   */
+  building?: ('esk' | 'cgp' | 'psc' | 'dgc') | null;
+  /**
+   * Small numbers come first.
+   */
+  order?: number | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2507,6 +2659,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'buildings';
+        value: number | Building;
+      } | null)
+    | ({
         relationTo: 'projects';
         value: number | Project;
       } | null)
@@ -2650,7 +2806,11 @@ export interface PagesSelect<T extends boolean = true> {
         geVisitForm?: T | GeVisitFormBlockSelect<T>;
         geNews?: T | GeNewsBlockSelect<T>;
         geTowers?: T | GeTowersBlockSelect<T>;
+        geLineup?: T | GeLineupBlockSelect<T>;
+        gePlans?: T | GePlansBlockSelect<T>;
+        gePlaces?: T | GePlacesBlockSelect<T>;
         geLife?: T | GeLifeBlockSelect<T>;
+        geWords?: T | GeWordsBlockSelect<T>;
       };
   meta?:
     | T
@@ -2760,6 +2920,8 @@ export interface GeHeroBlockSelect<T extends boolean = true> {
   breadcrumb?: T;
   heading?: T;
   text?: T;
+  sky?: T;
+  street?: T;
   image?: T;
   sideImage?: T;
   id?: T;
@@ -3422,53 +3584,39 @@ export interface GeNewsBlockSelect<T extends boolean = true> {
 export interface GeTowersBlockSelect<T extends boolean = true> {
   heading?: T;
   text?: T;
-  projects?:
-    | T
-    | {
-        name?: T;
-        area?: T;
-        building?: T;
-        address?: T;
-        line?: T;
-        text?: T;
-        floors?: T;
-        levels?: T;
-        homes?: T;
-        parking?: T;
-        land?: T;
-        facing?: T;
-        extra?: T;
-        pictures?:
-          | T
-          | {
-              image?: T;
-              label?: T;
-              id?: T;
-            };
-        flats?:
-          | T
-          | {
-              type?: T;
-              size?: T;
-              beds?: T;
-              baths?: T;
-              verandas?: T;
-              rooms?: T;
-              plan?: T;
-              id?: T;
-            };
-        amenities?: T;
-        schools?: T;
-        hospitals?: T;
-        groceries?: T;
-        shops?: T;
-        id?: T;
-      };
-  plansHeading?: T;
-  plansText?: T;
-  plansNote?: T;
-  placesHeading?: T;
-  placesText?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeLineupBlock_select".
+ */
+export interface GeLineupBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  tableHeading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GePlansBlock_select".
+ */
+export interface GePlansBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  note?: T;
+  list?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GePlacesBlock_select".
+ */
+export interface GePlacesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
   id?: T;
   blockName?: T;
 }
@@ -3489,6 +3637,23 @@ export interface GeLifeBlockSelect<T extends boolean = true> {
         id?: T;
       };
   tableHeading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeWordsBlock_select".
+ */
+export interface GeWordsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  dark?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -3662,6 +3827,94 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "buildings_select".
+ */
+export interface BuildingsSelect<T extends boolean = true> {
+  title?: T;
+  area?: T;
+  address?: T;
+  line?: T;
+  text?: T;
+  about?: T;
+  floors?: T;
+  levels?: T;
+  homes?: T;
+  parking?: T;
+  land?: T;
+  facing?: T;
+  road?: T;
+  extra?: T;
+  amenities?: T;
+  pictures?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        text?: T;
+        id?: T;
+      };
+  filmUrl?: T;
+  storeys?:
+    | T
+    | {
+        name?: T;
+        kind?: T;
+        count?: T;
+        text?: T;
+        image?: T;
+        id?: T;
+      };
+  flats?:
+    | T
+    | {
+        type?: T;
+        size?: T;
+        beds?: T;
+        baths?: T;
+        verandas?: T;
+        rooms?: T;
+        plan?: T;
+        planImage?: T;
+        id?: T;
+      };
+  placeText?: T;
+  schools?: T;
+  hospitals?: T;
+  groceries?: T;
+  shops?: T;
+  specs?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  questions?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  brochure?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  stage?: T;
+  building?: T;
+  order?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4357,6 +4610,19 @@ export interface Header {
           label: string;
         };
         opensProjectsMenu?: boolean | null;
+        panelText?: string | null;
+        /**
+         * Empty = a plain menu item.
+         */
+        subItems?:
+          | {
+              label: string;
+              url: string;
+              text?: string | null;
+              image?: (number | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -4589,6 +4855,16 @@ export interface HeaderSelect<T extends boolean = true> {
               label?: T;
             };
         opensProjectsMenu?: T;
+        panelText?: T;
+        subItems?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              text?: T;
+              image?: T;
+              id?: T;
+            };
         id?: T;
       };
   projectsMenu?:

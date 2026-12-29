@@ -9,6 +9,7 @@ import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
 // Goldeneye: reusable full-width page blocks (About, Contact, …) + demo flag
 import { goldeneyePageBlocks } from '../../blocks/page'
+import { SITE_BLOCKS } from '../../blocks/page/skyline' // Pushpo: sections of the new website
 import { demoField } from '../../fields/demoField'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
@@ -78,6 +79,7 @@ export const Pages: CollectionConfig<'pages'> = {
               type: 'blocks',
               // Goldeneye: our page blocks are added after the template's own blocks
               blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, ...goldeneyePageBlocks],
+              filterOptions: SITE_BLOCKS, // Pushpo: only sections of the new design can be added
               required: true,
               admin: {
                 initCollapsed: true,
@@ -134,6 +136,7 @@ export const Pages: CollectionConfig<'pages'> = {
         { label: 'Skyline, day and night (the four buildings on one street)', value: 'skyline' },
       ],
       admin: {
+        hidden: true, // Pushpo: the whole website has one design now
         position: 'sidebar',
         description:
           'Only for home pages. The sections, texts, photos and prices stay the same; this changes how they look.',

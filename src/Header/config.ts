@@ -15,12 +15,13 @@ export const Header: GlobalConfig = {
       type: 'tabs',
       tabs: [
         {
-          label: 'Top bar',
+          label: 'Phone', // Pushpo: was the top bar, the new header has none
           fields: [
             {
               name: 'topBar',
               type: 'group',
               label: false,
+              admin: { hidden: true }, // Pushpo: no top bar in the new header
               fields: [
                 {
                   name: 'enabled',
@@ -126,8 +127,52 @@ export const Header: GlobalConfig = {
                 {
                   name: 'opensProjectsMenu',
                   type: 'checkbox',
-                  label: 'Open the Projects dropdown (instead of going to the link)',
+                  label: 'Open the street with all projects (made from Projects)',
                   defaultValue: false,
+                },
+                // Pushpo: the panel that opens under a menu item
+                {
+                  name: 'panelText',
+                  type: 'textarea',
+                  label: 'Text in the panel (optional)',
+                  localized: true,
+                  admin: { rows: 2 },
+                },
+                {
+                  name: 'subItems',
+                  type: 'array',
+                  label: 'Links in the panel that opens',
+                  maxRows: 6,
+                  admin: { initCollapsed: true, description: 'Empty = a plain menu item.' },
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'label',
+                          type: 'text',
+                          label: 'Name',
+                          localized: true,
+                          required: true,
+                          admin: { width: '50%' },
+                        },
+                        {
+                          name: 'url',
+                          type: 'text',
+                          label: 'Link',
+                          required: true,
+                          admin: { width: '50%', placeholder: '/company-profile' },
+                        },
+                      ],
+                    },
+                    { name: 'text', type: 'text', label: 'Short text', localized: true },
+                    {
+                      name: 'image',
+                      type: 'upload',
+                      relationTo: 'media',
+                      label: 'Picture (optional)',
+                    },
+                  ],
                 },
               ],
               maxRows: 8,
@@ -154,13 +199,15 @@ export const Header: GlobalConfig = {
           ],
         },
         {
-          label: 'Projects dropdown',
+          label: 'Projects dropdown (not used)',
+          admin: { condition: () => false }, // Pushpo: made from Projects now
           fields: [
             {
               name: 'projectsMenu',
               type: 'group',
               label: false,
               admin: {
+                hidden: true, // Pushpo
                 description:
                   'The panel that opens from the "Projects" menu item. It lists your published projects automatically.',
               },
@@ -276,7 +323,7 @@ export const Header: GlobalConfig = {
                       name: 'url',
                       type: 'text',
                       label: 'Button URL',
-                      defaultValue: '/book-a-visit',
+                      defaultValue: '/book-a-site-visit',
                       admin: { width: '50%' },
                     },
                   ],

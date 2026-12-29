@@ -16,21 +16,16 @@ You need: **Node 24** (`24.22.3` or newer 24.x; or `22.23.5`+) and an **empty Po
    - `CRON_SECRET`, `PREVIEW_SECRET` — any random text
 4. **Start:** `npm run dev`. The first start creates all database tables (this can take a few minutes on a remote database).
 5. **Admin user:** open http://localhost:3000/admin and create the first admin user.
-6. **Demo content:** stop the server (Ctrl + C) and run `npm run seed`, then `npm run dev` again. Open http://localhost:3000.
+6. **Content:** run `npm run website` to see what is missing and `npm run website -- --write` to add it. The pictures must be in `.seed-images/` (not in git) and the three forms must exist (Form Builder).
 
 ### Demo content
 
 | Command | What it does |
 |---|---|
-| `npm run seed` | The Flat template, 4 flat sizes, 3 detailed flat projects + **9 generated flat projects**, the pages (Home, About, Contact, Book a visit, EMI, Buyer's guide, After-sales, Stories, Privacy, Terms) and the forms. Safe to run again. |
-| `npm run seed -- --properties=25` | Same, with 25 generated flat projects (0–60). |
-| `npm run seed:remove -- --dry-run` | Shows what would be removed. Nothing is deleted. |
-| `npm run seed:remove` | Removes demo properties, templates, categories and gallery tags. Pages and images stay. |
-| `npm run seed:remove -- --all` | Also removes the demo pages and demo images. |
-
-- Everything the seed makes is marked **Demo content** (filter by it in the admin lists). Forms, leads (Form Submissions), users and your own documents are never removed.
-- Pages are created only once: the seed never overwrites a page that already exists.
-- Demo photos: put real photos named `aerial.jpg`, `masterplan.jpg`, `towers.jpg`, `tower.jpg`, `villa.jpg`, `interior.jpg` and `family.jpg` in a folder `.seed-images/` before seeding. Without that folder the template's sample images are used.
+| `npm run website` | Shows which pages, projects, articles and pictures are missing. Changes nothing. |
+| `npm run website -- --write` | Adds what is missing. Existing pages are left alone. |
+| `npm run website -- --write --replace=contact` | Writes this page again, also over changes made in the admin. |
+| `npm run website:clean` | Lists the content of the first demo (`-- --delete` removes it). |
 
 ### Everyday commands
 

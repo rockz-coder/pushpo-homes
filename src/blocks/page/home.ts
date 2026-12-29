@@ -472,7 +472,10 @@ export const GeCompareBlock: Block = {
           width: '50%',
           placeholder: 'Typical market practice',
         }),
-        plainText('colB', 'Highlighted column title', { width: '50%', placeholder: 'Pushpo Homes' }),
+        plainText('colB', 'Highlighted column title', {
+          width: '50%',
+          placeholder: 'Pushpo Homes',
+        }),
       ],
     },
     {
@@ -645,8 +648,8 @@ export const GeNewsBlock: Block = {
       label: 'How many posts',
       defaultValue: 3,
       min: 1,
-      max: 6,
-      admin: { description: 'The newest published Posts. Hidden when there are no posts.' },
+      max: 60, // Pushpo: the page /media shows all of them
+      admin: { description: 'The newest published Articles. Hidden when there are no posts.' },
     },
   ],
 }

@@ -1,0 +1,42 @@
+/* Pushpo: pictures of the website (.seed-images, not in git) with the text for Google and screen readers. */
+export const PHOTOS: Record<string, string> = {
+  'eskaton-day':
+    'The Eskaton Imperium, apartment building in New Eskaton, Dhaka, seen from the front by day',
+  'eskaton-night': 'The Eskaton Imperium in New Eskaton at night with lit balconies',
+  'eskaton-from-above': 'The Eskaton Imperium from above with its roof terrace',
+  'eskaton-lobby': 'Double-height reception and lobby of The Eskaton Imperium',
+  'eskaton-pool': 'Rooftop swimming pool of The Eskaton Imperium at sunset',
+  'eskaton-roof-deck': 'Leisure deck on the roof of The Eskaton Imperium',
+  'eskaton-living-room': 'Living room of a flat in The Eskaton Imperium',
+  'eskaton-bedroom': 'Main bedroom of a flat in The Eskaton Imperium',
+  'city-green-day':
+    'City Green Palace, apartment building on New Circular Road, Malibagh, Dhaka, by day',
+  'city-green-night': 'City Green Palace in Malibagh at night',
+  'city-green-roof-night': 'Roof of City Green Palace with pool, gardens and solar panels at night',
+  'city-green-lounge': 'Reception and lounge of City Green Palace, Malibagh',
+  'city-green-pool': 'Rooftop swimming pool of City Green Palace, Malibagh',
+  'city-green-community-room': 'Community room of City Green Palace with windows over the city',
+  'city-green-roof-garden': 'Roof garden with seats at City Green Palace, Malibagh',
+  'city-green-bbq': 'Barbecue zone on the roof of City Green Palace in the evening',
+  'city-green-bedroom': 'Bedroom with plants in a flat of City Green Palace',
+  'pushpo-city-day': 'Pushpo City, apartment buildings in Bhuighar, Narayanganj, by day',
+  'pushpo-city-night': 'Pushpo City in Bhuighar in the evening with lit balconies',
+  'pushpo-city-from-above':
+    'Pushpo City from above: six buildings with pools and gardens on the roofs',
+  'pushpo-city-courtyard': 'Green courtyard between the buildings of Pushpo City',
+  'pushpo-city-pool': 'Rooftop swimming pool of Pushpo City, Bhuighar',
+  'pushpo-city-gym': 'Gym with large windows in Pushpo City, Bhuighar',
+  'pushpo-city-play-zone': 'Play zone for children with swings at Pushpo City',
+  'pushpo-city-prayer-room': 'Prayer room of Pushpo City, Bhuighar',
+  'pushpo-city-lounge': 'Lounge of Pushpo City with neighbours talking',
+  'pushpo-city-living-room': 'Living room of a flat in Pushpo City',
+  'dubai-garden-day':
+    'Dubai Garden City, tower with shops and flats on DIT Road, West Rampura, Dhaka, by day',
+  'dubai-garden-night': 'Dubai Garden City on DIT Road at night',
+  'dubai-garden-roof': 'Roof of Dubai Garden City with a glass pool and a garden terrace',
+  'dubai-garden-from-above': 'Dubai Garden City from above next to Hatirjheel lake',
+  'dubai-garden-mall': 'Shopping floor of Dubai Garden City with escalators',
+  'dubai-garden-food-court': 'Food court on the fourth floor of Dubai Garden City',
+  'dubai-garden-gym': 'Gym of Dubai Garden City with a view over Dhaka',
+  'dubai-garden-community-hall': 'Community hall of Dubai Garden City',
+}

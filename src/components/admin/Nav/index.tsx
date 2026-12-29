@@ -10,7 +10,7 @@ import './index.scss'
 
 /**
  * Goldeneye: admin sidebar (design: project-sources A2 AdminSidebar).
- * Same menu items as before, grouped: Overview, Properties, Leads, Content, Blog, Website, Settings.
+ * Same menu items as before, grouped: Overview, Projects, Leads, Content, Blog, Website, Settings.
  * Keeps Payload's own wrapper + hamburger, so mobile open/close still works.
  */
 export const GoldeneyeNav = async (props: ServerProps) => {
@@ -28,37 +28,31 @@ export const GoldeneyeNav = async (props: ServerProps) => {
   const glob = (slug: string) => `${admin}/globals/${slug}`
 
   // Small counts on the right of some items
-  const count = async (collection: 'projects' | 'form-submissions') => {
+  const count = async (collection: 'buildings' | 'form-submissions') => {
     try {
       return (await payload.count({ collection, overrideAccess: false, user })).totalDocs
     } catch {
       return undefined
     }
   }
-  const [properties, leads] = await Promise.all([count('projects'), count('form-submissions')])
+  const [properties, leads] = await Promise.all([count('buildings'), count('form-submissions')])
 
   const groups: NavGroupDef[] = [
     { label: 'Overview', items: [{ label: 'Dashboard', href: admin, exact: true }] },
     {
-      label: 'Properties',
+      label: 'Projects', // Pushpo
       items: [
-        can('projects') && {
-          label: 'All properties',
-          href: col('projects'),
+        can('buildings') && {
+          label: 'All projects',
+          href: col('buildings'),
           badge: properties,
           exact: true,
         },
-        can('projects') && {
-          label: 'Create property',
-          href: `${col('projects')}/create`,
+        can('buildings') && {
+          label: 'Add a project',
+          href: `${col('buildings')}/create`,
           exact: true,
         },
-        can('property-types') && { label: 'Property types', href: col('property-types') },
-        can('property-categories') && {
-          label: 'Property categories',
-          href: col('property-categories'),
-        },
-        can('gallery-tags') && { label: 'Gallery tags', href: col('gallery-tags') },
       ],
     },
     {
@@ -83,9 +77,9 @@ export const GoldeneyeNav = async (props: ServerProps) => {
       ],
     },
     {
-      label: 'Blog',
+      label: 'Articles',
       items: [
-        can('posts') && { label: 'Posts', href: col('posts') },
+        can('posts') && { label: 'All articles', href: col('posts') },
         can('categories') && { label: 'Post categories', href: col('categories') },
       ],
     },
@@ -94,10 +88,6 @@ export const GoldeneyeNav = async (props: ServerProps) => {
       items: [
         can('header', 'globals') && { label: 'Header', href: glob('header') },
         can('footer', 'globals') && { label: 'Footer', href: glob('footer') },
-        can('properties-page', 'globals') && {
-          label: 'Properties page',
-          href: glob('properties-page'),
-        },
         can('redirects') && { label: 'Redirects', href: col('redirects') },
         can('search') && { label: 'Search results', href: col('search') },
       ],

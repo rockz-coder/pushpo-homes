@@ -7,9 +7,7 @@ import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
-import { RenderBlocks } from '@/blocks/RenderBlocks'
-import { HomeLift } from '@/components/homeLift' // Pushpo: home design
-import { HomeSkyline } from '@/components/homeSkyline' // Pushpo: home design
+import { SkyPage } from '@/components/skyline' // Pushpo: the design of the website
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -67,29 +65,17 @@ export default async function Page({ params: paramsPromise }: Args) {
   }
 
   const { hero, layout } = page
-  // Goldeneye: a page made only of our blocks gets the site look (cream background, no extra padding)
-  const goldeneyeOnly =
-    hero?.type === 'none' &&
-    layout.length > 0 &&
-    layout.every((b) => typeof b.blockType === 'string' && b.blockType.startsWith('ge'))
-
   return (
-    <article className={goldeneyeOnly ? 'bg-ge-paper font-body text-ge-ink' : 'pt-16 pb-24'}>
+    <article>
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
 
-      <RenderHero {...hero} />
-      {/* Pushpo: a home page can use a complete design ("Ride the lift" or "Skyline, day and night") */}
-      {page.homeDesign === 'lift' ? (
-        <HomeLift blocks={layout} />
-      ) : page.homeDesign === 'skyline' ? (
-        <HomeSkyline blocks={layout} />
-      ) : (
-        <RenderBlocks blocks={layout} />
-      )}
+      {hero?.type && hero.type !== 'none' && <RenderHero {...hero} />}
+      {/* Pushpo: all pages have the design of the website */}
+      <SkyPage blocks={layout} slug={decodedSlug} title={page.title} />
     </article>
   )
 }
@@ -102,7 +88,11 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
     slug: decodedSlug,
   })
 
-  return generateMeta({ doc: page })
+  // Pushpo: the one address of this page for Google
+  return {
+    ...(await generateMeta({ doc: page })),
+    alternates: { canonical: decodedSlug === 'home' ? '/' : `/${decodedSlug}` },
+  }
 }
 
 const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {

@@ -4,6 +4,7 @@ import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { Buildings } from './collections/Buildings' // Pushpo: Projects
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
@@ -93,6 +94,7 @@ export default buildConfig({
     Media,
     Categories,
     Users,
+    Buildings, // Pushpo: the projects of the website
     // Goldeneye: "Properties" admin group
     Projects,
     PropertyTypes,

@@ -38,6 +38,7 @@ export const Projects: CollectionConfig<'projects'> = {
     update: authenticated,
   },
   admin: {
+    hidden: true, // Pushpo: replaced by Projects (collection buildings)
     group: PROPERTIES_GROUP,
     useAsTitle: 'title',
     // Title column shows the featured image thumbnail; last column has View / Edit buttons

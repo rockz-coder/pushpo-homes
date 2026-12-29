@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 
 import { isValidPhone } from '@/components/property/leads'
 import { cn } from '@/utilities/ui'
@@ -33,6 +33,10 @@ export type LeadFormProps = {
   successText?: string | null
   /** Pushpo: choose this in the "property" list (the visitor clicked it somewhere on the page). */
   wanted?: string
+  /** Pushpo: fields that are filled in already and not shown, e.g. the project of a brochure. */
+  fixed?: Record<string, string>
+  /** Pushpo: something to do after sending, e.g. the link to the brochure. */
+  done?: React.ReactNode
 }
 
 const inputCls = (bad: boolean) =>
@@ -86,9 +90,12 @@ const Arrow = () => (
   </svg>
 )
 
+/** The thank-you is shorter than the form: keep it on the screen. */
+const showThanks = (el: HTMLDivElement | null) => el?.scrollIntoView({ block: 'center' })
+
 export const LeadForm: React.FC<LeadFormProps> = ({
   formId,
-  fields,
+  fields: allFields,
   properties,
   heading,
   submitLabel,
@@ -96,7 +103,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   successTitle,
   successText,
   wanted,
+  fixed,
+  done,
 }) => {
+  const fields = useMemo(
+    () => (fixed ? allFields.filter((f) => !(f.name in fixed)) : allFields),
+    [allFields, fixed],
+  )
   const [values, setValues] = useState<Record<string, string>>(() => initialValues(fields))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -142,7 +155,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
     }
     setState('sending')
     try {
-      const submissionData = Object.entries(values)
+      const submissionData = Object.entries({ ...values, ...fixed })
         .filter(([, v]) => String(v).trim() !== '')
         .map(([field, value]) => ({ field, value: String(value).trim() }))
       const res = await fetch('/api/form-submissions', {
@@ -169,7 +182,11 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   if (state === 'sent') {
     const first = (values.name || '').trim().split(/\s+/)[0]
     return (
-      <div className="flex min-h-[420px] flex-col justify-center gap-4" role="status">
+      <div
+        className="flex min-h-[420px] flex-col justify-center gap-4"
+        ref={showThanks}
+        role="status"
+      >
         <span className="grid size-16 place-items-center rounded-full bg-ge-ok-bg">
           <svg
             aria-hidden="true"
@@ -194,6 +211,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           )}
           {successText || 'We will contact you soon.'}
         </p>
+        {done}
         <button
           className="cursor-pointer self-start border-0 bg-transparent p-0 font-semibold text-ge-navy underline"
           onClick={reset}
@@ -262,13 +280,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       return (
         <fieldset className="m-0 border-0 p-0" key={f.name}>
           <legend className="mb-2.5 text-sm font-semibold">{label}</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
             {days.map((d) => (
               <button
                 aria-pressed={value === d.value}
                 className={cn(
                   chip(value === d.value),
-                  'w-[72px] rounded-[14px] py-2.5 text-center',
+                  'min-w-0 rounded-[14px] !px-1 py-2.5 text-center',
                 )}
                 key={d.value}
                 onClick={() => set(f.name, d.value)}

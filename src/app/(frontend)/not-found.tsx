@@ -1,18 +1,28 @@
 import Link from 'next/link'
 import React from 'react'
 
-import { Button } from '@/components/ui/button'
+import { SkyTop } from '@/components/skyline/SkyTop'
 
+/** Pushpo: "page not found", at night. */
 export default function NotFound() {
   return (
-    <div className="container py-28">
-      <div className="prose max-w-none">
-        <h1 style={{ marginBottom: 0 }}>404</h1>
-        <p className="mb-4">This page could not be found.</p>
-      </div>
-      <Button asChild variant="default">
-        <Link href="/">Go home</Link>
-      </Button>
-    </div>
+    <main className="sk-404">
+      <SkyTop sky="night" street="all">
+        <h1>
+          Nobody lives
+          <br />
+          <em className="sk-em">at this address.</em>
+        </h1>
+        <p>The page may have moved when the website was renewed.</p>
+        <div className="sk-row">
+          <Link className="sk-btn lime" href="/">
+            Go to the home page
+          </Link>
+          <Link className="sk-link" href="/projects">
+            See the projects
+          </Link>
+        </div>
+      </SkyTop>
+    </main>
   )
 }

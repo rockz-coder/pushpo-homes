@@ -14,6 +14,7 @@ export const PropertiesPage: GlobalConfig = {
     read: () => true,
   },
   admin: {
+    hidden: true, // Pushpo: not used by the new website
     description: 'Texts of the All properties page (/projects). The cards come from Properties.',
   },
   fields: [

@@ -5,7 +5,7 @@ import { getServerSideURL } from './getURL'
 const defaultOpenGraph: Metadata['openGraph'] = {
   type: 'website',
   description:
-    'Pushpo Homes Ltd. — The Art of Living. RAJUK-approved apartments in Dhaka, ready and under construction.',
+    'Pushpo Homes Ltd. builds flats in New Eskaton, Malibagh, West Rampura and Bhuighar. See the buildings, the floor plans in 3D and book a site visit.',
   images: [
     {
       url: `${getServerSideURL()}/pushpo-og.png`,

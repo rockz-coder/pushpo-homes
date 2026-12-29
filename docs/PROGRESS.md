@@ -312,3 +312,16 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Admin: **Pages → Home 3**. The block **Our buildings (facts, flats, places)** holds every fact, flat type, room size, picture and nearby place. The block **Life in the building** holds the large pictures. The other blocks are the same as on other pages.
 - Put it in a database: `npm run dev` once (adds the new tables), then `npm run home:skyline` (draft) or `-- --publish`.
 - Next: the other pages in the same design, then the four projects move to Properties and this page becomes `/`.
+
+## Complete new website (30 Dec 2026, tag `website-2`)
+- All pages in the "Skyline, day and night" design with a new header and footer: Home, Projects (compare), 4 project pages, Floor plans, Company profile, Mission and vision, Why us, Our leadership, Media + 6 articles, Contact, Book a site visit, FAQ, Privacy, Terms, 404.
+- Admin: **Projects** (facts, pictures, floor by floor, flats with room sizes, neighbourhood, what is included, brochure, SEO), **Pages**, **Articles**, **Header**, **Footer**, **Form Submissions**.
+- The first demo (12 sample projects, old pages, sample pictures, 3 unused forms) is removed. Backup of the old live database and pictures: `project-sources/backup-2026-12-30` (only on this computer).
+- The three forms stay from the first demo: Site visit request, Contact message, Brochure request. The content script needs them.
+
+**Questions for the client**
+- Pushpo City: 248 or 249 flats? City Green Palace type A: 1,883 or 1,873 sft? Dubai Garden City: 150 shops (text) or 135 (plans)?
+- Name: "The Eskaton Imperium" or "The Imperium Eskaton"? Main phone number? Head office Malibagh Moor or Gulshan-1?
+- Handover dates, prices and payment plans, papers a buyer can see at the office, year the company was founded.
+- 80 car parks for 91 flats in City Green Palace: right?
+- The last five articles only had a summary on the old website. The full texts are new: please read them.

@@ -2,8 +2,8 @@ import { PreviewSearchParams } from '@/app/(frontend)/next/preview/route'
 import { PayloadRequest, CollectionSlug } from 'payload'
 
 const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
-  posts: '/posts',
-  projects: '/projects', // Goldeneye: property pages
+  posts: '/media', // Pushpo: articles
+  buildings: '/projects', // Pushpo: project pages
   pages: '',
 }
 

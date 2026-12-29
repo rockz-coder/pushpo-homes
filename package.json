@@ -20,14 +20,9 @@
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
-    "seed": "node --env-file=.env --import tsx scripts/seed.ts",
-    "seed:remove": "node --env-file=.env --import tsx scripts/seed-remove.ts",
-    "home:lift": "node --env-file=.env --import tsx scripts/home-lift.ts",
-    "home:skyline": "node --env-file=.env --import tsx scripts/home-skyline.ts",
-    "home:switch": "node --env-file=.env --import tsx scripts/home-switch.ts",
-    "hero:new": "node --env-file=.env --import tsx scripts/new-hero.ts",
-    "media:to-blob": "node --env-file=.env --import tsx scripts/media-to-blob.ts",
-    "check:resolver": "tsx scripts/check-resolver.ts"
+    "website": "node --env-file=.env --import tsx scripts/website/index.ts",
+    "website:clean": "node --env-file=.env --import tsx scripts/website/clean.ts",
+    "media:to-blob": "node --env-file=.env --import tsx scripts/media-to-blob.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

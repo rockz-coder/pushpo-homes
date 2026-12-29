@@ -69,6 +69,7 @@ export const Posts: CollectionConfig<'posts'> = {
     {
       name: 'title',
       type: 'text',
+      localized: true, // Pushpo
       required: true,
     },
     {
@@ -84,6 +85,7 @@ export const Posts: CollectionConfig<'posts'> = {
             {
               name: 'content',
               type: 'richText',
+              localized: true, // Pushpo
               editor: lexicalEditor({
                 features: ({ rootFeatures }) => {
                   return [

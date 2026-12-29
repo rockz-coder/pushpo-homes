@@ -31,6 +31,40 @@ export const GeHeroBlock: Block = {
     plainText('breadcrumb', 'Breadcrumb (current page name)', { placeholder: 'About' }),
     headingField('Seventeen years\nearning one word:\n*trust.*', true),
     textField('text', 'Text', undefined, 4),
+    // Pushpo: the sky of this page and the building that stands under it
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'sky',
+          type: 'select',
+          label: 'Sky',
+          defaultValue: 'day',
+          admin: { width: '50%' },
+          options: [
+            { label: 'Early morning', value: 'morning' },
+            { label: 'Day', value: 'day' },
+            { label: 'Sunset', value: 'sunset' },
+            { label: 'Night', value: 'night' },
+          ],
+        },
+        {
+          name: 'street',
+          type: 'select',
+          label: 'Under the sky',
+          defaultValue: 'all',
+          admin: { width: '50%' },
+          options: [
+            { label: 'All buildings', value: 'all' },
+            { label: 'The Eskaton Imperium', value: 'esk' },
+            { label: 'City Green Palace', value: 'cgp' },
+            { label: 'Pushpo City', value: 'psc' },
+            { label: 'Dubai Garden City', value: 'dgc' },
+            { label: 'Only the text', value: 'none' },
+          ],
+        },
+      ],
+    },
     {
       type: 'row',
       fields: [

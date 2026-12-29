@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import type { Media, Page, Post, Config } from '../payload-types'
+import type { Building, Media, Page, Post, Config } from '../payload-types'
 
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
@@ -20,16 +20,16 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
 }
 
 export const generateMeta = async (args: {
-  doc: Partial<Page> | Partial<Post> | null
+  doc: Partial<Page> | Partial<Post> | Partial<Building> | null // Pushpo: Building
 }): Promise<Metadata> => {
   const { doc } = args
 
   const ogImage = getImageURL(doc?.meta?.image)
 
   // Goldeneye: site name instead of the template's name
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Pushpo Homes'
-    : 'Pushpo Homes'
+  const own = doc?.meta?.title || doc?.title
+  // Pushpo: the name is not written twice
+  const title = !own ? 'Pushpo Homes' : /pushpo homes/i.test(own) ? own : `${own} | Pushpo Homes`
 
   return {
     description: doc?.meta?.description,

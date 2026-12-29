@@ -3,6 +3,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 
+import { deployKey } from '@/utilities/deployKey' // Pushpo
+
 const getPagesSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })
@@ -31,16 +33,20 @@ const getPagesSitemap = unstable_cache(
 
     const dateFallback = new Date().toISOString()
 
-    const defaultSitemap = [
-      {
-        loc: `${SITE_URL}/search`,
-        lastmod: dateFallback,
-      },
-      {
-        loc: `${SITE_URL}/posts`,
-        lastmod: dateFallback,
-      },
-    ]
+    // Pushpo: the project pages
+    const projects = await payload.find({
+      collection: 'buildings',
+      overrideAccess: false,
+      draft: false,
+      depth: 0,
+      limit: 1000,
+      pagination: false,
+      select: { slug: true, updatedAt: true },
+    })
+    const defaultSitemap = projects.docs.map((p) => ({
+      loc: `${SITE_URL}/projects/${p.slug}`,
+      lastmod: p.updatedAt || dateFallback,
+    }))
 
     const sitemap = results.docs
       ? results.docs
@@ -55,7 +61,7 @@ const getPagesSitemap = unstable_cache(
 
     return [...defaultSitemap, ...sitemap]
   },
-  ['pages-sitemap'],
+  [deployKey, 'pages-sitemap'],
   {
     tags: ['pages-sitemap'],
   },

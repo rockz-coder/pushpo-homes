@@ -40,7 +40,12 @@ export const HeadingText: React.FC<{ text?: string | null; goldClass?: string }>
     <>
       {lines.map((line, i) => (
         <React.Fragment key={i}>
-          {i > 0 && <br />}
+          {i > 0 && (
+            <>
+              {' '}
+              <br />
+            </>
+          )}
           {inline(line, goldClass)}
         </React.Fragment>
       ))}

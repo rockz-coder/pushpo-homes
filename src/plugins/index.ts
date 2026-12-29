@@ -23,7 +23,10 @@ const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
   const url = getServerSideURL()
 
-  return doc?.slug ? `${url}/${doc.slug}` : url
+  if (!doc?.slug) return url
+  // Pushpo: projects and articles have their own folder
+  const folder = 'flats' in doc ? '/projects' : 'content' in doc ? '/media' : ''
+  return doc.slug === 'home' ? url : `${url}${folder}/${doc.slug}`
 }
 
 export const plugins: Plugin[] = [

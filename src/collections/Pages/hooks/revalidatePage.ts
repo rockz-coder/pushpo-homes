@@ -16,6 +16,8 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
       payload.logger.info(`Revalidating page at path: ${path}`)
 
       revalidatePath(path)
+      // Pushpo: the visit form of this page is on every project page too
+      if (doc.slug === 'book-a-site-visit') revalidatePath('/projects/[slug]', 'page')
       revalidateTag('pages-sitemap', 'max')
     }
 

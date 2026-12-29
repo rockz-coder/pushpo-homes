@@ -23,6 +23,7 @@ export const GalleryTags: CollectionConfig<'gallery-tags'> = {
     update: authenticated,
   },
   admin: {
+    hidden: true, // Pushpo: replaced by Projects (collection buildings)
     group: PROPERTIES_GROUP,
     useAsTitle: 'title',
     defaultColumns: ['title', 'sortOrder', 'updatedAt'],

@@ -15,7 +15,9 @@ export const linkHref = (link?: LinkData | null): string => {
   if (link.type === 'reference' && link.reference && typeof link.reference.value === 'object') {
     const slug = link.reference.value.slug
     if (!slug) return ''
-    return `${link.reference.relationTo !== 'pages' ? `/${link.reference.relationTo}` : ''}/${slug}`
+    // Pushpo: articles are at /media/<slug>, the home page is /
+    if (link.reference.relationTo === 'posts') return `/media/${slug}`
+    return slug === 'home' ? '/' : `/${slug}`
   }
   return link.url || ''
 }

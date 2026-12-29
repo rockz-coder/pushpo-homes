@@ -36,6 +36,7 @@ export const PropertyCategories: CollectionConfig<'property-categories'> = {
     update: authenticated,
   },
   admin: {
+    hidden: true, // Pushpo: replaced by Projects (collection buildings)
     group: PROPERTIES_GROUP,
     useAsTitle: 'title',
     defaultColumns: ['title', 'baseType', 'sizeSq', 'price', 'status'],
