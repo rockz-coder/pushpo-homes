@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 
+import { skylineBlocks } from './skyline'
 import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 
 import {
@@ -989,4 +990,5 @@ export const goldeneyePageBlocks: Block[] = [
   GeCtaBandBlock,
   GeTextBlock,
   ...goldeneyeHomeBlocks,
+  ...skylineBlocks, // Pushpo: home design "Skyline, day and night"
 ]

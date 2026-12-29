@@ -131,6 +131,7 @@ export const Pages: CollectionConfig<'pages'> = {
       options: [
         { label: 'Standard page', value: 'standard' },
         { label: 'Ride the lift (a 3D building, floor by floor)', value: 'lift' },
+        { label: 'Skyline, day and night (the four buildings on one street)', value: 'skyline' },
       ],
       admin: {
         position: 'sidebar',

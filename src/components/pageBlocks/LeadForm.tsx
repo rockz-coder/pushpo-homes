@@ -31,6 +31,8 @@ export type LeadFormProps = {
   note?: string | null
   successTitle?: string | null
   successText?: string | null
+  /** Pushpo: choose this in the "property" list (the visitor clicked it somewhere on the page). */
+  wanted?: string
 }
 
 const inputCls = (bad: boolean) =>
@@ -93,6 +95,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   note,
   successTitle,
   successText,
+  wanted,
 }) => {
   const [values, setValues] = useState<Record<string, string>>(() => initialValues(fields))
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -104,6 +107,12 @@ export const LeadForm: React.FC<LeadFormProps> = ({
     // eslint-disable-next-line react-hooks/set-state-in-effect -- dates depend on the visitor's clock
     if (fields.some(isDateField)) setDays(nextDays())
   }, [fields])
+
+  // Pushpo: a building or flat chosen on the page
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- comes from outside the form
+    if (wanted) setValues((v) => ({ ...v, property: wanted }))
+  }, [wanted])
 
   const set = (name: string, value: string) => {
     setValues((v) => ({ ...v, [name]: value }))

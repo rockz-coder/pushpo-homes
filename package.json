@@ -23,6 +23,7 @@
     "seed": "node --env-file=.env --import tsx scripts/seed.ts",
     "seed:remove": "node --env-file=.env --import tsx scripts/seed-remove.ts",
     "home:lift": "node --env-file=.env --import tsx scripts/home-lift.ts",
+    "home:skyline": "node --env-file=.env --import tsx scripts/home-skyline.ts",
     "home:switch": "node --env-file=.env --import tsx scripts/home-switch.ts",
     "hero:new": "node --env-file=.env --import tsx scripts/new-hero.ts",
     "media:to-blob": "node --env-file=.env --import tsx scripts/media-to-blob.ts",

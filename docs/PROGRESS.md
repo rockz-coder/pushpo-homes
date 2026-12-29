@@ -306,3 +306,9 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 ## New home page live (27 Dec 2026)
 - The new design is now the Home page `/`. The old home page is kept in Pages as **Home (old design)** (`/home-old`, not published).
 - `npm run home:switch -- --back` puts the old one back; the website shows it after the next deploy.
+
+## Third home page: "Skyline, day and night" (30 Dec 2026)
+- New page **Home 3** (`/home-3`) with the real content of pushpohomes.com and the brochures: The Eskaton Imperium, City Green Palace, Pushpo City, Dubai Garden City. Not on the live site; waits for the owner's review.
+- Admin: **Pages → Home 3**. The block **Our buildings (facts, flats, places)** holds every fact, flat type, room size, picture and nearby place. The block **Life in the building** holds the large pictures. The other blocks are the same as on other pages.
+- Put it in a database: `npm run dev` once (adds the new tables), then `npm run home:skyline` (draft) or `-- --publish`.
+- Next: the other pages in the same design, then the four projects move to Properties and this page becomes `/`.

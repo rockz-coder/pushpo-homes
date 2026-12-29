@@ -246,6 +246,8 @@ export interface Page {
     | GeMarqueeBlock
     | GeVisitFormBlock
     | GeNewsBlock
+    | GeTowersBlock
+    | GeLifeBlock
   )[];
   meta?: {
     title?: string | null;
@@ -259,7 +261,7 @@ export interface Page {
   /**
    * Only for home pages. The sections, texts, photos and prices stay the same; this changes how they look.
    */
-  homeDesign?: ('standard' | 'lift') | null;
+  homeDesign?: ('standard' | 'lift' | 'skyline') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -2163,6 +2165,139 @@ export interface GeNewsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeTowersBlock".
+ */
+export interface GeTowersBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  projects?:
+    | {
+        name: string;
+        area?: string | null;
+        building: 'esk' | 'cgp' | 'psc' | 'dgc';
+        address?: string | null;
+        line?: string | null;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        floors?: string | null;
+        levels?: number | null;
+        homes?: number | null;
+        parking?: number | null;
+        land?: string | null;
+        facing?: string | null;
+        extra?: string | null;
+        /**
+         * The first two are the day picture and the night picture.
+         */
+        pictures?:
+          | {
+              image: number | Media;
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        flats?:
+          | {
+              type: string;
+              size: number;
+              beds?: number | null;
+              baths?: number | null;
+              verandas?: number | null;
+              /**
+               * One room on each line: name | size. Example: Kitchen | 8'-9" x 11'-6"
+               */
+              rooms?: string | null;
+              plan?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * One on each line.
+         */
+        amenities?: string | null;
+        /**
+         * One on each line.
+         */
+        schools?: string | null;
+        /**
+         * One on each line.
+         */
+        hospitals?: string | null;
+        /**
+         * One on each line.
+         */
+        groceries?: string | null;
+        /**
+         * One on each line.
+         */
+        shops?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  plansHeading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  plansText?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  plansNote?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  placesHeading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  placesText?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geTowers';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeLifeBlock".
+ */
+export interface GeLifeBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  items?:
+    | {
+        title: string;
+        place?: string | null;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  tableHeading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geLife';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -2514,6 +2649,8 @@ export interface PagesSelect<T extends boolean = true> {
         geMarquee?: T | GeMarqueeBlockSelect<T>;
         geVisitForm?: T | GeVisitFormBlockSelect<T>;
         geNews?: T | GeNewsBlockSelect<T>;
+        geTowers?: T | GeTowersBlockSelect<T>;
+        geLife?: T | GeLifeBlockSelect<T>;
       };
   meta?:
     | T
@@ -3275,6 +3412,83 @@ export interface GeNewsBlockSelect<T extends boolean = true> {
         url?: T;
       };
   count?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeTowersBlock_select".
+ */
+export interface GeTowersBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  projects?:
+    | T
+    | {
+        name?: T;
+        area?: T;
+        building?: T;
+        address?: T;
+        line?: T;
+        text?: T;
+        floors?: T;
+        levels?: T;
+        homes?: T;
+        parking?: T;
+        land?: T;
+        facing?: T;
+        extra?: T;
+        pictures?:
+          | T
+          | {
+              image?: T;
+              label?: T;
+              id?: T;
+            };
+        flats?:
+          | T
+          | {
+              type?: T;
+              size?: T;
+              beds?: T;
+              baths?: T;
+              verandas?: T;
+              rooms?: T;
+              plan?: T;
+              id?: T;
+            };
+        amenities?: T;
+        schools?: T;
+        hospitals?: T;
+        groceries?: T;
+        shops?: T;
+        id?: T;
+      };
+  plansHeading?: T;
+  plansText?: T;
+  plansNote?: T;
+  placesHeading?: T;
+  placesText?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeLifeBlock_select".
+ */
+export interface GeLifeBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        place?: T;
+        text?: T;
+        image?: T;
+        id?: T;
+      };
+  tableHeading?: T;
   id?: T;
   blockName?: T;
 }
