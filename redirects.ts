@@ -47,6 +47,10 @@ export const redirects: NextConfig['redirects'] = async () => {
     ['/book-a-visit', '/book-a-site-visit'],
     ['/contact-us', '/contact'],
     ['/posts', '/media'],
+    ['/buyers-guide', '/media'],
+    ['/emi-calculator', '/contact'],
+    ['/after-sales', '/contact'],
+    ['/homeowner-stories', '/company-profile'],
   ]
   return [
     internetExplorerRedirect,
