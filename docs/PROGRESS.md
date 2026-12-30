@@ -325,3 +325,10 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Handover dates, prices and payment plans, papers a buyer can see at the office, year the company was founded.
 - 80 car parks for 91 flats in City Green Palace: right?
 - The last five articles only had a summary on the old website. The full texts are new: please read them.
+
+## Pictures served from the site (30 Dec 2026)
+
+Vercel Blob is blocked on the free (Hobby) plan until 29 Jan 2027: the account used more than 2,000 Blob "advanced operations" (uploads, lists) in 30 days. So every Media file the live site uses is also kept in `public/pictures` (same file names, committed). `next.config.ts` answers `/api/media/file/<name>` from that folder when the file is there (`SITE_PICTURES`); other files still go to Blob.
+- A picture uploaded in the admin now will not work until Blob opens again (or the plan is upgraded). After a new upload, copy its files (all sizes) into `public/pictures` and redeploy.
+- Brochure PDFs are not in git, so their downloads come back only with Blob.
+- Avoid scripts that upload media again: each upload counts.
